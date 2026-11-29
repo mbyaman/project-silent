@@ -320,6 +320,13 @@ body.sunum .slot.missing::after{content:"СЕКРЕТНО";font:bold 34px Consol
 #toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);font:bold 14px Consolas,monospace;letter-spacing:.14em;
   color:#f0dfb8;background:rgba(149,43,32,.92);padding:8px 16px;opacity:0;transition:opacity .4s;pointer-events:none;z-index:600}
 #toast.on{opacity:1}
+/* tıklayınca büyüyen görsel */
+#zoom{position:fixed;inset:0;z-index:550;background:rgba(8,8,6,.82);display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity .2s}
+#zoom.on{opacity:1}
+#zoom img{max-width:94vw;max-height:92vh;box-shadow:0 0 0 6px #a3261c,0 20px 60px rgba(0,0,0,.7);transform:scale(.92);transition:transform .25s}
+#zoom.on img{transform:scale(1)}
+.leaf .rf img,.leaf .photo img,.leaf .win img,.leaf .pages img,.leaf .closing img{cursor:zoom-in}
 
 /* tam ekran video */
 #theater{position:fixed;inset:0;z-index:500;background:#000;display:flex;align-items:center;justify-content:center;
@@ -773,6 +780,7 @@ body.sunum .slot.missing::after{content:"СЕКРЕТНО";font:bold 34px Consol
 <div id="clock"></div>
 <div id="counter"></div>
 <div id="toast"></div>
+<div id="zoom"><img alt=""></div>
 
 <script>
 const stage=document.getElementById('stage'),book=document.getElementById('book');
@@ -909,6 +917,7 @@ addEventListener('message',e=>{const m=e.data;if(!m||!m.jamCmd)return;
 stack();applyMode();
 
 addEventListener('keydown',e=>{
+  zoomClose();
   if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(1);}
   else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(-1);}
   else if(e.key==='v'||e.key==='V'){if(!stopVideo())playHere();}
@@ -918,7 +927,17 @@ addEventListener('keydown',e=>{
   else if(e.key==='f'||e.key==='F'){(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen())?.catch?.(()=>{});}
   else if(e.key==='Home'){stopVideo();(function back(){if(cur>0){go(-1);setTimeout(back,1200);}})();}
 });
-addEventListener('click',e=>go(e.clientX<innerWidth/2&&cur>0?-1:1));
+/* görselin üstüne fare gelince büyür (kısa bir gecikmeyle), fare çıkınca küçülür; tıklama yine sayfa çevirir */
+const zoom=document.getElementById('zoom'),zimg=zoom.querySelector('img');
+const ZOOMABLE='.rf img,.photo img,.win img,.pages img,.closing img';
+let zoomTimer=null;
+function zoomClose(){clearTimeout(zoomTimer);if(!zoom.classList.contains('on'))return false;zoom.classList.remove('on');return true;}
+addEventListener('mouseover',e=>{const im=e.target.closest&&e.target.closest(ZOOMABLE);
+  if(!im||!im.closest('.leaf')||busy||theater.classList.contains('on'))return;
+  clearTimeout(zoomTimer);zoomTimer=setTimeout(()=>{zimg.src=im.currentSrc||im.src;zoom.classList.add('on');},180);});
+addEventListener('mouseout',e=>{const im=e.target.closest&&e.target.closest(ZOOMABLE);
+  if(im&&!im.contains(e.relatedTarget))zoomClose();});
+addEventListener('click',e=>{zoomClose();go(e.clientX<innerWidth/2&&cur>0?-1:1);});
 let tx=null;
 addEventListener('touchstart',e=>{tx=e.touches[0].clientX;},{passive:true});
 addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;
