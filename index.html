@@ -282,6 +282,11 @@ ul.rules b{font-weight:700}
 .fusenote::before{content:"";position:absolute;left:50%;top:-12px;width:90px;height:24px;margin-left:-45px;background:rgba(232,222,186,.8);transform:rotate(3deg)}
 .pages .one{left:95px;top:100px;width:530px;height:530px;transform:rotate(-1.2deg)}
 
+/* performans sayfası */
+.perf{position:absolute;inset:0}
+.perf .same{position:absolute;left:80px;top:100px;width:560px;transform:rotate(-.6deg)}
+.perf .top{position:absolute;left:205px;top:336px;width:300px;transform:rotate(.8deg)}
+
 /* el kitabı sayfaları yelpaze */
 .pages{position:absolute;inset:0}
 .pages .pg{position:absolute;width:420px;height:420px;box-shadow:0 10px 22px rgba(0,0,0,.38),0 1px 2px rgba(0,0,0,.4)}
@@ -699,16 +704,27 @@ body.sunum .slot.missing::after{content:"СЕКРЕТНО";font:bold 34px Consol
     </div>
     <div class="face back paper page pl">
       <div class="label">19 / PERFORMANS</div>
-      <h2>PERFORMANS</h2>
-      <div class="empty" style="margin-top:34px;height:300px"><big>BOŞ SAYFA</big>SEFA DOLDURACAK</div>
+      <h2 class="one">PENCERE CULLING’İ</h2>
+      <p class="hook">Kabinden dışarısı yalnız baştaki camdan görünür; Unity yine de arkadaki kayaları çiziyordu.</p>
+      <ul class="rules">
+        <li><b>Cam bir portal.</b> Gözden camın köşelerine çizilen koninin dışındaki nesneler çizilmez.</li>
+        <li><b>Gölge kalır.</b> Gizlenen nesne yalnız gölgesini çizer; görüntü değişmez.</li>
+        <li><b>Ağ yükü yok.</b> Her oyuncu kendi kamerası için karar verir; periskopta ve filmlerde kendini kapatır.</li>
+      </ul>
+      <div class="stats">
+        <div class="stat"><b>1851</b><span>DIŞ NESNE</span></div>
+        <div class="stat"><b>%35–74</b><span>ARKADAN BAKINCA ÇİZİLMEZ</span></div>
+        <div class="stat"><b>0</b><span>GÖRÜNTÜ FARKI</span></div>
+      </div>
     </div>
   </div>
 
   <!-- 19 sağ: PERFORMANS | 20 sol: NEDEN EĞLENCELİ -->
-  <div class="leaf" data-sec="20" data-skip data-note="(Performans — Sefa dolduracak.)">
+  <div class="leaf" data-sec="20" data-note="Kabinden dışarısı yalnız camdan görünüyor ama Unity arkadaki kayaları da çiziyordu. Camı bir portal saydık: gözden camın köşelerine bir koni kuruluyor, dışında kalan nesneler çizilmiyor, gölgeleri kalıyor. Arkadan bakınca 1851 dış nesnenin 648 ile 1367'si çizilmiyor; görüntü aynı. Ağ trafiği yok, periskopta kendini kapatıyor. (Kare süresindeki kazanç Editor'da kesin ölçülemedi; sayı verme.)">
     <div class="face front paper pp">
-      <div class="inner">
-        <div class="empty" style="height:520px"><big>BOŞ SAYFA</big>PERFORMANS · SEFA DOLDURACAK</div>
+      <div class="perf">
+        <figure class="rf top"><img src="media/perf_culling_ustten.jpg" alt="Üstten görünüm: culling kapalı, açık, dümenden ve periskopta"><figcaption>ÜSTTEN · SARI: CAM KONİSİ</figcaption></figure>
+        <figure class="rf same"><img src="media/perf_culling_kabin.jpg" alt="Kabinden aynı görüntü: culling açık ve kapalı"><figcaption>KABİNDEN · AÇIK / KAPALI AYNI</figcaption></figure>
       </div>
     </div>
     <div class="face back paper page pl">
