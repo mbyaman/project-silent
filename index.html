@@ -203,12 +203,12 @@ ul.rules b{font-weight:700}
 .empty big{font:40px Impact,sans-serif;letter-spacing:.04em}
 
 /* kırmızı çerçeveli resim (sağ sayfalar) */
-.duo{position:absolute;left:146px;right:146px;top:94px;display:flex;flex-direction:column;gap:30px}
+.duo{position:absolute;left:156px;right:156px;top:112px;display:flex;flex-direction:column;gap:34px}
 .rf{position:relative;background:#a3261c;padding:12px;box-shadow:0 8px 18px rgba(0,0,0,.35)}
 .rf::before{content:"";position:absolute;inset:5px;border:1.5px solid rgba(255,226,190,.55);pointer-events:none;z-index:2}
 .rf img{display:block;width:100%;filter:sepia(.1) contrast(1.03)}
 .rf .slot{position:relative;inset:auto;height:236px}
-.rf figcaption{position:absolute;left:24px;top:-15px;z-index:3;font:bold 14px Consolas,monospace;letter-spacing:.12em;
+.rf figcaption{position:absolute;left:24px;top:-15px;z-index:3;white-space:nowrap;max-width:calc(100% - 40px);overflow:hidden;text-overflow:ellipsis;font:bold 14px Consolas,monospace;letter-spacing:.12em;
   color:#fff3d6;background:#252720;padding:4px 10px}
 /* mekanik GIF'i: sağ sayfanın tamamı, kırpılmadan */
 .bigshot{position:absolute;left:46px;right:46px;top:170px}
@@ -324,7 +324,7 @@ body.sunum .slot.missing::after{content:"СЕКРЕТНО";font:bold 34px Consol
 #zoom{position:fixed;inset:0;z-index:550;background:rgba(8,8,6,.82);display:flex;align-items:center;justify-content:center;
   opacity:0;pointer-events:none;transition:opacity .2s}
 #zoom.on{opacity:1}
-#zoom img{max-width:94vw;max-height:92vh;box-shadow:0 0 0 6px #a3261c,0 20px 60px rgba(0,0,0,.7);transform:scale(.92);transition:transform .25s}
+#zoom img{display:block;image-rendering:auto;box-shadow:0 0 0 6px #a3261c,0 20px 60px rgba(0,0,0,.7);transform:scale(.92);transition:transform .25s}
 #zoom.on img{transform:scale(1)}
 .leaf .rf img,.leaf .photo img,.leaf .win img,.leaf .pages img,.leaf .closing img{cursor:zoom-in}
 
@@ -517,7 +517,7 @@ body.sunum .slot.missing::after{content:"СЕКРЕТНО";font:bold 34px Consol
   <div class="leaf" data-sec="15" data-note="En sevdiğimiz an: Amerikan torpidosu kırmızı iz bırakarak gelir; sonardaki tarif eder, joystikteki nişan alıp PUSK'a basar, bizim torpidomuz gidip onu yolda patlatır. 4 isabette batıyoruz.">
     <div class="face front paper pp">
       <div class="duo">
-        <figure class="rf" style="transform:rotate(-1deg)"><img alt="Sonarda gelen Amerikan torpidosu vuruluyor" src="media/torpido_imha.webp"><figcaption>OYUNDAN KAYIT · GELEN TORPİDO YOLDA PATLAR</figcaption></figure>
+        <figure class="rf" style="transform:rotate(-1deg)"><img alt="Sonarda gelen Amerikan torpidosu vuruluyor" src="media/torpido_imha.webp"><figcaption>OYUNDAN KAYIT · TORPİDO VURULUR</figcaption></figure>
         <figure class="rf" style="transform:rotate(.9deg)"><img src="media/torpido.gif" alt="Oyundan kayıt: torpido joystiği ve ateş düğmesi"><figcaption>OYUNDAN KAYIT · JOYSTİK VE PUSK</figcaption></figure>
       </div>
     </div>
@@ -934,7 +934,10 @@ let zoomTimer=null;
 function zoomClose(){clearTimeout(zoomTimer);if(!zoom.classList.contains('on'))return false;zoom.classList.remove('on');return true;}
 addEventListener('mouseover',e=>{const im=e.target.closest&&e.target.closest(ZOOMABLE);
   if(!im||!im.closest('.leaf')||busy||theater.classList.contains('on'))return;
-  clearTimeout(zoomTimer);zoomTimer=setTimeout(()=>{zimg.src=im.currentSrc||im.src;zoom.classList.add('on');},180);});
+  clearTimeout(zoomTimer);zoomTimer=setTimeout(()=>{zoomFit(im);zimg.src=im.currentSrc||im.src;zoom.classList.add('on');},180);});
+/* küçük GIF'ler de ekranı doldursun: doğal boyuttan bağımsız, ekrana sığan en büyük boy */
+function zoomFit(im){const nw=im.naturalWidth||16,nh=im.naturalHeight||9,k=Math.min(innerWidth*.94/nw,innerHeight*.9/nh);
+  zimg.style.width=Math.round(nw*k)+'px';zimg.style.height=Math.round(nh*k)+'px';}
 addEventListener('mouseout',e=>{const im=e.target.closest&&e.target.closest(ZOOMABLE);
   if(im&&!im.contains(e.relatedTarget))zoomClose();});
 addEventListener('click',e=>{zoomClose();go(e.clientX<innerWidth/2&&cur>0?-1:1);});
