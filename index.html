@@ -173,9 +173,16 @@ ul.rules b{font-weight:700}
 .pin::before{content:"";position:absolute;left:50%;top:-7px;width:15px;height:15px;margin-left:-7px;border-radius:50%;z-index:2;
   background:radial-gradient(circle at 35% 35%,#ff8a73,#b8261b 55%,#6e140e);box-shadow:1px 2px 2px rgba(0,0,0,.45)}
 /* ekip listesi sonu */
-.studio{position:absolute;right:66px;top:150px;width:112px;height:112px;background:#000;padding:6px;
-  transform:rotate(4deg);box-shadow:0 6px 14px rgba(0,0,0,.4)}
+/* stüdyo logosu: sayfaya iğneyle tutturulmuş kare */
+.studio{position:absolute;right:70px;top:146px;width:118px;height:118px;background:#000;padding:6px;
+  transform:rotate(2.2deg);transform-origin:50% 8px;
+  box-shadow:3px 9px 14px rgba(0,0,0,.42),0 1px 2px rgba(0,0,0,.5)}
 .studio img{display:block;width:100%;height:100%}
+.studio::before{content:"";position:absolute;left:50%;top:-9px;width:22px;height:22px;margin-left:-11px;border-radius:50%;z-index:2;
+  background:radial-gradient(circle at 34% 32%,#ff9a84,#c2281c 52%,#6a120c);
+  box-shadow:2px 4px 3px rgba(0,0,0,.5),inset -2px -2px 3px rgba(0,0,0,.35)}
+.studio::after{content:"";position:absolute;left:50%;top:9px;width:5px;height:5px;margin-left:-1px;border-radius:50%;
+  background:rgba(0,0,0,.55);filter:blur(1px)}
 
 /* mekanik sayfası: tek satır başlık, tek KONTROL satırı */
 .pl h2.one{font-size:68px;white-space:nowrap}
@@ -237,6 +244,45 @@ ul.rules b{font-weight:700}
 /* kapanış logosu */
 .closing{position:absolute;left:70px;right:70px;top:150px;background:#000;padding:10px;box-shadow:0 10px 22px rgba(0,0,0,.4)}
 .closing img{display:block;width:100%}
+
+/* renk paleti (sağ sayfa) */
+.palette{top:96px}
+.palette h3{font-size:40px}
+.swatches{margin-top:18px;display:grid;grid-template-columns:1fr;gap:10px}
+.sw{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch}
+.sw .chip{position:relative;height:62px;box-shadow:0 2px 0 rgba(0,0,0,.25),inset 0 0 0 1px rgba(0,0,0,.25);padding:8px 10px;
+  display:flex;flex-direction:column;justify-content:flex-end;font:bold 12px Consolas,monospace;letter-spacing:.06em}
+.sw .chip b{font:15px Impact,"Arial Narrow",sans-serif;letter-spacing:.04em}
+.sw .chip.light{color:#1d1e1a}.sw .chip.dark{color:#f3e6c8}
+.sw .chip i{position:absolute;right:8px;top:6px;font-style:normal;font-size:10px;opacity:.75}
+.pnote{margin-top:12px;font:bold 12px Consolas,monospace;color:rgba(37,39,32,.6);letter-spacing:.04em}
+.palette .cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;font:bold 13px Consolas,monospace;letter-spacing:.14em;color:#952b20}
+
+/* üç kare (iç mekân) */
+.trio{position:absolute;inset:0}
+.trio .rf{position:absolute;padding:9px}
+.trio .t1{left:60px;top:70px;width:290px;transform:rotate(-2deg)}
+.trio .t2{left:370px;top:96px;width:300px;transform:rotate(1.6deg)}
+.trio .t3{left:170px;top:372px;width:390px;transform:rotate(-.8deg)}
+.trio .rf img{aspect-ratio:auto}
+
+/* el kitabı sayfaları yelpaze */
+.pages{position:absolute;inset:0}
+.pages .pg{position:absolute;width:420px;height:420px;box-shadow:0 10px 22px rgba(0,0,0,.38),0 1px 2px rgba(0,0,0,.4)}
+.pages .p1{left:60px;top:96px;width:360px;height:360px;transform:rotate(-7deg)}
+.pages .p2{left:300px;top:110px;width:360px;height:360px;transform:rotate(5deg)}
+.pages .p3{left:150px;top:250px;transform:rotate(-1.5deg);width:430px;height:430px}
+
+/* arka kapak: logo kumaşa işlenmiş */
+.backcover{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px}
+.emboss{width:360px;height:220px;background:rgba(48,10,8,.62);
+  -webkit-mask:url(media/logo_solark_alpha.png) center/contain no-repeat;mask:url(media/logo_solark_alpha.png) center/contain no-repeat;
+  filter:drop-shadow(0 1.5px 0 rgba(255,170,140,.22)) drop-shadow(0 -1px 0 rgba(0,0,0,.45));mix-blend-mode:multiply;opacity:.9}
+
+/* video yeri önizleme karesi */
+.slot.ready.poster{background-size:cover;background-position:center}
+.slot.ready.poster::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.slot.ready.poster > *{position:relative}
 
 /* sunum modu: eksik yerler görünmez, dosyası olmayan sayfalar atlanır */
 body.sunum .coop.missing,body.sunum .endcards .missing-card .shot{display:none}
@@ -312,24 +358,69 @@ body.sunum .slot.missing::after{content:"СЕКРЕТНО";font:bold 34px Consol
   <div class="leaf" data-sec="20" data-note="Biz Solark Studio, dört kişiyiz. Serhat sesler; Sefa arayüz ve oyun kodu; Mahmut Berk 3D ve bölüm tasarımı; Turan ana yazılım.">
     <div class="face front paper pr">
       <div class="win"><img src="media/ekip_toplu_duz.webp" alt="Ekibin toplu portresi"></div>
-      <div class="cap">Soldan sağa: Serhat · Sefa · Mahmut Berk · Turan</div>
+      <div class="cap">Geliştirici Mürettebat</div>
     </div>
     <div class="face back paper page pl">
       <div class="label">02 / AÇILIŞ KAYDI</div>
       <h2>DOSYA<br>№ 0417</h2>
       <p class="hook">Norfolk’ta bir Amerikan sonarı çalındı. Bir Sovyet irtibat ajanı, telsizden mürettebata durumu anlatıyor.</p>
-      <p class="hook">Rusça ses, Türkçe altyazı. Oyunun kendi görüntüsü.</p>
+      <p class="hook">Oyunun kendi görüntüsü.</p>
     </div>
   </div>
 
-  <!-- 2 sağ: INTRO videosu | 3 sol: BİZ NE YAPTIK -->
-  <div class="leaf" data-sec="0" data-skip data-note="“Önce oyunun açılışını izleyelim.” Video kendiliğinden açılır; bitince ileri.">
+  <!-- 2 sağ: INTRO videosu | 3 sol: GÖRSEL DİL -->
+  <div class="leaf" data-sec="0" data-skip data-note="“Önce oyunun açılışını izleyelim.” Video tam ekran açılır; bitince ileri.">
     <div class="face front paper pr">
-      <div class="win"><div class="slot" data-video="media/intro.mp4" data-name="INTRO VİDEOSU"></div></div>
-      <div class="cap">Açılış introsu (Rusça, Türkçe altyazılı)</div>
+      <div class="win"><div class="slot" data-video="media/intro.mp4" data-poster="media/intro_poster.jpg" data-name="INTRO VİDEOSU"></div></div>
+      <div class="cap">Açılış introsu</div>
     </div>
     <div class="face back paper page pl">
-      <div class="label">03 / JAM KONUSU: KONTROL</div>
+      <div class="label">03 / GÖRSEL DİL</div>
+      <h2>PS1 ·<br>RETRO</h2>
+      <p class="lead">Oyunu retro, PS1 grafik diline göre tasarladık: 1980’lerin Sovyet denizaltısını bugüne en iyi taşıyacak dil buydu.</p>
+      <ul class="rules">
+        <li><b>Az poligon, keskin piksel.</b> Kaba modeller, filtresiz dokular.</li>
+        <li><b>PS1 titremesi.</b> Dışarıda köşeler kaba bir ekran ızgarasına oturur.</li>
+        <li><b>Fosfor ekranlar.</b> Yeşil terminal, tebeşir tablo, daktilo rakamları.</li>
+        <li><b>Film greni ve 22 kHz ses.</b> Eski bir kasetten izler gibi.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 3 sağ: RENK PALETİ | 3b sol: ÇALINTI TEKNE -->
+  <div class="leaf" data-sec="20" data-note="Retro ve PS1 tarzını seçtik çünkü Sovyet dönemini en iyi bu dil taşıyor. Sağda geminin oyundaki renkleri, yanında dönemin karşılığı; RGB kodlarıyla.">
+    <div class="face front paper pp">
+      <div class="inner palette">
+        <div class="label">GEMİNİN RENKLERİ · RGB</div>
+        <h3>OYUNDA ↔ DÖNEMDE</h3>
+        <div class="swatches" id="palette"></div>
+        <p class="pnote">Oyundaki değerler malzemelerin temel rengidir. Dönem renkleri yaklaşık karşılıklardır.</p>
+      </div>
+    </div>
+    <div class="face back paper page pl">
+      <div class="label">03 / GÖRSEL DİL · İÇ MEKÂN</div>
+      <h2>ÇALINTI<br>DENİZALTI</h2>
+      <p class="lead">Denizaltı Amerikalıların: Sovyet mürettebat onu sonarla birlikte kaçırıyor. Eski sahiplerinin eşyaları hâlâ yerinde.</p>
+      <ul class="rules">
+        <li><b>Dolaplar.</b> Amerikan bayrağı, aile fotoğrafları, künyeler, “TIGERS” çıkartması.</li>
+        <li><b>Ranzalar.</b> R. Cole’un deniz çantası, “US 0417” sandıkları, pas ve yosun.</li>
+        <li><b>Duvarlar.</b> “The Silent Service” afişi, Mayıs 1985 takvimi, “CALL MOM SUNDAY”.</li>
+      </ul>
+      <p class="hook" style="font-size:19px">Her köşe bir hikâye anlatır: Sovyet kontrol paneli, Amerikan yaşamı.</p>
+    </div>
+  </div>
+
+  <!-- 3b sağ: iç mekân kareleri | 4 sol: KONTROL İKİ KİŞİDE -->
+  <div class="leaf" data-sec="20" data-note="Tema: çalıntı, eski bir Amerikan denizaltısı. Mürettebat Sovyet ama dolaplarda Amerikan bayrağı, aile fotoğrafları; ranzada R. Cole'un çantası; duvarda The Silent Service afişi ve Mayıs 1985 takvimi. Kabinin her köşesi el yapımı.">
+    <div class="face front paper pp">
+      <div class="trio">
+        <figure class="rf t1"><img alt="Mürettebat dolapları" src="media/ic_dolap.jpg"><figcaption>DOLAPLAR</figcaption></figure>
+        <figure class="rf t2"><img alt="Ranza ve sandıklar" src="media/ic_ranza.jpg"><figcaption>RANZA</figcaption></figure>
+        <figure class="rf t3"><img alt="Telsiz masasının duvarı" src="media/ic_duvar.jpg"><figcaption>TELSİZ DUVARI</figcaption></figure>
+      </div>
+    </div>
+    <div class="face back paper page pl">
+      <div class="label">04 / JAM KONUSU: KONTROL</div>
       <h2>KONTROL<br>İKİ KİŞİDE</h2>
       <p class="lead">İki Sovyet denizaltıcısı, çaldıkları Amerikan sonarını dar bir kaya kanyonundan Sovyet sularına kaçırır.</p>
       <p class="lead">Denizaltının kontrolü tek kişide değil: biri görür, öbürü yönetir. Konuşmadan hiçbir şey çözülmez.</p>
@@ -341,87 +432,187 @@ body.sunum .slot.missing::after{content:"СЕКРЕТНО";font:bold 34px Consol
     </div>
   </div>
 
-  <!-- 3 sağ: CO-OP iki kare | 4 sol: OKSİJEN -->
-  <div class="leaf" data-sec="25" data-note="Jam konusu Kontrol. Bizde kontrol tek kişide değil: iki kişi, tek denizaltı, tek kabin. 1980'ler; çalınan Amerikan sonarı kanyondan Sovyet sularına kaçırılıyor. Bir tur 7–10 dakika. (Sağdaki iki kare: kabinde birbirimizi gördüğümüz anlar.)">
+  <!-- 4 sağ: CO-OP iki kare | 5 sol: OKSİJEN -->
+  <div class="leaf" data-sec="20" data-note="Jam konusu Kontrol. Bizde kontrol tek kişide değil: iki kişi, tek denizaltı, tek kabin. 1980'ler; çalınan Amerikan sonarı kanyondan Sovyet sularına kaçırılıyor. Bir tur 7–10 dakika.">
     <div class="face front paper pp">
       <div class="duo">
-        <figure class="rf" style="transform:rotate(-1.2deg)"><img alt="Kabinde iki oyuncu" data-slot="KABİNDE İKİ OYUNCU|media/coop_kabin"><figcaption>CO-OP · AYNI KABİNDE</figcaption></figure>
-        <figure class="rf" style="transform:rotate(1deg)"><img alt="Bir oyuncu öbürüne tarif ediyor" data-slot="BİRİ GÖRÜR, ÖBÜRÜ YÖNETİR|media/coop_tarif"><figcaption>CO-OP · BİRİ GÖRÜR, ÖBÜRÜ YÖNETİR</figcaption></figure>
+        <figure class="rf" style="transform:rotate(-1.2deg)"><img alt="Kabinde iki oyuncu" src="media/coop_kabin.jpg"><figcaption>CO-OP · AYNI KABİNDE</figcaption></figure>
+        <figure class="rf" style="transform:rotate(1deg)"><img alt="Bir oyuncu öbürüne tarif ediyor" src="media/coop_tarif.jpg"><figcaption>CO-OP · BİRİ GÖRÜR, ÖBÜRÜ YÖNETİR</figcaption></figure>
       </div>
     </div>
     <div class="face back paper page pl">
-      <div class="label">04 / OKSİJEN · İKİ KİŞİLİK</div>
+      <div class="label">05 / OKSİJEN · İKİ KİŞİLİK</div>
       <h2 class="one">BASINÇ ALARMI</h2>
       <p class="hook">Basınç hiç durmadan yükselir; %100’de tüpler patlar.</p>
       <div class="ctl"><b>KONTROL</b><span>İki oyuncu iki pompayı aynı anda basılı tutar. Biri bırakırsa boşaltma durur.</span></div>
-      <figure class="coop photo"><div class="tape"></div><img alt="İki oyuncu iki pompada" data-slot="İKİ POMPADA İKİ OYUNCU|media/coop_oksijen"><figcaption>İki kişi, iki pompa</figcaption></figure>
+      <figure class="coop photo"><div class="tape"></div><img alt="İki oyuncu iki pompada" src="media/coop_oksijen.jpg"><figcaption>İki kişi, iki pompa</figcaption></figure>
     </div>
   </div>
 
-  <!-- 4 sağ: oksijen.gif | 5 sol: RADYO VE SONAR -->
-  <div class="leaf" data-sec="14" data-note="Basınç hep yükselir. İki kişi iki pompayı aynı anda basılı tutmazsa düşmez. %75 sarı, %90 kırmızı siren; %100'de “OKSİJEN BİTTİ”.">
+  <!-- 5 sağ: oksijen.gif | 6 sol: FREKANS -->
+  <div class="leaf" data-sec="12" data-note="Basınç hep yükselir. İki kişi iki pompayı aynı anda basılı tutmazsa düşmez. %75 sarı, %90 kırmızı siren; %100'de tüpler patlar.">
     <div class="face front paper pp">
       <div class="bigshot"><figure class="rf"><img src="media/oksijen.gif" alt="Oyundan kayıt: iki pompa kolu birlikte basılı tutuluyor"><figcaption>OYUNDAN KAYIT · İKİ KOL, AYNI AN</figcaption></figure></div>
     </div>
     <div class="face back paper page pl">
-      <div class="label">05 / RADYO VE SONAR</div>
-      <h2 class="one">ŞİFREYİ DİNLE</h2>
-      <p class="hook">Çalınan Amerikan sonarı kilitli. Şifre, radyodaki Mors sinyalinin içinde.</p>
-      <div class="ctl"><b>KONTROL</b><span>Frekansı iki düğmeyle tut, Mors’u duvardaki tebeşir tablosuyla çöz, kelimeyi sonarın klavyesine yaz.</span></div>
+      <div class="label">06 / RADYO</div>
+      <h2 class="one">FREKANSI BUL</h2>
+      <p class="hook">Çalınan Amerikan sonarı kilitli. Şifre radyodan gelecek.</p>
+      <div class="ctl"><b>KONTROL</b><span>Sol düğme tam sayı, sağ düğme küsurat. Sonra yön tuşuna bas: doğruysa lamba yanar, Mors akar.</span></div>
     </div>
   </div>
 
-  <!-- 5 sağ: mors.gif | 6 sol: KARŞI TORPİDO -->
-  <div class="leaf" data-sec="14" data-note="Sonar kilitli. Radyodan Mors gelir; duvardaki tebeşir tablosuyla çözülür, sonar klavyesine yazılır (ilki DAL). 4 dakikada bir şifre değişir.">
+  <!-- 6 sağ: frekans.gif | 7 sol: MORS -->
+  <div class="leaf" data-sec="10" data-note="Sonar kilitli. Hedef frekans ve yön ekranda yazar; iki düğmeyle tutturulur, yön tuşuna basılınca Mors sinyali gelir.">
+    <div class="face front paper pp">
+      <div class="bigshot"><figure class="rf"><img src="media/frekans.gif" alt="Oyundan kayıt: radyonun düğmeleri çevriliyor"><figcaption>OYUNDAN KAYIT · İKİ DÜĞME, BİR YÖN</figcaption></figure></div>
+    </div>
+    <div class="face back paper page pl">
+      <div class="label">07 / RADYO VE SONAR</div>
+      <h2 class="one">ŞİFREYİ ÇÖZ</h2>
+      <p class="hook">Şifre, radyodaki Mors sinyalinin içinde.</p>
+      <div class="ctl"><b>KONTROL</b><span>Mors’u duvardaki tebeşir tablosuyla çöz, kelimeyi sonarın klavyesine yaz. Dört dakikada bir şifre değişir.</span></div>
+    </div>
+  </div>
+
+  <!-- 7 sağ: mors.gif | 8 sol: KARŞI TORPİDO -->
+  <div class="leaf" data-sec="12" data-note="Mors duvardaki tebeşir tablosuyla çözülür, sonar klavyesine yazılır (ilki DAL). 4 dakikada bir şifre değişir.">
     <div class="face front paper pp">
       <div class="bigshot"><figure class="rf"><img src="media/mors.gif" alt="Oyundan kayıt: Mors kelimesi sonarın klavyesine yazılıyor"><figcaption>OYUNDAN KAYIT · KELİMEYİ SONARA YAZ</figcaption></figure></div>
     </div>
     <div class="face back paper page pl">
-      <div class="label">06 / KARŞI TORPİDO · İKİ KİŞİLİK</div>
+      <div class="label">08 / KARŞI TORPİDO · İKİ KİŞİLİK</div>
       <h2 class="one">KÖR ATIŞ</h2>
       <p class="hook">Ekranı gören ateş edemez, ateş eden ekranı göremez.</p>
       <div class="ctl"><b>KONTROL</b><span>Sonardaki tarif eder: “sola, biraz yukarı… ATEŞ!” Dümendeki joystiği oynatır, PUSK’a basar.</span></div>
-      <figure class="coop photo"><div class="tape"></div><img alt="Joystikteki oyuncu ve sonardaki arkadaşı" data-slot="SONAR VE JOYSTİK|media/coop_torpido"><figcaption>Biri tarif eder, biri ateşler</figcaption></figure>
+      <figure class="coop photo"><div class="tape"></div><img alt="Joystikteki oyuncu ve sonardaki arkadaşı" src="media/coop_torpido.jpg"><figcaption>Biri tarif eder, biri ateşler</figcaption></figure>
     </div>
   </div>
 
-  <!-- 6 sağ: torpido.gif | 7 sol: DÜMEN ELEKTRİĞİ -->
-  <div class="leaf" data-sec="14" data-note="En sevdiğimiz an: ekranı gören ateş edemez, ateş eden göremez. “Sola, biraz yukarı… ATEŞ!” 4 isabette batıyoruz.">
+  <!-- 8 sağ: torpido geliş ve imha | 9 sol: AMBİYANS -->
+  <div class="leaf" data-sec="15" data-note="En sevdiğimiz an: Amerikan torpidosu kırmızı iz bırakarak gelir; sonardaki tarif eder, joystikteki nişan alıp PUSK'a basar, bizim torpidomuz gidip onu yolda patlatır. 4 isabette batıyoruz.">
     <div class="face front paper pp">
-      <div class="bigshot"><figure class="rf"><img src="media/torpido.gif" alt="Oyundan kayıt: torpido joystiği ve ateş düğmesi"><figcaption>OYUNDAN KAYIT · TORPEDA JOYSTİĞİ, PUSK</figcaption></figure></div>
+      <div class="duo">
+        <figure class="rf" style="transform:rotate(-1deg)"><img alt="Sonarda gelen Amerikan torpidosu vuruluyor" src="media/torpido_imha.webp"><figcaption>OYUNDAN KAYIT · GELEN TORPİDO YOLDA PATLAR</figcaption></figure>
+        <figure class="rf" style="transform:rotate(.9deg)"><img src="media/torpido.gif" alt="Oyundan kayıt: torpido joystiği ve ateş düğmesi"><figcaption>OYUNDAN KAYIT · JOYSTİK VE PUSK</figcaption></figure>
+      </div>
     </div>
     <div class="face back paper page pl">
-      <div class="label">07 / DÜMEN ELEKTRİĞİ</div>
+      <div class="label">09 / AMBİYANS</div>
+      <h2 class="one">KIRMIZI ALARM</h2>
+      <p class="hook">Torpido yola çıktığı an kabin değişir.</p>
+      <ul class="rules">
+        <li><b>Kırmızı lambalar.</b> Kabinin beş köşesinde saniyede bir yanıp söner.</li>
+        <li><b>Hızlanan ping.</b> Torpido yaklaştıkça sesi sıklaşır.</li>
+        <li><b>İsabet.</b> Sert sarsıntı, patlama, lambalar titreyip geri gelir.</li>
+        <li><b>Dördüncü isabet.</b> Beyaz-kırmızı parlama; denizaltı batar.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 9 sağ: ambiyans kayıtları | 10 sol: DÜMEN ELEKTRİĞİ -->
+  <div class="leaf" data-sec="15" data-note="Torpido gelirken kabinin havası değişir: köşelerdeki kırmızı lambalar yanıp söner, ping hızlanır. İsabette sarsıntı ve titreyen lambalar; dördüncüde parlama ve batış.">
+    <div class="face front paper pp">
+      <div class="duo">
+        <figure class="rf" style="transform:rotate(-1.2deg)"><img alt="Torpido gelirken kırmızı alarm lambaları" src="media/ambiyans_alarm.webp"><figcaption>OYUNDAN KAYIT · TORPİDO YOLDA</figcaption></figure>
+        <figure class="rf" style="transform:rotate(1deg)"><img alt="İsabet anında titreyen kabin" src="media/ambiyans_isabet.webp"><figcaption>OYUNDAN KAYIT · İSABET</figcaption></figure>
+      </div>
+    </div>
+    <div class="face back paper page pl">
+      <div class="label">10 / DÜMEN ELEKTRİĞİ</div>
       <h2 class="one">KABLOLARI TAK</h2>
       <p class="hook">Arıza çıkınca direksiyon kilitlenir. Kimse dümeni tutamaz.</p>
       <div class="ctl"><b>KONTROL</b><span>Yanan LED’e bak, karttaki simgelere göre dört fişi sürükleyip tak. Yanlışta kısa devre: elektrik kesilir.</span></div>
     </div>
   </div>
 
-  <!-- 7 sağ: kablo.gif | 8 sol: OYUNUN SONU -->
-  <div class="leaf" data-sec="14" data-note="Arıza çıkınca direksiyon kilitlenir. Karttaki simgelere göre dört kablo takılır; yanlışta kısa devre ve karanlık.">
+  <!-- 10 sağ: kablo.gif | 11 sol: SİGORTA -->
+  <div class="leaf" data-sec="12" data-note="Arıza çıkınca direksiyon kilitlenir. Karttaki simgelere göre dört kablo takılır; yanlışta kısa devre ve karanlık.">
     <div class="face front paper pp">
       <div class="bigshot"><figure class="rf"><img src="media/kablo.gif" alt="Oyundan kayıt: kablo fişleri yuvalara takılıyor"><figcaption>OYUNDAN KAYIT · KARTTAKİ YUVAYA TAK</figcaption></figure></div>
     </div>
     <div class="face back paper page pl">
-      <div class="label">08 / OYUNUN SONU</div>
-      <h2 class="one">ÜÇ SON</h2>
-      <div class="endcards">
-        <figure><div class="shot"><img alt="BATTIK ekranı" data-slot="BATTIK EKRANI|media/son_battik"></div><figcaption><b>BATTIK</b><span>Dördüncü torpido isabeti.</span></figcaption></figure>
-        <figure><div class="shot"><img alt="OKSİJEN BİTTİ ekranı" data-slot="OKSİJEN BİTTİ EKRANI|media/son_oksijen"></div><figcaption><b>OKSİJEN BİTTİ</b><span>Basınç %100, tüpler patlar.</span></figcaption></figure>
-      </div>
-      <div class="win3"><b>KAZANIŞ</b>Kanyondan çıkan denizaltı açık okyanusta yüzeye çıkar, sonar Sovyet sularına ulaşır.</div>
+      <div class="label">11 / SİGORTA KUTUSU</div>
+      <h2 class="one">IŞIKLARI GETİR</h2>
+      <p class="hook">Elektrik kesilir: kabin kararır, radyo ve sonar söner.</p>
+      <div class="ctl"><b>KONTROL</b><span>Kapağı aç. Yanan lambaların rengi harfi, sayısı rakamı verir: 3 yeşil = Z3. O şalteri indir. Yanlışta yeni bulmaca.</span></div>
     </div>
   </div>
 
-  <!-- 8 sağ: OUTRO videosu | 9 sol: NEREDEN NEREYE -->
-  <div class="leaf" data-sec="15" data-sound="media/ses_son.mp3" data-note="Üç son: torpidoyla batmak, oksijen patlaması ya da kanyondan çıkıp yüzeye varmak. Her son iki oyuncuyu ana menüye döndürür. (Outro hazırsa kendiliğinden açılır.)">
-    <div class="face front paper pr">
-      <div class="win"><div class="slot" data-video="media/outro.mp4" data-name="OUTRO · KAZANIŞ SİNEMATİĞİ"></div></div>
-      <div class="cap">Kazanış: yüzeye çıkış</div>
+  <!-- 11 sağ: sigorta.gif | 12 sol: DÜMEN VE KOLLAR -->
+  <div class="leaf" data-sec="12" data-note="Yaklaşık 4 dakikada bir elektrik kesilir. Panoda yanan lambaların rengi ve sayısı hangi sigorta olduğunu söyler; renk–harf eşleşmesi kapağın içindeki notta.">
+    <div class="face front paper pp">
+      <div class="bigshot"><figure class="rf"><img src="media/sigorta.gif" alt="Oyundan kayıt: sigorta panosunda şalter indiriliyor"><figcaption>OYUNDAN KAYIT · RENK + SAYI = SİGORTA</figcaption></figure></div>
     </div>
     <div class="face back paper page pl">
-      <div class="label">09 / NEREDEN NEREYE</div>
+      <div class="label">12 / DÜMEN</div>
+      <h2 class="one">KANYONU GEÇ</h2>
+      <p class="hook">Dar bir kaya kanyonu; duvara sürtünen gövde inler.</p>
+      <div class="ctl"><b>KONTROL</b><span>Direksiyonu tut ve çevir. SKOR kolu hız, DIFF kolu derinlik. Kırmızı tutamaç direksiyon düz mü, söyler.</span></div>
+    </div>
+  </div>
+
+  <!-- 12 sağ: direksiyon + derinlik | 13 sol: YOL BULMA -->
+  <div class="leaf" data-sec="12" data-note="Dümende direksiyon ve iki kol: SKOR hız, DIFF derinlik. Kanyon dar; duvara sürtünen gövde inler.">
+    <div class="face front paper pp">
+      <div class="duo">
+        <figure class="rf" style="transform:rotate(-1.1deg)"><img src="media/direksiyon.gif" alt="Oyundan kayıt: direksiyon çevriliyor"><figcaption>OYUNDAN KAYIT · DİREKSİYON</figcaption></figure>
+        <figure class="rf" style="transform:rotate(1deg)"><img src="media/derinlik.gif" alt="Oyundan kayıt: derinlik kolu"><figcaption>OYUNDAN KAYIT · DIFF: DERİNLİK</figcaption></figure>
+      </div>
+    </div>
+    <div class="face back paper page pl">
+      <div class="label">13 / YOL BULMA</div>
+      <h2 class="one">HEP KUZEYE</h2>
+      <p class="hook">Dokuz yol var, hepsi çıkışa varır. Rota çizili değil.</p>
+      <div class="ctl"><b>KONTROL</b><span>Sonar haritasının kenarındaki lambalar: K yeşil = doğru, sarı harf = o yöne dön, kırmızı G = ters. Periskopla dışarı bakılır.</span></div>
+    </div>
+  </div>
+
+  <!-- 13 sağ: pusula + periskop | 14 sol: EL KİTABI -->
+  <div class="leaf" data-sec="12" data-note="Haritada rota yok, oyuncular keşfeder. Pusula lambaları yönü söyler; periskop indirilip dışarı bakılabilir.">
+    <div class="face front paper pp">
+      <div class="duo">
+        <figure class="rf" style="transform:rotate(-1deg)"><img src="media/pusula.gif" alt="Oyundan kayıt: sonar haritası ve pusula lambaları"><figcaption>OYUNDAN KAYIT · PUSULA LAMBALARI</figcaption></figure>
+        <figure class="rf" style="transform:rotate(1.1deg)"><img src="media/periskop.gif" alt="Oyundan kayıt: periskop"><figcaption>OYUNDAN KAYIT · PERİSKOP</figcaption></figure>
+      </div>
+    </div>
+    <div class="face back paper page pl">
+      <div class="label">14 / KILAVUZ KABİNDE</div>
+      <h2 class="one">EL KİTABI</h2>
+      <p class="hook">Cevaplar masadaki 16 sayfalık el kitabında. Okuyan anlatır, öbürü uygular.</p>
+      <div class="ctl"><b>KONTROL</b><span>Sol tıkla aç, oklarla sayfa çevir. Her sayfada oyundan bir animasyon.</span></div>
+      <figure class="coop photo"><div class="tape"></div><img src="media/telsiz.gif" alt="Oyundan kayıt: konuşan telsiz"><figcaption>Eğitim telsizden gelir</figcaption></figure>
+    </div>
+  </div>
+
+  <!-- 14 sağ: el kitabı sayfaları | 15 sol: İKİ SON -->
+  <div class="leaf" data-sec="12" data-note="Kabinde 16 sayfalık bir el kitabı var; her sayfada oyundan alınmış animasyon. Başlangıçta eğitim, R-48 telsizden sesle gelir.">
+    <div class="face front paper pp">
+      <div class="pages">
+        <img class="pg p1" src="media/elkitabi_01.webp" alt="El kitabı sayfası: direksiyon">
+        <img class="pg p2" src="media/elkitabi_05.webp" alt="El kitabı sayfası: radyo frekansı">
+        <img class="pg p3" src="media/elkitabi_09.webp" alt="El kitabı sayfası: sigorta kutusu (animasyonlu)">
+      </div>
+    </div>
+    <div class="face back paper page pl">
+      <div class="label">15 / OYUNUN SONU</div>
+      <h2 class="one">İKİ SON</h2>
+      <div class="win3"><b>İYİ SON</b>Kanyon biter, önde açık okyanus. Denizaltı kendiliğinden yüzeye çıkar: “Sovyet sularındasınız.”</div>
+      <div class="win3"><b>KÖTÜ SON</b>Dördüncü torpido ya da patlayan oksijen tüpleri. Denizaltı dibe batar; telsiz seslenir: “Cevap verin, yoldaşlar.” Cevap gelmez.</div>
+      <p class="hook" style="font-size:20px">İki son da oyunun içinde, kendi görüntüsüyle oynar; sonra iki oyuncu ana menüye döner.</p>
+    </div>
+  </div>
+
+  <!-- 15 sağ: iki son | 16 sol: NEREDEN NEREYE -->
+  <div class="leaf" data-sec="18" data-sound="media/ses_son.mp3" data-note="İki son var. Kazanırsak denizaltı açık okyanusta yüzeye çıkar, telsizden “Hoş geldiniz, yoldaşlar.” Kaybedersek denizaltı batar; telsiz üç kez seslenir, cevap gelmez.">
+    <div class="face front paper pp">
+      <div class="duo">
+        <figure class="rf" style="transform:rotate(-1.1deg)"><img alt="İyi son: yüzeye çıkış" src="media/son_iyi.webp"><figcaption>İYİ SON · GÜVENLİ SULAR</figcaption></figure>
+        <figure class="rf" style="transform:rotate(1deg)"><img alt="Kötü son: batış ve cevapsız telsiz" src="media/son_kotu.webp"><figcaption>KÖTÜ SON · SESSİZLİK</figcaption></figure>
+      </div>
+    </div>
+    <div class="face back paper page pl">
+      <div class="label">16 / NEREDEN NEREYE</div>
       <h2>ÇİZİMDEN<br>KABİNE</h2>
       <p class="lead">Üstte ilk konsept çizimi, altta bugünkü kabin. Bugün dümen, sonar, radyo, oksijen tüpleri, sigorta panosu ve kablo dolabı çalışıyor; denizaltı kanyonda gerçekten ilerliyor.</p>
       <div class="stats">
@@ -432,8 +623,8 @@ body.sunum .slot.missing::after{content:"СЕКРЕТНО";font:bold 34px Consol
     </div>
   </div>
 
-  <!-- 9 sağ: konsept ↔ oyun | 10 sol: UI/UX -->
-  <div class="leaf" data-sec="20" data-note="İlk gün tek bir konsept çizimi vardı; bugün kabindeki her istasyon çalışıyor. 9 yol, 1,3 km kanyon, 16 sayfalık el kitabı.">
+  <!-- 16 sağ: konsept ↔ oyun | 17 sol: ANA MENÜ -->
+  <div class="leaf" data-sec="15" data-note="İlk gün tek bir konsept çizimi vardı; bugün kabindeki her istasyon çalışıyor. 9 yol, 1,3 km kanyon, 16 sayfalık el kitabı.">
     <div class="face front paper pp">
       <div class="duo">
         <figure class="rf" style="transform:rotate(-1.4deg)"><img src="media/konsept_ilk.webp" alt="İlk konsept çizimi"><figcaption>ÖNCE · İLK KONSEPT ÇİZİMİ</figcaption></figure>
@@ -441,88 +632,121 @@ body.sunum .slot.missing::after{content:"СЕКРЕТНО";font:bold 34px Consol
       </div>
     </div>
     <div class="face back paper page pl">
-      <div class="label">10 / UI · UX</div>
-      <h2>ANA<br>MENÜ</h2>
-      <div class="empty" style="margin-top:30px;height:250px"><big>UI/UX SAYFASI</big>ANA MENÜ VE ARAYÜZ ANLATIMI GELECEK</div>
-    </div>
-  </div>
-
-  <!-- 10 sağ: UI/UX görselleri | 11 sol: PERFORMANS -->
-  <div class="leaf" data-sec="15" data-skip data-note="(UI/UX — Sefa dolduracak.) Ana menü ve oyun içi arayüz.">
-    <div class="face front paper pp">
-      <div class="duo">
-        <figure class="rf" style="transform:rotate(-1.2deg)"><img alt="Ana menü" data-slot="ANA MENÜ|media/ui_ana_menu"><figcaption>UI · ANA MENÜ</figcaption></figure>
-        <figure class="rf" style="transform:rotate(1deg)"><img alt="Oyun içi arayüz" data-slot="OYUN İÇİ ARAYÜZ|media/ui_oyun_ici"><figcaption>UI · OYUN İÇİ</figcaption></figure>
-      </div>
-    </div>
-    <div class="face back paper page pl">
-      <div class="label">11 / PERFORMANS</div>
-      <h2>ÖLÇÜMLER</h2>
-      <div class="empty" style="margin-top:34px;height:300px"><big>BOŞ SAYFA</big>YAZILIMCILAR DOLDURACAK</div>
-    </div>
-  </div>
-
-  <!-- 11 sağ: PERFORMANS | 12 sol: NEDEN EĞLENCELİ -->
-  <div class="leaf" data-sec="20" data-skip data-note="(Performans — yazılımcılar dolduracak.)">
-    <div class="face front paper pp">
-      <div class="inner">
-        <div class="empty" style="height:520px"><big>BOŞ SAYFA</big>PERFORMANS · YAZILIMCILAR DOLDURACAK</div>
-      </div>
-    </div>
-    <div class="face back paper page pl">
-      <div class="label">12 / NEDEN EĞLENCELİ</div>
-      <h2>KONUŞMADAN<br>OLMAZ</h2>
+      <div class="label">17 / UI · UX</div>
+      <h2 class="one">ANA MENÜ</h2>
+      <p class="hook">Gizli bir Sovyet dosyası gibi: şablon harfler, Kiril alt başlık, kırmızı “СОВЕРШЕННО СЕКРЕТНО” damgası.</p>
       <ul class="rules">
-        <li><b>Hiçbir iş tek kişilik değil.</b> Oksijeni iki kişi boşaltır; torpidoyu biri görür, öbürü atar.</li>
-        <li><b>Her şey aynı anda bozulur.</b> Elektrik, kablo, şifre ve torpido dalgası üst üste gelir.</li>
-        <li><b>Kısa bir tur.</b> 7–10 dakikada biter; batınca yeniden denemek kolay.</li>
-        <li><b>Kılavuz kabinde.</b> Cevaplar masadaki el kitabında; okuyan anlatır.</li>
+        <li><b>Canlı arka plan.</b> Kanyonda paslı denizaltı; deniz karı, ışık huzmeleri, sonar halkası.</li>
+        <li><b>OYNA bir dalıştır.</b> Yıldız döner, kamera kulenin pencerelerine dalar, intro başlar.</li>
+        <li><b>AYARLAR.</b> Ses, görüntü, oynanış; her değişikliğin sesi ve sıçraması var.</li>
+        <li><b>Fare, klavye, kol.</b> Üçü aynı seçimi paylaşır; her geçişin kendi sesi var.</li>
       </ul>
     </div>
   </div>
 
-  <!-- 12 sağ: GELECEK | 13 sol: KAOS -->
-  <div class="leaf" data-sec="25" data-note="Neden eğlenceli: hiçbir iş tek kişilik değil, her şey aynı anda bozulur, tur kısa. Sırada: kazanış sinematiği, kırmızı acil ışık, periskop görüntüsü, telsizden pusula ipucu.">
+  <!-- 17 sağ: ana menü görselleri | 18 sol: OYUN İÇİ ARAYÜZ -->
+  <div class="leaf" data-sec="15" data-note="Ana menü Sovyet gizli dosyası gibi; arka plan canlı. OYNA'ya basınca kamera denizaltıya dalar ve intro başlar. Ayarlar üç sekme; fare, klavye ve kol aynı seçimi paylaşır.">
+    <div class="face front paper pp">
+      <div class="duo">
+        <figure class="rf" style="transform:rotate(-1.2deg)"><img alt="Ana menü" src="media/ui_ana_menu.webp"><figcaption>UI · ANA MENÜ</figcaption></figure>
+        <figure class="rf" style="transform:rotate(1deg)"><img alt="Ayarlar ekranı" src="media/ui_ayarlar.jpg"><figcaption>UI · AYARLAR</figcaption></figure>
+      </div>
+    </div>
+    <div class="face back paper page pl">
+      <div class="label">18 / UI · UX</div>
+      <h2 class="one">KABİN ARAYÜZÜ</h2>
+      <p class="hook">Ekranda neredeyse hiç HUD yok: arayüz kabinin içinde.</p>
+      <ul class="rules">
+        <li><b>Nişangâh etiketleri.</b> Bakınca yeşil ad ve ne işe yaradığı çıkar.</li>
+        <li><b>Tehlike işaretleri.</b> Torpido, sigorta, kablo, oksijen: nerede iş var, gösterir.</li>
+        <li><b>Ekip terminali.</b> Sovyet saha terminali görünümünde Steam davet ekranı.</li>
+        <li><b>Çıkış çarkı.</b> Kıç kapının çarkını çevir, ana menüye dön.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 18 sağ: oyun içi arayüz görselleri | 19 sol: PERFORMANS -->
+  <div class="leaf" data-sec="15" data-note="Oyunda neredeyse HUD yok; arayüz kabinin içinde: nişangâh etiketleri, tehlike işaretleri, ekip terminali, çıkış çarkı.">
+    <div class="face front paper pp">
+      <div class="duo">
+        <figure class="rf" style="transform:rotate(-1.2deg)"><img alt="Oyun içi arayüz" src="media/ui_oyun_ici.jpg"><figcaption>UI · NİŞANGÂH VE İŞARETLER</figcaption></figure>
+        <figure class="rf" style="transform:rotate(1deg)"><img alt="Ekip terminali" src="media/ui_ekip.jpg"><figcaption>UI · EKİP TERMİNALİ</figcaption></figure>
+      </div>
+    </div>
+    <div class="face back paper page pl">
+      <div class="label">19 / PERFORMANS</div>
+      <h2>PERFORMANS</h2>
+      <div class="empty" style="margin-top:34px;height:300px"><big>BOŞ SAYFA</big>SEFA DOLDURACAK</div>
+    </div>
+  </div>
+
+  <!-- 19 sağ: PERFORMANS | 20 sol: NEDEN EĞLENCELİ -->
+  <div class="leaf" data-sec="20" data-skip data-note="(Performans — Sefa dolduracak.)">
     <div class="face front paper pp">
       <div class="inner">
-        <div class="label">SIRADA</div>
-        <h3>GELECEK</h3>
-        <ul class="rules">
-          <li><b>Kazanış sinematiği:</b> yüzeye çıkınca, intro ile aynı dilde bir kapanış.</li>
-          <li><b>Kırmızı acil ışık:</b> elektrik kesikken kabin kırmızıya bürünür.</li>
-          <li><b>Periskop görüntüsü:</b> kesintide ve rota bulmada yardım eden dürbün ekranı.</li>
-          <li><b>Telsizdeki ses:</b> yolu kaybedenlere pusula ipucu.</li>
+        <div class="empty" style="height:520px"><big>BOŞ SAYFA</big>PERFORMANS · SEFA DOLDURACAK</div>
+      </div>
+    </div>
+    <div class="face back paper page pl">
+      <div class="label">20 / NEDEN EĞLENCELİ</div>
+      <h2>KONUŞMADAN<br>OLMAZ</h2>
+      <ul class="rules fun">
+        <li><b>Hiçbir iş tek kişilik değil.</b> Oksijeni iki kişi boşaltır; torpidoyu biri görür, öbürü atar.</li>
+        <li><b>İletişim oyunun kendisi.</b> “Sola, biraz yukarı… ATEŞ!” Bağırmak serbest.</li>
+        <li><b>Her şey aynı anda bozulur.</b> Elektrik, kablo, şifre, torpido ve oksijen üst üste.</li>
+        <li><b>Bulmacalar kabinde.</b> El kitabı, tebeşir tablo, sigorta notu, bakım kartı.</li>
+        <li><b>Gerilim ve kahkaha.</b> Karanlık, gıcırdayan gövde, kırmızı alarm; panik komik olur.</li>
+        <li><b>Kısa tur, dokuz yol.</b> 7–10 dakika; batınca yeniden denemek kolay.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 20 sağ: GELİŞTİRMEYE MÜSAİTLİK | 21 sol: KAOS -->
+  <div class="leaf" data-sec="25" data-note="Neden eğlenceli: hiçbir iş tek kişilik değil, iletişim oyunun kendisi, her şey aynı anda bozulur. Geliştirmeye de açık: daha büyük mürettebat, yeni kanyonlar, yeni arızalar, zorluk seviyeleri, acil ışık ambiyansı, dil desteği.">
+    <div class="face front paper pp">
+      <div class="inner">
+        <div class="label">YOL HARİTASI</div>
+        <h3>GELİŞTİRMEYE MÜSAİTLİK</h3>
+        <ul class="rules dev">
+          <li><b>Daha büyük mürettebat:</b> 3–4 kişilik denizaltı, yeni istasyonlar (makine dairesi, balast).</li>
+          <li><b>Yeni kanyonlar ve görevler:</b> farklı haritalar, farklı kaçırılacak yükler, görev dosyaları.</li>
+          <li><b>Yeni arızalar:</b> su sızıntısı, yangın, sıkışan vana; hepsi iki kişilik.</li>
+          <li><b>Zorluk seviyeleri:</b> karışan sigorta dizilimi, daha sık dalga, daha kısa şifre süresi.</li>
+          <li><b>Daha derin ambiyans:</b> elektrik kesikken kırmızı acil ışık, yeni sesler, müzik.</li>
+          <li><b>Dil desteği:</b> İngilizce ve Rusça arayüz, altyazı ve el kitabı.</li>
         </ul>
       </div>
     </div>
     <div class="face back paper page pl">
-      <div class="label">13 / OYNANIŞ KAYDI</div>
+      <div class="label">21 / OYNANIŞ KAYDI</div>
       <h2>30 SANİYE<br>KAOS</h2>
-      <p class="hook">Gerçek bir tur, iki oyuncunun sesiyle.</p>
+      <p class="hook">Oyundan küçük bir kesit.</p>
     </div>
   </div>
 
-  <!-- 13 sağ: OYNANIŞ videosu | 14 sol: KAPANIŞ -->
-  <div class="leaf" data-sec="0" data-skip data-note="“Son olarak 30 saniyelik gerçek bir tur.” Video kendiliğinden açılır; bitince ileri.">
+  <!-- 21 sağ: OYNANIŞ videosu | 22 sol: KAPANIŞ -->
+  <div class="leaf" data-sec="0" data-skip data-note="“Son olarak oyundan küçük bir kesit.” Video tam ekran açılır; bitince ileri.">
     <div class="face front paper pr">
       <div class="win"><div class="slot" data-video="media/oynanis.mp4" data-name="30 SN OYNANIŞ VİDEOSU"></div></div>
-      <div class="cap">Gerçek oynanış, sesli</div>
+      <div class="cap">Oyundan küçük bir kesit</div>
     </div>
     <div class="face back paper page pl">
-      <div class="label">14 / DOSYA KAPANDI</div>
+      <div class="label">22 / DOSYA KAPANDI</div>
       <h2>СПАСИБО<br>TEŞEKKÜRLER</h2>
       <p class="lead">Project Silent · Solark Studio</p>
       <p class="hook">Serhat Can Bakır · Sefa Selim Tura<br>Mahmut Berk Yaman · Turan Akgün</p>
     </div>
   </div>
 
-  <!-- 14 sağ: logo | ARKA KAPAK -->
+  <!-- 22 sağ: logo | ARKA KAPAK -->
   <div class="leaf" data-sec="8" data-note="Teşekkürler. Sorular?">
     <div class="face front paper pp">
       <div class="closing"><img src="media/logo_acilis.png" alt="Solark Studio ve Project Silent logosu"></div>
       <div class="stamp" style="left:110px;top:540px;font-size:36px;transform:rotate(-8deg)">АРХИВ · ДЕЛО ЗАКРЫТО</div>
     </div>
-    <div class="face back cloth"></div>
+    <div class="face back cloth backcover">
+      <div class="emboss" role="img" aria-label="Solark Studio logosu, kapağa işlenmiş"></div>
+    </div>
   </div>
 
 </div></div></div>
@@ -550,6 +774,20 @@ let showMode=new URLSearchParams(location.search).has('sunum');
 try{if(localStorage.getItem('jamSunum')==='1')showMode=true;}catch(e){}
 function applyMode(){document.body.classList.toggle('sunum',showMode);try{localStorage.setItem('jamSunum',showMode?'1':'0');}catch(e){}render();}
 
+/* ---- renk paleti: oyundaki değer = malzeme dokusunun ortalaması (Assets/Models/Gemi/Textures); dönem tonu yaklaşık ---- */
+const PALETTE=[
+  ['KABİN DUVARI',[136,143,120],'SOVYET İÇ MEKÂN YEŞİLİ',[151,171,131]],
+  ['KONSOLLAR',[100,105,73],'ASKERÎ HAKİ',[90,94,56]],
+  ['DIŞ GÖVDE',[77,98,99],'DONANMA GRİSİ',[104,112,112]],
+  ['KADRAN · ETİKET',[186,178,147],'FİLDİŞİ EMAYE',[222,210,170]],
+  ['ALARM · YILDIZ',[174,56,44],'BAYRAK KIRMIZISI',[204,0,0]],
+  ['PİRİNÇ',[168,142,90],'ROZET PİRİNCİ',[181,150,90]]];
+(()=>{const el=document.getElementById('palette');if(!el)return;
+  const chip=(name,c,tag)=>{const l=(c[0]*.299+c[1]*.587+c[2]*.114)>140;
+    return `<div class="chip ${l?'light':'dark'}" style="background:rgb(${c})"><i>${tag}</i><b>${name}</b>RGB ${c.join(' · ')}</div>`;};
+  el.innerHTML='<div class="cols"><span>OYUNDA</span><span>DÖNEMDE (YAKLAŞIK)</span></div>'+
+    PALETTE.map(r=>`<div class="sw">${chip(r[0],r[1],'OYUN')}${chip(r[2],r[3],'1980’LER')}</div>`).join('');})();
+
 /* ---- görsel yerleri: .webp .jpg .png .gif sırayla denenir; hiçbiri yoksa işaretli yer ---- */
 const EXT=['webp','jpg','png','gif'];
 document.querySelectorAll('img[data-slot]').forEach(img=>{
@@ -566,6 +804,7 @@ const videos=new Map();
 document.querySelectorAll('.slot[data-video]').forEach(s=>{
   const v={src:s.dataset.video,ok:false};videos.set(s,v);
   const draw=()=>{s.classList.toggle('ready',v.ok);s.classList.toggle('missing',!v.ok);
+    const poster=v.ok&&s.dataset.poster;s.classList.toggle('poster',!!poster);s.style.backgroundImage=poster?`url(${s.dataset.poster})`:'';
     s.innerHTML=v.ok?`<big>▶ ${s.dataset.name}</big>HAZIR · TAM EKRAN OYNAR<small>V: TEKRAR OYNAT</small>`
                     :`<big>${s.dataset.name}</big>BURAYA VİDEO GELECEK<small>${v.src} · dosya konunca sesli oynar</small>`;};
   draw();
@@ -576,10 +815,20 @@ document.querySelectorAll('.slot[data-video]').forEach(s=>{
 });
 function slotAt(k){const l=leaves[k];if(!l||k===0)return null;
   const s=l.querySelector('.front .slot[data-video]');return s&&videos.get(s);}
+/* video tam ekran oynar: sayfa zaten tam ekran değilse tiyatro tam ekrana alınır (tuşla başladıysa; not penceresinden
+   başlayınca tarayıcı izin vermez, o zaman pencereyi doldurur). Yalnız kendi açtığımız tam ekran kapatılır. */
+let ownFs=false;
 function playHere(){const v=slotAt(cur);if(!v||!v.ok)return false;
-  tv.src=v.src;tv.currentTime=0;tv.muted=false;tv.play().catch(()=>{});theater.classList.add('on');return true;}
+  tv.src=v.src;tv.currentTime=0;tv.muted=false;tv.play().catch(()=>{});theater.classList.add('on');
+  if(!document.fullscreenElement&&theater.requestFullscreen){
+    try{theater.requestFullscreen().then(()=>{ownFs=true;}).catch(()=>{});}catch(e){}}
+  return true;}
 function stopVideo(){if(!theater.classList.contains('on'))return false;
-  tv.pause();theater.classList.remove('on');return true;}
+  tv.pause();theater.classList.remove('on');
+  if(ownFs&&document.fullscreenElement===theater)document.exitFullscreen().catch(()=>{});
+  ownFs=false;return true;}
+document.addEventListener('fullscreenchange',()=>{   // Esc ile tam ekrandan çıkılırsa video da kapanır
+  if(ownFs&&!document.fullscreenElement){ownFs=false;stopVideo();}});
 tv.addEventListener('ended',stopVideo);
 
 /* ---- sesler: dosya varsa çalar (Serhat'ın sesleri buraya) ---- */
