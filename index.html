@@ -288,6 +288,12 @@ ul.rules b{font-weight:700}
 .pl ul.rules.mini li{font-size:19px;line-height:1.3;margin-top:10px}
 .tight ul.rules li{margin-top:5px;line-height:1.24}
 .tight .stats{margin-top:12px}
+.grid4{position:absolute;left:44px;right:44px;top:160px;display:grid;grid-template-columns:1fr 1fr;gap:48px 26px}
+.grid4 .rf{padding:9px}
+.grid4 .rf:nth-child(odd){transform:rotate(-1.1deg)}
+.grid4 .rf:nth-child(even){transform:rotate(1deg)}
+.grid4 .rf img{aspect-ratio:16/9;object-fit:cover}
+.grid4 figcaption{font-size:12px;top:-13px}
 .tech{margin-top:16px;font:bold 12px Consolas,monospace;letter-spacing:.1em;color:rgba(37,39,32,.65)}
 .slot.ready{cursor:pointer}
 
@@ -414,7 +420,27 @@ body.sunum .slot.missing::after{content:"СЕКРЕТНО";font:bold 34px Consol
       <div class="cap">Geliştirici Mürettebat</div>
     </div>
     <div class="face back paper page pl">
-      <div class="label">02 / GÖRSEL DİL</div>
+      <div class="label">02 / OYUNUN HİKÂYESİ</div>
+      <h2>BİZ<br>KİMİZ?</h2>
+      <p class="lead">İki Sovyet ajanı. Amerikalıların gizli sonarı <b>Project Silent</b>’ı, taşıdığı denizaltıyla birlikte Norfolk’tan çaldık.</p>
+      <div class="ctl sm"><b>AMAÇ</b><span>Dar kanyondan geçip Severomorsk’a, Sovyet sularına ulaşmak.</span></div>
+      <div class="ctl sm"><b>TEHDİT</b><span>Amerikan donanması peşimizde. Derinde ve sessiz kalmalıyız.</span></div>
+      <div class="ctl sm"><b>ZORLUK</b><span>Cihaz huysuz: enerji, soğutma, basınç. Denizaltı arıza verecek; birlikte kalmak şart.</span></div>
+    </div>
+  </div>
+
+  <!-- 2 sağ: intro kareleri | 3 sol: GÖRSEL DİL -->
+  <div class="leaf" data-sec="20" data-note="Introyu izletmiyoruz, kısaca anlat: İki Sovyet ajanıyız. Amerikalıların gizli sonarı Project Silent'ı, denizaltısıyla birlikte Norfolk'tan çaldık. Amerikan donanması peşimizde; dar bir kanyondan geçip Severomorsk'a, Sovyet sularına ulaşmamız lazım. Cihaz huysuz, denizaltı arıza verecek: birlikte kalmak şart.">
+    <div class="face front paper pp">
+      <div class="grid4">
+        <figure class="rf"><img src="media/intro_dosya.webp" alt="Introdan: ABD Donanması dosyası, durum çalındı"><figcaption>INTRO · DOSYA 0417-S</figcaption></figure>
+        <figure class="rf"><img src="media/intro_harita.webp" alt="Introdan: Norfolk'tan Severomorsk'a rota"><figcaption>INTRO · ROTA: SEVEROMORSK</figcaption></figure>
+        <figure class="rf"><img src="media/intro_kabin.webp" alt="Introdan: kabinde iki ajan"><figcaption>INTRO · İKİ AJAN</figcaption></figure>
+        <figure class="rf"><img src="media/intro_sonar.webp" alt="Introdan: sonar, arkadan gelen temaslar"><figcaption>INTRO · PEŞİMİZDELER</figcaption></figure>
+      </div>
+    </div>
+    <div class="face back paper page pl">
+      <div class="label">03 / GÖRSEL DİL</div>
       <h2>PS1 ·<br>RETRO</h2>
       <p class="lead">Oyunu retro, PS1 grafik diline göre tasarladık: 1980’lerin Sovyet denizaltısını bugüne en iyi taşıyacak dil buydu.</p>
       <ul class="rules">
@@ -437,7 +463,7 @@ body.sunum .slot.missing::after{content:"СЕКРЕТНО";font:bold 34px Consol
       </div>
     </div>
     <div class="face back paper page pl">
-      <div class="label">03 / GÖRSEL DİL · İÇ MEKÂN</div>
+      <div class="label">04 / GÖRSEL DİL · İÇ MEKÂN</div>
       <h2>ÇALINTI<br>DENİZALTI</h2>
       <p class="lead">Denizaltı Amerikalıların: Sovyet mürettebat onu sonarla birlikte kaçırıyor. Eski sahiplerinin eşyaları hâlâ yerinde.</p>
       <ul class="rules">
@@ -459,7 +485,7 @@ body.sunum .slot.missing::after{content:"СЕКРЕТНО";font:bold 34px Consol
       </div>
     </div>
     <div class="face back paper page pl">
-      <div class="label">04 / JAM KONUSU: KONTROL</div>
+      <div class="label">05 / JAM KONUSU: KONTROL</div>
       <h2>KONTROL<br>İKİ KİŞİDE</h2>
       <p class="lead">İki Sovyet denizaltıcısı, çaldıkları Amerikan sonarını dar bir kaya kanyonundan Sovyet sularına kaçırır.</p>
       <p class="lead">Burada ekip olmadan kaosa sürüklenmemek elde değil. Karmaşıklığı çözmenin en hızlı yolu ekip olmak.</p>
@@ -480,7 +506,7 @@ body.sunum .slot.missing::after{content:"СЕКРЕТНО";font:bold 34px Consol
       </div>
     </div>
     <div class="face back paper page pl">
-      <div class="label">05 / İKİ KİŞİLİK BULMACALAR</div>
+      <div class="label">06 / İKİ KİŞİLİK BULMACALAR</div>
       <h2 class="q">İKİ KİŞİ NEYİ<br>KONTROL EDİYORUZ?</h2>
       <div class="ctl sm"><b>01 · BASINÇ ALARMI</b><span>Oksijen basıncı hiç durmadan yükselir. İki oyuncu iki pompayı <em>aynı anda</em> basılı tutar; biri bırakırsa boşaltma durur. %100’de tüpler patlar.</span></div>
       <div class="ctl sm"><b>02 · FREKANSI BUL</b><span>Çalınan sonar kilitli. Radyoda sol düğme tam sayı, sağ düğme küsurat; doğru yön tuşuna basınca Mors sinyali akar.</span></div>
@@ -499,7 +525,7 @@ body.sunum .slot.missing::after{content:"СЕКРЕТНО";font:bold 34px Consol
       </div>
     </div>
     <div class="face back paper page pl">
-      <div class="label">06 / KABİNİN DİĞER İŞLERİ</div>
+      <div class="label">07 / KABİNİN DİĞER İŞLERİ</div>
       <h2 class="one">DİĞER BULMACALAR</h2>
       <ul class="rules mini">
         <li><b>Kör atış.</b> Sonardaki tarif eder, joystikteki nişan alıp PUSK’a basar. 4 isabette batarız.</li>
@@ -525,7 +551,7 @@ body.sunum .slot.missing::after{content:"СЕКРЕТНО";font:bold 34px Consol
       </div>
     </div>
     <div class="face back paper page pl">
-      <div class="label">07 / OYNANIŞ KAYDI</div>
+      <div class="label">08 / OYNANIŞ KAYDI</div>
       <h2>1 DAKİKA<br>KABİNDE</h2>
       <p class="hook">Oyundan kurgulanmış bir dakika: iki kişi, tek denizaltı, her şey aynı anda.</p>
     </div>
@@ -538,7 +564,7 @@ body.sunum .slot.missing::after{content:"СЕКРЕТНО";font:bold 34px Consol
       <div class="cap">Oyundan bir dakika</div>
     </div>
     <div class="face back paper page pl">
-      <div class="label">08 / OYUNUN SONU</div>
+      <div class="label">09 / OYUNUN SONU</div>
       <h2 class="one">İKİ SON</h2>
       <div class="win3"><b>İYİ SON</b>Kanyon biter, önde açık okyanus. Denizaltı kendiliğinden yüzeye çıkar: “Sovyet sularındasınız.”</div>
       <div class="win3"><b>KÖTÜ SON</b>Dördüncü torpido ya da patlayan oksijen tüpleri. Denizaltı dibe batar; telsiz seslenir: “Cevap verin, yoldaşlar.” Cevap gelmez.</div>
@@ -555,7 +581,7 @@ body.sunum .slot.missing::after{content:"СЕКРЕТНО";font:bold 34px Consol
       </div>
     </div>
     <div class="face back paper page pl">
-      <div class="label">09 / UI · UX</div>
+      <div class="label">10 / UI · UX</div>
       <h2 class="one">ANA MENÜ</h2>
       <p class="hook">Gizli bir Sovyet dosyası gibi: şablon harfler, Kiril alt başlık, kırmızı “СОВЕРШЕННО СЕКРЕТНО” damgası.</p>
       <ul class="rules">
@@ -576,7 +602,7 @@ body.sunum .slot.missing::after{content:"СЕКРЕТНО";font:bold 34px Consol
       </div>
     </div>
     <div class="face back paper page pl">
-      <div class="label">10 / UI · UX</div>
+      <div class="label">11 / UI · UX</div>
       <h2 class="one">KABİN ARAYÜZÜ</h2>
       <p class="hook">Ekranda neredeyse hiç HUD yok: arayüz kabinin içinde.</p>
       <ul class="rules">
@@ -596,7 +622,7 @@ body.sunum .slot.missing::after{content:"СЕКРЕТНО";font:bold 34px Consol
       </div>
     </div>
     <div class="face back paper page pl">
-      <div class="label">11 / CO-OP · STEAM</div>
+      <div class="label">12 / CO-OP · STEAM</div>
       <h2>EKİP<br>TERMİNALİ</h2>
       <p class="lead">OYNA’ya basan kendi denizaltısının sahibi (host) olur; arkadaşını Steam’den kabine çağırır.</p>
       <ul class="rules">
@@ -615,7 +641,7 @@ body.sunum .slot.missing::after{content:"СЕКРЕТНО";font:bold 34px Consol
       <div class="bigshot"><figure class="rf"><img src="media/ui_ekip.jpg" alt="Oyundan kayıt: ekip terminali, Steam arkadaş listesi"><figcaption>UI · EKİP TERMİNALİ (STEAM DAVETİ)</figcaption></figure></div>
     </div>
     <div class="face back paper page pl tight">
-      <div class="label">12 / CO-OP’TA PERFORMANS</div>
+      <div class="label">13 / CO-OP’TA PERFORMANS</div>
       <h2 class="one">PENCERE CULLING’İ</h2>
       <p class="hook" style="font-size:20px;margin-top:12px">Dışarısı yalnız camdan görünür; Unity yine de arkadaki kayaları çiziyordu.</p>
       <ul class="rules">
@@ -642,7 +668,7 @@ body.sunum .slot.missing::after{content:"СЕКРЕТНО";font:bold 34px Consol
       </div>
     </div>
     <div class="face back paper page pl">
-      <div class="label">13 / NEDEN EĞLENCELİ</div>
+      <div class="label">14 / NEDEN EĞLENCELİ</div>
       <h2>KONUŞMADAN<br>OLMAZ</h2>
       <ul class="rules fun">
         <li><b>Hiçbir iş tek kişilik değil.</b> Oksijeni iki kişi boşaltır; torpidoyu biri görür, öbürü atar.</li>
@@ -672,7 +698,7 @@ body.sunum .slot.missing::after{content:"СЕКРЕТНО";font:bold 34px Consol
       </div>
     </div>
     <div class="face back paper page pl">
-      <div class="label">14 / DOSYA KAPANDI</div>
+      <div class="label">15 / DOSYA KAPANDI</div>
       <h2>СПАСИБО<br>TEŞEKKÜRLER</h2>
       <p class="lead">Project Silent · Solark Studio</p>
       <p class="hook">Serhat Can Bakır · Sefa Selim Tura<br>Mahmut Berk Yaman · Turan Akgün</p>
