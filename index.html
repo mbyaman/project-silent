@@ -208,7 +208,7 @@ ul.rules b{font-weight:700}
 .rf::before{content:"";position:absolute;inset:5px;border:1.5px solid rgba(255,226,190,.55);pointer-events:none;z-index:2}
 .rf img{display:block;width:100%;filter:sepia(.1) contrast(1.03)}
 .rf .slot{position:relative;inset:auto;height:236px}
-.rf figcaption{position:absolute;left:24px;bottom:-14px;z-index:3;font:bold 14px Consolas,monospace;letter-spacing:.12em;
+.rf figcaption{position:absolute;left:24px;top:-15px;z-index:3;font:bold 14px Consolas,monospace;letter-spacing:.12em;
   color:#fff3d6;background:#252720;padding:4px 10px}
 /* mekanik GIF'i: sağ sayfanın tamamı, kırpılmadan */
 .bigshot{position:absolute;left:46px;right:46px;top:170px}
@@ -246,11 +246,11 @@ ul.rules b{font-weight:700}
 .closing img{display:block;width:100%}
 
 /* renk paleti (sağ sayfa) */
-.palette{top:96px}
+.palette{top:78px}
 .palette h3{font-size:40px}
-.swatches{margin-top:18px;display:grid;grid-template-columns:1fr;gap:10px}
+.swatches{margin-top:10px;display:grid;grid-template-columns:1fr;gap:7px}
 .sw{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch}
-.sw .chip{position:relative;height:62px;box-shadow:0 2px 0 rgba(0,0,0,.25),inset 0 0 0 1px rgba(0,0,0,.25);padding:8px 10px;
+.sw .chip{position:relative;height:54px;box-shadow:0 2px 0 rgba(0,0,0,.25),inset 0 0 0 1px rgba(0,0,0,.25);padding:8px 10px;
   display:flex;flex-direction:column;justify-content:flex-end;font:bold 12px Consolas,monospace;letter-spacing:.06em}
 .sw .chip b{font:15px Impact,"Arial Narrow",sans-serif;letter-spacing:.04em}
 .sw .chip.light{color:#1d1e1a}.sw .chip.dark{color:#f3e6c8}
@@ -261,10 +261,26 @@ ul.rules b{font-weight:700}
 /* üç kare (iç mekân) */
 .trio{position:absolute;inset:0}
 .trio .rf{position:absolute;padding:9px}
-.trio .t1{left:60px;top:70px;width:290px;transform:rotate(-2deg)}
-.trio .t2{left:370px;top:96px;width:300px;transform:rotate(1.6deg)}
-.trio .t3{left:170px;top:372px;width:390px;transform:rotate(-.8deg)}
+.trio .t1{left:46px;top:150px;width:280px;transform:rotate(-1.6deg)}
+.trio .t2{left:356px;top:104px;width:320px;transform:rotate(1.4deg)}
+.trio .t3{left:356px;top:410px;width:320px;transform:rotate(-1deg)}
 .trio .rf img{aspect-ratio:auto}
+
+@font-face{font-family:"Caveat Brush";src:url(media/CaveatBrush.ttf)}
+/* mors tebeşir tablosu */
+.morse{position:relative;margin-top:16px;max-width:610px;background:#26302a;padding:26px 16px 10px;border:7px solid #6b4f33;
+  box-shadow:0 6px 14px rgba(0,0,0,.35),inset 0 0 30px rgba(0,0,0,.5);display:grid;grid-template-columns:repeat(5,1fr);gap:2px 10px;
+  font:22px/1.25 "Caveat Brush","Segoe Print","Comic Sans MS",cursive;color:#e9e6d6}
+.morse i{position:absolute;left:18px;top:6px;font:bold 12px Consolas,monospace;letter-spacing:.2em;color:rgba(233,230,214,.6);font-style:normal}
+.morse span{display:flex;gap:10px;align-items:baseline;letter-spacing:.12em;white-space:nowrap}
+.morse b{min-width:16px;font-weight:400;color:#fff7dc}
+/* sigorta kapağının notu */
+.fusenote{margin-top:24px;width:300px;background:#f3df7a;padding:16px 20px 12px;transform:rotate(-2.5deg);
+  box-shadow:0 6px 12px rgba(0,0,0,.3);font:28px/1.25 "Caveat Brush","Segoe Print","Comic Sans MS",cursive;color:#2b2a26;position:relative}
+.fusenote b{display:block;font-weight:400}
+.fusenote i{display:block;margin-top:6px;font:bold 11px Consolas,monospace;letter-spacing:.12em;font-style:normal;color:rgba(43,42,38,.6)}
+.fusenote::before{content:"";position:absolute;left:50%;top:-12px;width:90px;height:24px;margin-left:-45px;background:rgba(232,222,186,.8);transform:rotate(3deg)}
+.pages .one{left:95px;top:100px;width:530px;height:530px;transform:rotate(-1.2deg)}
 
 /* el kitabı sayfaları yelpaze */
 .pages{position:absolute;inset:0}
@@ -423,7 +439,7 @@ body.sunum .slot.missing::after{content:"СЕКРЕТНО";font:bold 34px Consol
       <div class="label">04 / JAM KONUSU: KONTROL</div>
       <h2>KONTROL<br>İKİ KİŞİDE</h2>
       <p class="lead">İki Sovyet denizaltıcısı, çaldıkları Amerikan sonarını dar bir kaya kanyonundan Sovyet sularına kaçırır.</p>
-      <p class="lead">Denizaltının kontrolü tek kişide değil: biri görür, öbürü yönetir. Konuşmadan hiçbir şey çözülmez.</p>
+      <p class="lead">Burada ekip olmadan kaosa sürüklenmemek elde değil. Karmaşıklığı çözmenin en hızlı yolu ekip olmak.</p>
       <div class="stats">
         <div class="stat"><b>2</b><span>OYUNCU · CO-OP</span></div>
         <div class="stat"><b>7–10</b><span>DAKİKA</span></div>
@@ -472,6 +488,7 @@ body.sunum .slot.missing::after{content:"СЕКРЕТНО";font:bold 34px Consol
       <h2 class="one">ŞİFREYİ ÇÖZ</h2>
       <p class="hook">Şifre, radyodaki Mors sinyalinin içinde.</p>
       <div class="ctl"><b>KONTROL</b><span>Mors’u duvardaki tebeşir tablosuyla çöz, kelimeyi sonarın klavyesine yaz. Dört dakikada bir şifre değişir.</span></div>
+      <div class="morse"><i>MORS</i><span><b>A</b>•–</span><span><b>B</b>–•••</span><span><b>C</b>–•–•</span><span><b>D</b>–••</span><span><b>E</b>•</span><span><b>F</b>••–•</span><span><b>G</b>––•</span><span><b>H</b>••••</span><span><b>I</b>••</span><span><b>J</b>•–––</span><span><b>K</b>–•–</span><span><b>L</b>•–••</span><span><b>M</b>––</span><span><b>N</b>–•</span><span><b>O</b>–––</span><span><b>P</b>•––•</span><span><b>Q</b>––•–</span><span><b>R</b>•–•</span><span><b>S</b>•••</span><span><b>T</b>–</span><span><b>U</b>••–</span><span><b>V</b>•••–</span><span><b>W</b>•––</span><span><b>X</b>–••–</span><span><b>Y</b>–•––</span><span><b>Z</b>––••</span></div>
     </div>
   </div>
 
@@ -506,16 +523,17 @@ body.sunum .slot.missing::after{content:"СЕКРЕТНО";font:bold 34px Consol
         <li><b>Hızlanan ping.</b> Torpido yaklaştıkça sesi sıklaşır.</li>
         <li><b>İsabet.</b> Sert sarsıntı, patlama, lambalar titreyip geri gelir.</li>
         <li><b>Dördüncü isabet.</b> Beyaz-kırmızı parlama; denizaltı batar.</li>
+        <li><b>Elektrik kesintisi.</b> Kabin kararır; doğru sigorta inince ışıklar geri gelir.</li>
       </ul>
     </div>
   </div>
 
   <!-- 9 sağ: ambiyans kayıtları | 10 sol: DÜMEN ELEKTRİĞİ -->
-  <div class="leaf" data-sec="15" data-note="Torpido gelirken kabinin havası değişir: köşelerdeki kırmızı lambalar yanıp söner, ping hızlanır. İsabette sarsıntı ve titreyen lambalar; dördüncüde parlama ve batış.">
+  <div class="leaf" data-sec="15" data-note="Torpido gelirken kabinin havası değişir: köşelerdeki kırmızı lambalar yanıp söner, ping hızlanır. İsabette sarsıntı ve titreyen lambalar; dördüncüde parlama ve batış. Elektrik kesilince kabin kararır, sigorta değişince ışıklar geri gelir.">
     <div class="face front paper pp">
       <div class="duo">
         <figure class="rf" style="transform:rotate(-1.2deg)"><img alt="Torpido gelirken kırmızı alarm lambaları" src="media/ambiyans_alarm.webp"><figcaption>OYUNDAN KAYIT · TORPİDO YOLDA</figcaption></figure>
-        <figure class="rf" style="transform:rotate(1deg)"><img alt="İsabet anında titreyen kabin" src="media/ambiyans_isabet.webp"><figcaption>OYUNDAN KAYIT · İSABET</figcaption></figure>
+        <figure class="rf" style="transform:rotate(1deg)"><img alt="Elektrik kesilir, sigortayla ışıklar geri gelir" src="media/ambiyans_kesinti.webp"><figcaption>OYUNDAN KAYIT · KESİNTİ VE SİGORTA</figcaption></figure>
       </div>
     </div>
     <div class="face back paper page pl">
@@ -536,6 +554,7 @@ body.sunum .slot.missing::after{content:"СЕКРЕТНО";font:bold 34px Consol
       <h2 class="one">IŞIKLARI GETİR</h2>
       <p class="hook">Elektrik kesilir: kabin kararır, radyo ve sonar söner.</p>
       <div class="ctl"><b>KONTROL</b><span>Kapağı aç. Yanan lambaların rengi harfi, sayısı rakamı verir: 3 yeşil = Z3. O şalteri indir. Yanlışta yeni bulmaca.</span></div>
+      <div class="fusenote"><b>Yeşil = Z</b><b>Mavi = S</b><b>Turuncu = A</b><b>Mor = F</b><i>kapağın içindeki not</i></div>
     </div>
   </div>
 
@@ -563,13 +582,13 @@ body.sunum .slot.missing::after{content:"СЕКРЕТНО";font:bold 34px Consol
     <div class="face back paper page pl">
       <div class="label">13 / YOL BULMA</div>
       <h2 class="one">HEP KUZEYE</h2>
-      <p class="hook">Dokuz yol var, hepsi çıkışa varır. Rota çizili değil.</p>
+      <p class="hook">Birçok rota var; oyuncular iç güdülerine göre yön seçer.</p>
       <div class="ctl"><b>KONTROL</b><span>Sonar haritasının kenarındaki lambalar: K yeşil = doğru, sarı harf = o yöne dön, kırmızı G = ters. Periskopla dışarı bakılır.</span></div>
     </div>
   </div>
 
   <!-- 13 sağ: pusula + periskop | 14 sol: EL KİTABI -->
-  <div class="leaf" data-sec="12" data-note="Haritada rota yok, oyuncular keşfeder. Pusula lambaları yönü söyler; periskop indirilip dışarı bakılabilir.">
+  <div class="leaf" data-sec="12" data-note="Haritada rota çizili değil; birçok yol var, oyuncular iç güdüleriyle seçer. Pusula lambaları yönü söyler; periskop indirilip dışarı bakılabilir.">
     <div class="face front paper pp">
       <div class="duo">
         <figure class="rf" style="transform:rotate(-1deg)"><img src="media/pusula.gif" alt="Oyundan kayıt: sonar haritası ve pusula lambaları"><figcaption>OYUNDAN KAYIT · PUSULA LAMBALARI</figcaption></figure>
@@ -589,9 +608,7 @@ body.sunum .slot.missing::after{content:"СЕКРЕТНО";font:bold 34px Consol
   <div class="leaf" data-sec="12" data-note="Kabinde 16 sayfalık bir el kitabı var; her sayfada oyundan alınmış animasyon. Başlangıçta eğitim, R-48 telsizden sesle gelir.">
     <div class="face front paper pp">
       <div class="pages">
-        <img class="pg p1" src="media/elkitabi_01.webp" alt="El kitabı sayfası: direksiyon">
-        <img class="pg p2" src="media/elkitabi_05.webp" alt="El kitabı sayfası: radyo frekansı">
-        <img class="pg p3" src="media/elkitabi_09.webp" alt="El kitabı sayfası: sigorta kutusu (animasyonlu)">
+        <img class="pg one" src="media/elkitabi_09.webp" alt="El kitabı sayfası: sigorta kutusu (animasyonlu)">
       </div>
     </div>
     <div class="face back paper page pl">
