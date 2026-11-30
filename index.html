@@ -108,6 +108,17 @@ body.sunum [data-fill-row].empty{display:none!important}
 .s-cover .cyr{margin-top:14px;font:26px var(--mono);letter-spacing:.42em;color:var(--mute)}
 .s-cover .lead{margin-top:28px;font-size:30px;max-width:820px}
 .s-cover .stamp{margin-top:0}
+.jam-medal{position:absolute;right:150px;top:70px;width:250px;text-align:center;z-index:3}
+.jam-medal .hang{transform-origin:50% 0;animation:mdSway 7s ease-in-out infinite;filter:drop-shadow(0 22px 26px rgba(0,0,0,.7)) drop-shadow(0 2px 2px rgba(0,0,0,.6))}
+.jam-medal .medal-svg{display:block;width:250px;height:375px;margin:0 auto}
+@keyframes mdSway{0%,100%{transform:rotate(-2.2deg)}50%{transform:rotate(2.2deg)}}
+.jam-medal .plate{margin:6px auto 0;width:300px;margin-left:-25px;padding:12px 16px 12px;
+  background:linear-gradient(180deg,#e8cf8a,#b8913f 55%,#8a6a2a);color:#2d1f07;
+  box-shadow:0 14px 30px rgba(0,0,0,.6),inset 0 0 0 2px rgba(255,240,190,.55),inset 0 0 0 5px rgba(90,64,20,.45);clip-path:polygon(6% 0,94% 0,100% 50%,94% 100%,6% 100%,0 50%)}
+.jam-medal .plate span{display:block;font:13px var(--mono);letter-spacing:.32em}
+.jam-medal .plate b{display:block;margin-top:4px;font:400 40px/1 var(--head);letter-spacing:.03em;text-shadow:0 1px 0 rgba(255,240,190,.6)}
+.jam-medal .plate i{display:block;margin-top:5px;font:11px var(--mono);font-style:normal;letter-spacing:.3em;opacity:.75}
+@media print{.jam-medal .hang{animation:none}}
 .s-cover .badges{margin-top:34px;display:flex;align-items:center;gap:30px}
 .award{display:flex;align-items:center;gap:14px;padding:10px 18px 10px 12px;border:2px solid var(--brass);background:rgba(201,169,106,.1);
   box-shadow:0 10px 24px rgba(0,0,0,.45)}
@@ -364,12 +375,47 @@ table.sales{width:100%;border-collapse:collapse}
     <p class="lead">İki kişilik Soğuk Savaş dönemi denizaltı kaçış operasyonu.<br><b>İletişim olmadan kurtuluş yok.</b></p>
     <div class="badges">
       <div class="stamp">СОВЕРШЕННО СЕКРЕТНО</div>
-      <div class="award"><div class="medal">1</div><div><b>JAM BİRİNCİSİ</b><span>41PLAYLAB JAM</span></div></div>
     </div>
   </div>
   <div class="meta">
     <img src="media/logo_solark.png" alt="Solark Studio logosu">
     <span><b>SOLARK STUDIO</b><br>2 OYUNCU · ONLINE CO-OP · 7–10 DAKİKALIK TURLAR</span>
+  </div>
+  <div class="jam-medal" role="img" aria-label="41PlayLab Jam birincilik madalyası">
+    <div class="hang">
+      <svg class="medal-svg" viewBox="0 0 200 300" aria-hidden="true">
+        <defs>
+          <linearGradient id="mdRib" x1="0" x2="1"><stop offset="0" stop-color="#7d1a14"/><stop offset=".5" stop-color="#c3322a"/><stop offset="1" stop-color="#6e1611"/></linearGradient>
+          <linearGradient id="mdFold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset=".25" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient>
+          <radialGradient id="mdGold" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff3c4"/><stop offset=".35" stop-color="#e2c072"/><stop offset=".75" stop-color="#b08638"/><stop offset="1" stop-color="#7c5a20"/></radialGradient>
+          <radialGradient id="mdGoldD" cx=".4" cy=".35" r=".9"><stop offset="0" stop-color="#f1d58c"/><stop offset="1" stop-color="#8f6a2a"/></radialGradient>
+          <linearGradient id="mdLeaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4dc98"/><stop offset="1" stop-color="#9a7430"/></linearGradient>
+          <radialGradient id="mdEnamel" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#ff6a55"/><stop offset=".55" stop-color="#c2241b"/><stop offset="1" stop-color="#6d0f0a"/></radialGradient>
+          <clipPath id="mdDisc"><circle cx="100" cy="214" r="70"/></clipPath>
+        </defs>
+        <!-- kurdele -->
+        <path d="M46 4 H154 V104 L100 132 L46 104 Z" fill="url(#mdRib)"/>
+        <rect x="62" y="4" width="7" height="110" fill="#e0bd6a"/>
+        <rect x="131" y="4" width="7" height="110" fill="#e0bd6a"/>
+        <rect x="94" y="4" width="12" height="125" fill="#f0e3c0" opacity=".9"/>
+        <path d="M46 4 H154 V104 L100 132 L46 104 Z" fill="url(#mdFold)"/>
+        <path d="M46 104 L100 132 L154 104" fill="none" stroke="#3d0c08" stroke-width="2" opacity=".6"/>
+        <rect x="40" y="0" width="120" height="10" rx="2" fill="url(#mdGoldD)"/>
+        <!-- halka -->
+        <circle cx="100" cy="136" r="9" fill="none" stroke="url(#mdGoldD)" stroke-width="4"/>
+        <!-- madalyon -->
+        <circle cx="100" cy="214" r="78" fill="#5c4115"/>
+        <circle cx="100" cy="214" r="77" fill="none" stroke="#c9a14f" stroke-width="5" stroke-dasharray="1.6 2.4"/>
+        <circle cx="100" cy="214" r="70" fill="url(#mdGold)"/>
+        <circle cx="100" cy="214" r="69" fill="none" stroke="#fff1bf" stroke-width="1.2" opacity=".7"/>
+        <circle cx="100" cy="214" r="47" fill="url(#mdGoldD)" stroke="#7a5a22" stroke-width="1.5"/>
+        <g fill="url(#mdLeaf)" stroke="#6b4c1c" stroke-width=".6"><ellipse cx="90.1" cy="270.1" rx="9.0" ry="3.8" transform="rotate(222.0 90.1 270.1)"/><ellipse cx="75.4" cy="272.0" rx="8.8" ry="3.7" transform="rotate(171.0 75.4 272.0)"/><ellipse cx="66.5" cy="260.1" rx="8.6" ry="3.6" transform="rotate(248.0 66.5 260.1)"/><ellipse cx="52.5" cy="255.3" rx="8.4" ry="3.5" transform="rotate(197.0 52.5 255.3)"/><ellipse cx="49.7" cy="240.8" rx="8.2" ry="3.5" transform="rotate(274.0 49.7 240.8)"/><ellipse cx="39.1" cy="230.3" rx="8.0" ry="3.4" transform="rotate(223.0 39.1 230.3)"/><ellipse cx="43.0" cy="216.0" rx="7.9" ry="3.3" transform="rotate(300.0 43.0 216.0)"/><ellipse cx="38.2" cy="202.0" rx="7.7" ry="3.2" transform="rotate(249.0 38.2 202.0)"/><ellipse cx="47.9" cy="190.8" rx="7.5" ry="3.1" transform="rotate(326.0 47.9 190.8)"/><ellipse cx="49.7" cy="176.1" rx="7.3" ry="3.1" transform="rotate(275.0 49.7 176.1)"/><ellipse cx="63.4" cy="170.3" rx="7.1" ry="3.0" transform="rotate(352.0 63.4 170.3)"/><ellipse cx="71.4" cy="157.9" rx="6.9" ry="2.9" transform="rotate(301.0 71.4 157.9)"/><ellipse cx="109.9" cy="270.1" rx="9.0" ry="3.8" transform="rotate(138.0 109.9 270.1)"/><ellipse cx="124.6" cy="272.0" rx="8.8" ry="3.7" transform="rotate(189.0 124.6 272.0)"/><ellipse cx="133.5" cy="260.1" rx="8.6" ry="3.6" transform="rotate(112.0 133.5 260.1)"/><ellipse cx="147.5" cy="255.3" rx="8.4" ry="3.5" transform="rotate(163.0 147.5 255.3)"/><ellipse cx="150.3" cy="240.8" rx="8.2" ry="3.5" transform="rotate(86.0 150.3 240.8)"/><ellipse cx="160.9" cy="230.3" rx="8.0" ry="3.4" transform="rotate(137.0 160.9 230.3)"/><ellipse cx="157.0" cy="216.0" rx="7.9" ry="3.3" transform="rotate(60.0 157.0 216.0)"/><ellipse cx="161.8" cy="202.0" rx="7.7" ry="3.2" transform="rotate(111.0 161.8 202.0)"/><ellipse cx="152.1" cy="190.8" rx="7.5" ry="3.1" transform="rotate(34.0 152.1 190.8)"/><ellipse cx="150.3" cy="176.1" rx="7.3" ry="3.1" transform="rotate(85.0 150.3 176.1)"/><ellipse cx="136.6" cy="170.3" rx="7.1" ry="3.0" transform="rotate(8.0 136.6 170.3)"/><ellipse cx="128.6" cy="157.9" rx="6.9" ry="2.9" transform="rotate(59.0 128.6 157.9)"/></g>
+        <polygon points="100.0,172.0 110.0,200.2 139.9,201.0 116.2,219.3 124.7,248.0 100.0,231.0 75.3,248.0 83.8,219.3 60.1,201.0 90.0,200.2" fill="url(#mdEnamel)" stroke="#f1d58c" stroke-width="2.4" stroke-linejoin="round"/>
+        <text x="100" y="229" text-anchor="middle" font-family="Black Ops One, Impact, sans-serif" font-size="42" fill="#fff1c9" stroke="#5a120c" stroke-width="1.4" paint-order="stroke">1</text>
+        <ellipse cx="78" cy="180" rx="46" ry="20" fill="#fff" opacity=".16" transform="rotate(-32 78 180)" clip-path="url(#mdDisc)"/>
+      </svg>
+    </div>
+    <div class="plate"><span lang="en">41PLAYLAB JAM</span><b>BİRİNCİSİ</b><i>★ 2026 ★</i></div>
   </div>
   <div class="icon"><img src="media/ikon.png" alt="Project Silent oyun ikonu"></div>
 </section>
