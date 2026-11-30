@@ -114,7 +114,7 @@ body.ps-edit #psEditBar{display:flex}
 
   function setFill(k,v){document.querySelectorAll(`[data-fill="${k}"]`).forEach(el=>{
     const row=el.closest('[data-fill-row]');
-    if(v){el.textContent=v;el.className='fill done';row&&row.classList.remove('empty');}
+    if(v){el.textContent=v;el.className='fill done';if(!editing&&window.psLinkify)psLinkify(el);row&&row.classList.remove('empty');}
     else{el.textContent='DOLDURUN · '+el.dataset.label;el.className='fill';row&&row.classList.add('empty');}});}
 
   /* ---------- düzenleme modu ---------- */
@@ -128,7 +128,7 @@ body.ps-edit #psEditBar{display:flex}
       say('DÜZENLEME AÇIK · YAZIYA TIKLAYIP YAZIN · ENTER: BİTİR, SHIFT+ENTER: ALT SATIR');}
     else{editing=false;document.activeElement&&document.activeElement.blur&&document.activeElement.blur();
       map.forEach(m=>{m.l.removeAttribute('contenteditable');m.l.removeAttribute('spellcheck');delete m.l.dataset.psEdit;});
-      document.querySelectorAll('[data-fill]').forEach(el=>el.removeAttribute('contenteditable'));
+      document.querySelectorAll('[data-fill]').forEach(el=>{el.removeAttribute('contenteditable');if(el.classList.contains('done')&&window.psLinkify)psLinkify(el);});
       document.body.classList.remove('ps-edit');if(wasSunum)document.body.classList.add('sunum');note.classList.remove('on');
       if(dirty())say('DEĞİŞİKLİKLER TASLAKTA · SİTEYE GİTMESİ İÇİN KAYDET (İNDİR) + GITHUB');}}
 

@@ -332,6 +332,8 @@ table.sales{width:100%;border-collapse:collapse}
 .s-end .contact div{display:flex;flex-direction:column;gap:8px;align-items:center}
 .s-end .contact b{font:13px var(--mono);letter-spacing:.2em;color:var(--mute);font-weight:400}
 .s-end .contact span{font-size:24px}
+a.flink{color:inherit;text-decoration:underline;text-decoration-color:rgba(200,55,42,.7);text-underline-offset:5px;text-decoration-thickness:2px;cursor:pointer}
+a.flink:hover{color:var(--red)}
 
 /* ---------- arayüz ---------- */
 #progress{position:fixed;left:0;bottom:0;height:3px;background:var(--red);transition:width .4s;z-index:60}
@@ -767,9 +769,14 @@ addEventListener('resize',fit);fit();
 function say(t){toast.textContent=t;toast.classList.add('on');clearTimeout(say.h);say.h=setTimeout(()=>toast.classList.remove('on'),1600);}
 
 /* doldurulacak alanlar */
+/* e-posta ve bağlantılar tıklanabilir olur */
+window.psLinkify=el=>{const v=el.textContent.trim();let href='';
+  if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))href='mailto:'+v;else if(/^https?:\/\/\S+$/.test(v))href=v;
+  if(!href)return;const a=document.createElement('a');a.href=href;a.textContent=v;a.className='flink';
+  if(href.startsWith('http')){a.target='_blank';a.rel='noopener';}el.textContent='';el.appendChild(a);};
 document.querySelectorAll('[data-fill]').forEach(el=>{
   const v=(FILL[el.dataset.fill]||'').trim(),row=el.closest('[data-fill-row]');
-  if(v){el.textContent=v;el.className='fill done';row?.classList.remove('empty');}
+  if(v){el.textContent=v;el.className='fill done';psLinkify(el);row?.classList.remove('empty');}
   else{el.textContent='DOLDURUN · '+el.dataset.label;el.className='fill';row?.classList.add('empty');}
 });
 
@@ -850,6 +857,7 @@ addEventListener('keydown',e=>{
 });
 addEventListener('click',e=>{
   if(theater.contains(e.target))return;
+  if(e.target.closest&&e.target.closest('a[href]'))return;                // bağlantıya tıklamak sayfa çevirmez
   if(e.target.closest('[data-video]')&&slides[cur].contains(e.target)){playHere();return;}
   go(e.clientX<innerWidth*0.3&&cur>0?-1:1);});
 let tx=null;
