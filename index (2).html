@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project Silent · Yayıncı Sunumu · Solark Studio</title>
+<meta name="description" content="Project Silent: iki kişilik online co-op Soğuk Savaş denizaltı kaçışı. Solark Studio yayıncı sunumu.">
+<link rel="icon" href="media/ikon.png">
+<style>
+/* =====================================================================
+   DOLDURULACAK ALANLAR: aşağıdaki FILL nesnesi (script'in en üstünde).
+   Boş bırakılan alan hazırlık modunda kesik çizgili kutu olarak görünür,
+   sunum modunda (P tuşu ya da adreste ?sunum) satırıyla birlikte gizlenir.
+   ===================================================================== */
+@font-face{font-family:"Black Ops One";src:url(media/fonts/BlackOpsOne-Regular.ttf)}
+@font-face{font-family:"Barlow SC";src:url(media/fonts/BarlowSemiCondensed-Regular.ttf);font-weight:400}
+@font-face{font-family:"Barlow SC";src:url(media/fonts/BarlowSemiCondensed-Medium.ttf);font-weight:500}
+@font-face{font-family:"Barlow SC";src:url(media/fonts/BarlowSemiCondensed-SemiBold.ttf);font-weight:600}
+@font-face{font-family:"Barlow SC";src:url(media/fonts/BarlowSemiCondensed-Bold.ttf);font-weight:700}
+@font-face{font-family:"VT323";src:url(media/fonts/VT323-Regular.ttf)}
+@font-face{font-family:"PT Mono";src:url(media/fonts/PTM55FT.ttf)}
+
+:root{
+  color-scheme:dark;
+  --bg:#0c0d0a; --panel:#15160f; --line:rgba(239,230,207,.14);
+  --ink:#efe6cf; --mute:#a69e88; --dim:#6f6a5b;
+  --red:#c8372a; --red-d:#8f2219; --green:#9fe08a; --brass:#c9a96a; --paper:#e9dcb7;
+  --head:"Black Ops One",Impact,"Arial Narrow",sans-serif;
+  --body:"Barlow SC","Segoe UI",Arial,sans-serif;
+  --mono:"PT Mono",Consolas,"Courier New",monospace;
+  --crt:"VT323",Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#050504;color:var(--ink);font-family:var(--body);-webkit-font-smoothing:antialiased}
+body{user-select:none}
+
+/* ---------- sahne: 1600×900, ekrana sığdırılır ---------- */
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center;overflow:hidden;background:var(--bg)}
+#stage::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse 80% 70% at 50% 45%,rgba(201,169,106,.07),transparent 70%),
+             radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55) 100%)}
+#stage::after{content:"";position:absolute;inset:0;z-index:50;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+
+/* ---------- slayt ---------- */
+.slide{position:absolute;inset:0;padding:112px 100px 90px;opacity:0;visibility:hidden;z-index:1;
+  transform:translateX(26px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1),visibility 0s .55s}
+.slide.on{opacity:1;visibility:visible;transform:none;transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1),visibility 0s}
+.slide.prev{transform:translateX(-26px)}
+
+/* üst ve alt şerit (her slaytta) */
+.bar{position:absolute;left:100px;right:100px;top:40px;display:flex;justify-content:space-between;align-items:center;
+  font:13px var(--mono);letter-spacing:.2em;color:var(--dim);border-bottom:1px solid var(--line);padding-bottom:12px}
+.bar b{color:var(--red);font-weight:400}
+.foot{position:absolute;left:100px;right:100px;bottom:36px;display:flex;justify-content:space-between;
+  font:13px var(--mono);letter-spacing:.2em;color:var(--dim)}
+.foot .num{color:var(--mute)}
+
+/* yazı */
+.label{font:15px var(--mono);letter-spacing:.24em;color:var(--red);text-transform:uppercase}
+.label i{font-style:normal;color:var(--dim);margin:0 10px}
+h1{font:400 112px/0.92 var(--head);letter-spacing:.01em;text-transform:uppercase}
+h2{margin-top:16px;font:400 66px/1 var(--head);letter-spacing:.01em;text-transform:uppercase}
+h2 em,h1 em{font-style:normal;color:var(--red)}
+.lead{margin-top:24px;font-size:28px;line-height:1.38;color:#ddd4bd;font-weight:400;max-width:760px}
+.lead b{color:var(--ink);font-weight:600}
+p.small{font-size:20px;line-height:1.4;color:var(--mute)}
+.crt{font-family:var(--crt);color:var(--green);letter-spacing:.06em}
+
+/* görsel çerçevesi: kırmızı etiketli "dosya fotoğrafı" */
+.shot{position:relative;background:#000;outline:1px solid rgba(239,230,207,.22);outline-offset:6px;box-shadow:0 18px 40px rgba(0,0,0,.55)}
+.shot img{display:block;width:100%;height:100%;object-fit:cover}
+.shot figcaption{position:absolute;left:14px;top:-13px;z-index:2;font:13px var(--mono);letter-spacing:.16em;color:var(--ink);
+  background:var(--red-d);padding:4px 10px;white-space:nowrap}
+
+/* damga */
+.stamp{display:inline-block;font:22px var(--mono);letter-spacing:.3em;color:var(--red);border:3px solid var(--red);
+  padding:6px 16px;transform:rotate(-4deg);opacity:.85}
+
+/* kartlar */
+.cards{display:grid;gap:26px}
+.card{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--red);padding:24px 26px}
+.card .k{font:14px var(--mono);letter-spacing:.2em;color:var(--red)}
+.card h3{margin-top:10px;font:400 30px/1.05 var(--head);text-transform:uppercase}
+.card p{margin-top:10px;font-size:21px;line-height:1.38;color:#d3cab3}
+
+/* sayılar */
+.stats{display:flex;gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{flex:1;padding:18px 22px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:none;padding-left:0}
+.stat b{display:block;font:400 54px/1 var(--head);color:var(--ink)}
+.stat span{display:block;margin-top:8px;font:13px var(--mono);letter-spacing:.18em;color:var(--mute)}
+
+/* doldurulacak alan */
+.slide .fill{display:inline-block;min-width:220px;padding:4px 12px;border:2px dashed rgba(200,55,42,.7);color:var(--red);
+  font:15px var(--mono);letter-spacing:.14em;background:rgba(200,55,42,.06)}
+.slide .fill.done{border:none;padding:0;min-width:0;background:none;color:inherit;font:inherit;letter-spacing:inherit}
+body.sunum [data-fill-row].empty{display:none!important}
+
+/* ---------- 01 KAPAK ---------- */
+.s-cover{padding:0}
+.s-cover .bg{position:absolute;inset:0;background:url(media/coop_kabin.jpg) center/cover;filter:saturate(.8) contrast(1.05)}
+.s-cover .bg::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(8,9,7,.97) 0%,rgba(8,9,7,.9) 38%,rgba(8,9,7,.35) 70%,rgba(8,9,7,.55) 100%),
+             linear-gradient(0deg,rgba(8,9,7,.9),transparent 40%)}
+.s-cover .inner{position:absolute;left:100px;top:150px;width:860px}
+.s-cover h1{margin-top:22px;font-size:150px}
+.s-cover .cyr{margin-top:14px;font:26px var(--mono);letter-spacing:.42em;color:var(--mute)}
+.s-cover .lead{margin-top:34px;font-size:34px;max-width:720px}
+.s-cover .stamp{margin-top:34px}
+.s-cover .meta{position:absolute;left:100px;bottom:70px;display:flex;align-items:center;gap:28px}
+.s-cover .meta img{width:76px;height:76px;background:#000;padding:4px}
+.s-cover .meta span{font:15px var(--mono);letter-spacing:.22em;color:var(--mute);line-height:1.8}
+.s-cover .meta span b{color:var(--ink);font-weight:400}
+.s-cover .icon{position:absolute;right:100px;bottom:70px;width:150px;height:150px;border-radius:22px;overflow:hidden;
+  box-shadow:0 20px 50px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.12)}
+.s-cover .icon img{width:100%;height:100%;display:block}
+
+/* ---------- 02 TEK CÜMLE ---------- */
+.s-hook .left{position:absolute;left:100px;top:132px;width:800px}
+.s-hook h2{font-size:84px}
+.s-hook .right{position:absolute;right:100px;top:150px;width:560px;height:315px}
+.s-hook .cards{position:absolute;left:100px;right:100px;bottom:110px;grid-template-columns:repeat(3,1fr)}
+
+/* ---------- 03 HİKÂYE ---------- */
+.s-story .left{position:absolute;left:100px;top:132px;width:640px}
+.rows{margin-top:30px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:130px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--line)}
+.row b{font:14px/1.9 var(--mono);letter-spacing:.2em;color:var(--red);font-weight:400}
+.row span{font-size:23px;line-height:1.36;color:#ddd4bd}
+.s-story .grid{position:absolute;right:100px;top:200px;width:740px;display:grid;grid-template-columns:1fr 1fr;gap:34px 26px}
+.s-story .grid .shot{aspect-ratio:960/516}
+
+/* ---------- 04 VİDEO ---------- */
+.s-video .left{position:absolute;left:100px;top:132px;width:360px}
+.s-video .player{position:absolute;right:100px;top:132px;width:1000px;height:562px;cursor:pointer;
+  background:#000 url(media/oynanis_poster.jpg) center/cover}
+.s-video .player::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.38);transition:background .25s}
+.s-video .player:hover::before{background:rgba(0,0,0,.2)}
+.s-video .play{position:absolute;left:50%;top:50%;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;
+  background:rgba(200,55,42,.92);box-shadow:0 0 0 10px rgba(200,55,42,.25),0 20px 40px rgba(0,0,0,.6)}
+.s-video .play::after{content:"";position:absolute;left:47px;top:36px;border-left:38px solid #fff;border-top:24px solid transparent;border-bottom:24px solid transparent}
+.s-video .player figcaption{top:-13px}
+.s-video .hint{position:absolute;left:24px;bottom:20px;font:14px var(--mono);letter-spacing:.18em;color:rgba(239,230,207,.85)}
+
+/* ---------- 05 DÖNGÜ ---------- */
+.s-loop .steps{position:absolute;left:100px;right:100px;top:300px;display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.step{position:relative}
+.step .shot{aspect-ratio:16/10}
+.step .n{margin-top:26px;font:14px var(--mono);letter-spacing:.2em;color:var(--red)}
+.step h3{margin-top:8px;font:400 30px/1.05 var(--head);text-transform:uppercase}
+.step p{margin-top:10px;font-size:20px;line-height:1.38;color:#d3cab3}
+.step:not(:last-child)::after{content:"→";position:absolute;right:-24px;top:72px;font:28px var(--mono);color:var(--red)}
+.s-loop .note{position:absolute;left:100px;right:100px;bottom:96px;display:flex;align-items:center;gap:18px;
+  padding:16px 22px;background:var(--panel);border:1px solid var(--line);font-size:22px;color:#ddd4bd}
+.s-loop .note b{font:14px var(--mono);letter-spacing:.2em;color:var(--green);font-weight:400;white-space:nowrap}
+
+/* ---------- 06 FARK ---------- */
+.s-diff .cards{position:absolute;left:100px;right:100px;top:270px;grid-template-columns:repeat(3,1fr)}
+.s-diff .card{padding:0;border-top:none;background:none;border:none}
+.s-diff .card .shot{aspect-ratio:16/10;margin-bottom:24px}
+.s-diff .card .k{margin-top:4px}
+.s-diff .quote{position:absolute;left:100px;right:100px;bottom:96px;font-size:24px;color:var(--mute);border-left:3px solid var(--red);padding-left:20px}
+.s-diff .quote b{color:var(--ink);font-weight:600}
+
+/* ---------- 07 GÖRSEL KİMLİK ---------- */
+.s-art .left{position:absolute;left:100px;top:132px;width:600px}
+ul.list{margin-top:26px;list-style:none}
+ul.list li{position:relative;padding-left:30px;margin-top:14px;font-size:23px;line-height:1.36;color:#ddd4bd}
+ul.list li::before{content:"";position:absolute;left:2px;top:12px;width:11px;height:11px;background:var(--red)}
+ul.list li b{color:var(--ink);font-weight:600}
+.s-art .collage{position:absolute;right:100px;top:140px;width:760px;height:650px}
+.s-art .collage .shot{position:absolute}
+.s-art .c1{left:0;top:0;width:760px;height:330px}
+.pal{position:absolute;left:0;top:362px;width:760px}
+.pal-head{display:flex;justify-content:space-between;font:13px var(--mono);letter-spacing:.2em;color:var(--red);border-bottom:1px solid var(--line);padding-bottom:8px}
+.pal-head span:last-child{color:var(--mute)}
+.pal-grid{margin-top:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px 16px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.chip{position:relative;height:104px;padding:10px;display:flex;flex-direction:column;justify-content:flex-end;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.3)}
+.chip i{position:absolute;right:8px;top:7px;font:10px var(--mono);font-style:normal;letter-spacing:.12em;opacity:.75}
+.chip b{font:700 14px/1.1 var(--body);text-transform:uppercase;letter-spacing:.02em}
+.chip span{margin-top:4px;font:11px var(--mono);letter-spacing:.04em;opacity:.85}
+.chip.lt{color:#1a1b16}.chip.dk{color:#f3e9cf}
+.pal-note{margin-top:10px;font:12px var(--mono);letter-spacing:.06em;color:var(--dim)}
+
+/* ---------- 08 KİTLE ---------- */
+.s-market .cards{position:absolute;left:100px;right:100px;top:290px;grid-template-columns:repeat(3,1fr)}
+.s-market .why{position:absolute;left:100px;right:100px;top:580px;display:grid;grid-template-columns:240px 1fr;gap:26px;
+  border-top:1px solid var(--line);padding-top:22px}
+.s-market .why b{font:14px/1.8 var(--mono);letter-spacing:.2em;color:var(--red);font-weight:400}
+.s-market .why p{font-size:23px;line-height:1.4;color:#ddd4bd}
+.s-market .why .data{margin-top:12px}
+
+/* ---------- 09 BENZER OYUNLAR ---------- */
+table.comps{position:absolute;left:100px;right:100px;top:290px;border-collapse:collapse;width:calc(100% - 200px)}
+.comps th{text-align:left;font:13px var(--mono);letter-spacing:.2em;color:var(--mute);font-weight:400;padding:0 18px 12px 0;border-bottom:1px solid var(--line)}
+.comps td{padding:17px 18px 17px 0;border-bottom:1px solid var(--line);font-size:21px;line-height:1.32;color:#d3cab3;vertical-align:top}
+.comps td:first-child{font:400 24px/1.1 var(--head);color:var(--ink);width:330px;text-transform:uppercase}
+.comps td:nth-child(2){width:420px}
+.comps tr.us td{background:rgba(200,55,42,.1);color:var(--ink)}
+.comps tr.us td:first-child{color:var(--red);padding-left:16px}
+
+/* ---------- 10 DURUM ---------- */
+.s-status .left{position:absolute;left:100px;top:132px;width:700px}
+.checks{position:absolute;left:100px;top:330px;width:830px;display:grid;grid-template-columns:1fr 1fr;gap:4px 34px}
+.checks div{display:flex;gap:14px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line);font-size:21px;line-height:1.3;color:#ddd4bd}
+.checks div::before{content:"✓";font:20px var(--mono);color:var(--green);flex:none}
+.s-status .side{position:absolute;right:100px;top:132px;width:500px}
+.s-status .side .shot{height:300px}
+.s-status .todo{margin-top:34px}
+.s-status .todo .label{display:block;margin-bottom:6px;font-size:14px}
+.s-status .todo .label::before{content:none}
+.s-status .todo div{display:flex;gap:14px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line);font-size:20px;color:var(--mute)}
+.s-status .todo div::before{content:"○";font:18px var(--mono);color:var(--brass);flex:none}
+.tech{position:absolute;left:100px;right:100px;bottom:92px;display:flex;flex-wrap:wrap;gap:10px}
+.tech span{font:13px var(--mono);letter-spacing:.14em;color:var(--mute);border:1px solid var(--line);padding:7px 12px}
+.tech span b{color:var(--green);font-weight:400}
+
+/* ---------- 11 YOL HARİTASI ---------- */
+.road{position:absolute;left:100px;right:100px;top:330px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.road::before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:var(--line)}
+.phase{position:relative;padding-top:42px}
+.phase::before{content:"";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:var(--bg);border:3px solid var(--brass)}
+.phase.now::before{background:var(--green);border-color:var(--green);box-shadow:0 0 0 6px rgba(159,224,138,.18)}
+.phase .k{font:14px var(--mono);letter-spacing:.2em;color:var(--brass)}
+.phase.now .k{color:var(--green)}
+.phase h3{margin-top:8px;font:400 30px/1.05 var(--head);text-transform:uppercase}
+.phase ul{margin-top:14px;list-style:none}
+.phase li{margin-top:8px;font-size:20px;line-height:1.35;color:#d3cab3;padding-left:18px;position:relative}
+.phase li::before{content:"–";position:absolute;left:0;color:var(--dim)}
+.phase .when{margin-top:20px;padding-top:12px;border-top:1px dashed rgba(200,55,42,.55)}
+.phase .when::before{content:"HEDEF TARİH";display:block;margin-bottom:6px;font:13px var(--mono);letter-spacing:.2em;color:var(--mute)}
+.slide .phase .when .fill.done{display:block;font:400 38px/1 var(--head);color:var(--red);letter-spacing:.02em}
+.s-road .later{position:absolute;left:100px;right:100px;top:680px;font-size:22px;color:var(--mute);border-left:3px solid var(--brass);padding-left:20px}
+.s-road .later b{color:var(--ink);font-weight:600}
+
+/* ---------- 12 EKİP ---------- */
+.team{position:absolute;left:100px;right:100px;top:300px;display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+.member .shot{aspect-ratio:1/1}
+.member h3{margin-top:24px;font:400 28px/1.05 var(--head);text-transform:uppercase}
+.member span{display:block;margin-top:8px;font:14px var(--mono);letter-spacing:.16em;color:var(--red)}
+.s-team .studio{position:absolute;right:100px;top:128px;width:130px;height:130px;background:#000;padding:8px;border:1px solid var(--line)}
+.s-team .studio img{width:100%;height:100%;display:block}
+.s-team .proof{position:absolute;left:100px;right:100px;bottom:96px;font-size:23px;color:#ddd4bd;border-left:3px solid var(--green);padding-left:20px}
+.s-team .proof b{color:var(--ink);font-weight:600}
+
+/* ---------- 13 İŞ MODELİ + TALEP ---------- */
+/* pazar verisi */
+.salesbox{position:absolute;left:100px;right:100px;top:244px}
+table.sales{width:100%;border-collapse:collapse}
+.sales th{text-align:left;font:13px var(--mono);letter-spacing:.2em;color:var(--mute);font-weight:400;padding:0 16px 10px 0;border-bottom:1px solid var(--line)}
+.sales td{padding:9px 16px 9px 0;border-bottom:1px solid var(--line);font-size:17px;line-height:1.28;color:#d3cab3;vertical-align:top}
+.sales td:first-child{width:290px;font:400 20px/1.1 var(--head);color:var(--ink);text-transform:uppercase}
+.sales td:first-child small{display:block;margin-top:3px;font:12px var(--mono);letter-spacing:.14em;color:var(--dim);text-transform:none}
+.sales td:nth-child(2){width:270px}
+.sales td:nth-child(3){width:400px;color:var(--ink);font-weight:600}
+.sales tr.jam td{background:rgba(159,224,138,.08)}
+.sales tr.jam td:first-child{color:var(--green);padding-left:14px}
+.s-sales .take{margin-top:22px;font-size:22px;line-height:1.38;color:#ddd4bd;border-left:3px solid var(--red);padding-left:20px}
+.s-sales .take b{color:var(--ink);font-weight:600}
+.src{margin-top:12px;font:12px var(--mono);letter-spacing:.06em;color:var(--dim)}
+/* steam sürümü */
+.s-ask .col{position:absolute;top:132px}
+.s-ask .c1{left:100px;width:640px}
+.s-ask .c2{left:820px;right:100px}
+.s-biz .facts div{padding:12px 0}
+.s-biz .facts span,.slide .s-biz .facts .fill.done,.s-biz .facts .fill.done{font-size:21px}
+.slide .facts .fill.done{font-size:21px;color:var(--ink)}
+.s-biz .c2 .facts div{grid-template-columns:170px 1fr}
+.wl{margin-top:26px;border:1px solid var(--line);border-top:3px solid var(--green);background:var(--panel);padding:16px 20px}
+.wl .k{font:13px var(--mono);letter-spacing:.2em;color:var(--green)}
+.wl table{width:100%;margin-top:10px;border-collapse:collapse}
+.wl th{text-align:left;font:12px var(--mono);letter-spacing:.16em;color:var(--mute);font-weight:400;padding:0 0 6px}
+.wl td{padding:7px 0;border-top:1px solid var(--line);font-size:20px;color:var(--ink)}
+.wl td b{font:400 26px var(--head);color:var(--green);margin-right:8px}
+.wl p{margin-top:10px;font:12px/1.5 var(--mono);letter-spacing:.04em;color:var(--dim)}
+/* talep */
+.s-ask2 .need{position:absolute;left:100px;right:100px;top:300px;margin:0;grid-template-columns:repeat(4,1fr);gap:24px}
+.s-ask2 .need .card{padding:24px 24px 28px}
+.s-ask2 .need .card h3{font-size:28px}
+.s-ask2 .need .card p{font-size:21px}
+.s-ask2 .give{position:absolute;left:100px;right:100px;top:560px;margin:0;font-size:24px}
+.facts{margin-top:30px;border-top:1px solid var(--line)}
+.facts div{display:grid;grid-template-columns:200px 1fr;gap:18px;align-items:center;padding:17px 0;border-bottom:1px solid var(--line)}
+.facts b{font:14px var(--mono);letter-spacing:.2em;color:var(--mute);font-weight:400}
+.facts span{font-size:24px;color:var(--ink)}
+.need{margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.need .card{padding:20px 22px}
+.need .card h3{font-size:25px;margin-top:6px}
+.need .card p{font-size:19px}
+.give{margin-top:28px;padding-top:18px;border-top:1px solid var(--line);font-size:21px;line-height:1.45;color:#ddd4bd}
+.give b{font:14px var(--mono);letter-spacing:.2em;color:var(--green);font-weight:400;margin-right:10px}
+
+/* ---------- 14 KAPANIŞ ---------- */
+.s-end{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:60px}
+.s-end .logo{width:900px;background:#000;padding:0;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+.s-end .logo img{display:block;width:100%}
+.s-end h2{margin-top:44px;font-size:72px}
+.s-end h2 small{display:block;margin-top:12px;font:22px var(--mono);letter-spacing:.42em;color:var(--mute)}
+.s-end .contact{margin-top:34px;display:flex;gap:46px;justify-content:center}
+.s-end .contact div{display:flex;flex-direction:column;gap:8px;align-items:center}
+.s-end .contact b{font:13px var(--mono);letter-spacing:.2em;color:var(--mute);font-weight:400}
+.s-end .contact span{font-size:24px}
+
+/* ---------- arayüz ---------- */
+#progress{position:fixed;left:0;bottom:0;height:3px;background:var(--red);transition:width .4s;z-index:60}
+#toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);font:14px var(--mono);letter-spacing:.14em;
+  color:var(--ink);background:rgba(143,34,25,.95);padding:8px 16px;opacity:0;transition:opacity .4s;pointer-events:none;z-index:600}
+#toast.on{opacity:1}
+#theater{position:fixed;inset:0;z-index:500;background:#000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .4s}
+#theater.on{opacity:1;pointer-events:auto}
+#theater video{width:100%;height:100%;object-fit:contain;background:#000}
+#theater .skip{position:absolute;left:22px;top:16px;font:12px var(--mono);letter-spacing:.14em;color:rgba(239,230,207,.4)}
+#rotate{display:none}
+@media (orientation:portrait) and (max-width:900px){
+  #rotate{display:flex;position:fixed;inset:0;z-index:999;align-items:center;justify-content:center;
+    background:#111;color:var(--ink);font:20px/1.5 var(--mono);letter-spacing:.2em;text-align:center;padding:30px}
+}
+
+/* ---------- PDF / baskı: her slayt bir sayfa ---------- */
+@page{size:1600px 900px;margin:0}
+@media print{
+  html,body{overflow:visible;height:auto;background:var(--bg)}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #stage{position:static;transform:none!important;width:1600px;height:auto;overflow:visible}
+  #stage::before,#stage::after{display:none}
+  .slide{position:relative;width:1600px;height:900px;opacity:1;visibility:visible;transform:none;transition:none;
+    page-break-after:always;break-after:page;overflow:hidden;background:var(--bg)}
+  #progress,#toast,#theater,#rotate{display:none!important}
+  [data-fill-row].empty{display:none!important}
+}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- ============ 01 · KAPAK ============ -->
+<section class="slide s-cover" data-title="Kapak" data-note="Merhaba, biz Solark Studio. Size Project Silent'ı anlatacağız: iki kişilik, online co-op bir Soğuk Savaş denizaltı kaçışı. Tek cümleyle: konuşmadan kurtuluş yok.">
+  <div class="bg"></div>
+  <div class="inner">
+    <div class="label">Yayıncı sunumu <i>·</i> Dosya № 0417</div>
+    <h1 lang="en">Project<br>Silent</h1>
+    <div class="cyr">ПРОЕКТ ТИШИНА</div>
+    <p class="lead">İki kişilik Soğuk Savaş dönemi denizaltı kaçış operasyonu.<br><b>İletişim olmadan kurtuluş yok.</b></p>
+    <div class="stamp">СОВЕРШЕННО СЕКРЕТНО</div>
+  </div>
+  <div class="meta">
+    <img src="media/logo_solark.png" alt="Solark Studio logosu">
+    <span><b>SOLARK STUDIO</b><br>2 OYUNCU · ONLINE CO-OP · 7–10 DAKİKALIK TURLAR</span>
+  </div>
+  <div class="icon"><img src="media/ikon.png" alt="Project Silent oyun ikonu"></div>
+</section>
+
+<!-- ============ 02 · TEK CÜMLE ============ -->
+<section class="slide s-hook" data-title="Oyun tek cümlede" data-note="Tek cümleyle: Keep Talking and Nobody Explodes'un iletişim gerilimi, bir Soğuk Savaş denizaltısının kabininde. 1985'teyiz; iki Sovyet ajanı çaldıkları Amerikan denizaltısını kanyondan kaçırıyor. Kabindeki her sistem bir bulmaca ve hepsi aynı anda bozuluyor. Üç temel direk: iletişim, üst üste binen krizler, kısa turlar.">
+  <div class="left">
+    <div class="label">01 <i>/</i> Oyun</div>
+    <h2>İLETİŞİM OLMADAN<br><em>kurtuluş yok.</em></h2>
+    <p class="lead"><b>Keep Talking and Nobody Explodes</b> gerilimi, bir <b>Soğuk Savaş denizaltısının</b> dar kabininde. İki oyuncu çalıntı bir denizaltıyı kanyondan kaçırır; kabindeki her sistem bir bulmacadır ve hepsi aynı anda bozulur.</p>
+  </div>
+  <figure class="shot right"><img src="media/coop_tarif.jpg" alt="Bir oyuncu öbürüne tarif ediyor"><figcaption>İKİ OYUNCU ÇIKAN KRİZLER BİRLİKTE YÖNETİLİR</figcaption></figure>
+  <div class="cards">
+    <div class="card"><div class="k">01</div><h3>İletişim oyunun kendisi</h3><p>“Sola, biraz yukarı… ATEŞ!” Bir oyuncu haber verirken, kontrol öbüründe.</p></div>
+    <div class="card"><div class="k">02</div><h3>Krizler üst üste gelir</h3><p>Elektrik, kablo, şifre, torpido, oksijen gibi çeşitli bulmacalar var. Gerilim dalga dalga yükselir.</p></div>
+    <div class="card"><div class="k">03</div><h3>Kısa, tekrar oynanır</h3><p>Bir tur 7–10 dakika. Batınca “bir daha” demek ve oyunu yeniden denemek kolaydır.</p></div>
+  </div>
+  <div class="bar"><span>ДЕЛО № 0417 · <b lang="en">PROJECT SILENT</b></span><span>SOLARK STUDIO</span></div>
+  <div class="foot"><span>OYUN</span><span class="num"></span></div>
+</section>
+
+<!-- ============ 03 · HİKÂYE ============ -->
+<section class="slide s-story" data-title="Kurgu" data-note="Kurgu basit ve güçlü: 1985, iki Sovyet ajanı Amerikalıların gizli sonarı Project Silent'ı taşıdığı denizaltıyla birlikte Norfolk'tan çaldı. Amerikan donanması peşlerinde. Dar bir kanyondan geçip Severomorsk'a ulaşmaları gerek. Oyun, introdaki bu sinematik ile açılıyor: Rusça seslendirme, Türkçe altyazı.">
+  <div class="left">
+    <div class="label">02 <i>/</i> Kurgu</div>
+    <h2>1985.<br><em>Çalıntı</em> bir sonar.</h2>
+    <div class="rows">
+      <div class="row"><b>DURUM</b><span>İki Sovyet ajanı, ABD’nin gizli sonarı <strong>Project Silent</strong>’ı denizaltısıyla birlikte Norfolk’tan çaldı.</span></div>
+      <div class="row"><b>AMAÇ</b><span>Dar bir kaya kanyonundan geçip Severomorsk’a, Sovyet sularına ulaşmak.</span></div>
+      <div class="row"><b>TEHDİT</b><span>Amerikan donanması peşte. Denizaltı huysuz; arıza üstüne arıza verir. Ajanlar çalıntı denizaltını kontrol etmeye çalışır.</span></div>
+    </div>
+  </div>
+  <div class="grid">
+    <figure class="shot"><img src="media/intro_dosya.webp" alt="Introdan: ABD Donanması dosyası, durum çalındı"><figcaption>INTRO · DOSYA 0417-S</figcaption></figure>
+    <figure class="shot"><img src="media/intro_harita.webp" alt="Introdan: Norfolk'tan Severomorsk'a rota"><figcaption>ROTA: SEVEROMORSK</figcaption></figure>
+    <figure class="shot"><img src="media/intro_kabin.webp" alt="Introdan: kabinde iki ajan"><figcaption>İKİ AJAN</figcaption></figure>
+    <figure class="shot"><img src="media/intro_sonar.webp" alt="Introdan: sonar, arkadan gelen temaslar"><figcaption>PEŞİMİZDELER</figcaption></figure>
+  </div>
+  <div class="bar"><span>ДЕЛО № 0417 · <b lang="en">PROJECT SILENT</b></span><span>SOLARK STUDIO</span></div>
+  <div class="foot"><span>KURGU</span><span class="num"></span></div>
+</section>
+
+<!-- ============ 04 · VİDEO ============ -->
+<section class="slide s-video" data-title="Oynanış videosu" data-note="Şimdi oyundan bir dakika izleyelim. Videoya tıkla ya da V'ye bas: tam ekran açılır, oynat'a bas. Esc kapatır; sonra ileri.">
+  <div class="left">
+    <div class="label">03 <i>/</i> Oynanış</div>
+    <h2>1 dakika<br><em>kabinde</em></h2>
+    <p class="lead" style="font-size:24px">Oyundan kurgulanmış bir dakika: iki kişi, tek denizaltı, her şey aynı anda.</p>
+  </div>
+  <figure class="shot player" data-video="media/oynanis.mp4" data-poster="media/oynanis_poster.jpg">
+    <div class="play"></div>
+    <div class="hint">TIKLA · TAM EKRAN OYNAR</div>
+    <figcaption>OYNANIŞ · OYUN İÇİ KAYIT</figcaption>
+  </figure>
+  <div class="bar"><span>ДЕЛО № 0417 · <b lang="en">PROJECT SILENT</b></span><span>SOLARK STUDIO</span></div>
+  <div class="foot"><span>OYNANIŞ</span><span class="num"></span></div>
+</section>
+
+<!-- ============ 05 · DÖNGÜ ============ -->
+<section class="slide s-loop" data-title="Bir tur" data-note="Bir tur 7 ila 10 dakika. Önce sistemleri açarsın: radyoda frekansı bul, Mors'u çöz, şifreyi sonara yaz. Sonra kanyonu geçersin: dümen, hız ve derinlik kolu; rota çizili değil, pusula lambaları yön verir. Bu arada krizler gelir: elektrik kesintisi, kablo arızası, şifre değişimi, torpido dalgası. Rastgele ama üst üste binmeyecek şekilde ayarlı. Sonunda iki son var. Cevapların hepsi masadaki 16 sayfalık el kitabında.">
+  <div class="label">04 <i>/</i> Oyun döngüsü</div>
+  <h2>Bir tur: <em>7–10 dakika</em></h2>
+  <div class="steps">
+    <div class="step"><figure class="shot"><img src="media/hd_frekans.webp" alt="Oyundan kayıt: radyonun düğmeleri çevriliyor"><figcaption>RADYO</figcaption></figure>
+      <div class="n">01</div><h3>Sistemi aç</h3><p>Radyoda frekansı bul, Mors’u çöz, şifreyi sonara yaz.</p></div>
+    <div class="step"><figure class="shot"><img src="media/direksiyon.gif" alt="Oyundan kayıt: dümen çevriliyor"><figcaption>DÜMEN</figcaption></figure>
+      <div class="n">02</div><h3>Kanyonu geç</h3><p>Dümen, hız ve derinlik kolu. Rota çizili değil; yönü pusula lambaları söyler.</p></div>
+    <div class="step"><figure class="shot"><img src="media/hd_sigorta.webp" alt="Oyundan kayıt: sigorta panosunda şalter indiriliyor"><figcaption>SİGORTA</figcaption></figure>
+      <div class="n">03</div><h3>Krizi söndür</h3><p>Elektrik kesintisi, kablo arızası, şifre değişimi, torpido dalgası.</p></div>
+    <div class="step"><figure class="shot"><img src="media/son_iyi.webp" alt="İyi son: yüzeye çıkış"><figcaption>İKİ SON</figcaption></figure>
+      <div class="n">04</div><h3>Kurtul ya da bat</h3><p>Yüzeye çık, Sovyet sularına ulaş ya da cevapsız bir telsizle sessizliğe göm.</p></div>
+  </div>
+  <div class="note"><b>EL KİTABI</b>Cevaplar masadaki 16 sayfalık el kitabında. Okuyan anlatır, öbürü uygular.</div>
+  <div class="bar"><span>ДЕЛО № 0417 · <b lang="en">PROJECT SILENT</b></span><span>SOLARK STUDIO</span></div>
+  <div class="foot"><span>OYUN DÖNGÜSÜ</span><span class="num"></span></div>
+</section>
+
+<!-- ============ 06 · FARK ============ -->
+<section class="slide s-diff" data-title="Farkımız" data-note="Bizi ayıran şey: kontrol iki kişide. Oksijen basıncı hep yükselir; iki oyuncu iki pompayı aynı anda basılı tutmazsa düşmez, yüzde yüzde tüpler patlar. Torpidoda biri sonarı izleyip tarif eder, öbürü joystikle nişan alıp ateşler; dört isabette batarız. Şifre zinciri radyodan sonara uzanır ve dört dakikada bir değişir. Ve bu panik izlenir: yayıncılar için hazır içerik.">
+  <div class="label">05 <i>/</i> Farkımız</div>
+  <h2>Kontrol <em>iki kişide</em></h2>
+  <div class="cards">
+    <div class="card"><figure class="shot"><img src="media/hd_oksijen.webp" alt="Oyundan kayıt: iki pompa kolu birlikte basılı tutuluyor"><figcaption>İKİ KOL, AYNI AN</figcaption></figure>
+      <div class="k">OKSİJEN BASINCI</div><h3>İkisi birden, yoksa hiç</h3><p>Basınç durmadan yükselir. İki pompa aynı anda basılı tutulur; biri bırakırsa boşaltma durur. %100’de tüpler patlar.</p></div>
+    <div class="card"><figure class="shot"><img src="media/torpido_imha.webp" alt="Oyundan kayıt: sonarda gelen Amerikan torpidosu vuruluyor"><figcaption>KÖR ATIŞ</figcaption></figure>
+      <div class="k">KARŞI TORPİDO</div><h3>Biri görür, öbürü vurur</h3><p>Sonarı izleyen tarif eder, dümendeki joystikle nişan alınıp ateşlenir. Dört isabette denizaltı batar.</p></div>
+    <div class="card"><figure class="shot"><img src="media/hd_mors.webp" alt="Oyundan kayıt: Mors kelimesi sonarın klavyesine yazılıyor"><figcaption>ŞİFRE ZİNCİRİ</figcaption></figure>
+      <div class="k">RADYO → MORS → SONAR</div><h3>Duy, çöz, yaz</h3><p>Frekansı bul, Mors’u duvardaki tebeşir tablosuyla çöz, kelimeyi sonara yaz. Dört dakikada bir değişir.</p></div>
+  </div>
+  <p class="quote"><b>Panik izlenir:</b> iki kişinin birbirine bağırdığı her an, yayın ve kısa video için hazır içerik.</p>
+  <div class="bar"><span>ДЕЛО № 0417 · <b lang="en">PROJECT SILENT</b></span><span>SOLARK STUDIO</span></div>
+  <div class="foot"><span>FARKIMIZ</span><span class="num"></span></div>
+</section>
+
+<!-- ============ 07 · GÖRSEL KİMLİK ============ -->
+<section class="slide s-art" data-title="Görsel kimlik" data-note="Görsel dil retro, PS1 tarzı: az poligon, filtresiz doku, fosfor ekranlar, film greni ve 22 kHz ses. Hem bir kimlik hem de küçük bir ekiple üretilebilir bir dil. Denizaltı Amerikalıların, mürettebat Sovyet: dolapta Amerikan bayrağı, duvarda Mayıs 1985 takvimi. Ekranda neredeyse hiç HUD yok; arayüz kabinin içinde. Ana menü de gizli bir Sovyet dosyası gibi. Sağ altta geminin renkleri: her çiftte oyundaki renk ve yanında 1980'lerdeki karşılığı, RGB kodlarıyla.">
+  <div class="left">
+    <div class="label">06 <i>/</i> Görsel kimlik</div>
+    <h2>PS1 ruhu,<br><em>1985</em> kabini</h2>
+    <ul class="list">
+      <li><b>Retro PS1 dili.</b> Az poligon, filtresiz doku, köşe titremesi gibi detaylarla kasvetli soğuk savaş dönemini yansıtmak istedik.</li>
+      <li><b>Fosfor ekranlar.</b> Yeşil terminal, tebeşir tablo, daktilo rakamları.</li>
+      <li><b>Film greni, 22 kHz ses.</b> Eski bir kasetten izler gibi.</li>
+      <li><b>Çalıntı denizaltı.</b> Sovyet mürettebat, Amerikan eşyaları: bayrak, aile fotoğrafları, 1985 takvimi gibi detaylarla kaplı.</li>
+      <li><b>HUD yok.</b> Arayüz kabinin içinde: el kitabı, kadranlar, lambalar.</li>
+    </ul>
+  </div>
+  <div class="collage">
+    <figure class="shot c1"><img src="media/ui_ana_menu.webp" alt="Ana menü: kanyonda paslı denizaltı"><figcaption>ANA MENÜ</figcaption></figure>
+    <div class="pal">
+      <div class="pal-head"><span>GEMİNİN RENKLERİ</span><span>OYUNDA ↔ DÖNEMDE · RGB</span></div>
+      <div class="pal-grid">
+      <div class="pair"><div class="chip dk" style="background:rgb(136,143,120)"><i>OYUN</i><b>KABİN DUVARI</b><span>136 · 143 · 120</span></div><div class="chip lt" style="background:rgb(151,171,131)"><i>1985</i><b>SOVYET İÇ MEKÂN YEŞİLİ</b><span>151 · 171 · 131</span></div></div>
+      <div class="pair"><div class="chip dk" style="background:rgb(100,105,73)"><i>OYUN</i><b>KONSOLLAR</b><span>100 · 105 · 73</span></div><div class="chip dk" style="background:rgb(90,94,56)"><i>1985</i><b>ASKERÎ HAKİ</b><span>90 · 94 · 56</span></div></div>
+      <div class="pair"><div class="chip dk" style="background:rgb(77,98,99)"><i>OYUN</i><b>DIŞ GÖVDE</b><span>77 · 98 · 99</span></div><div class="chip dk" style="background:rgb(104,112,112)"><i>1985</i><b>DONANMA GRİSİ</b><span>104 · 112 · 112</span></div></div>
+      <div class="pair"><div class="chip lt" style="background:rgb(186,178,147)"><i>OYUN</i><b>KADRAN · ETİKET</b><span>186 · 178 · 147</span></div><div class="chip lt" style="background:rgb(222,210,170)"><i>1985</i><b>FİLDİŞİ EMAYE</b><span>222 · 210 · 170</span></div></div>
+      <div class="pair"><div class="chip dk" style="background:rgb(174,56,44)"><i>OYUN</i><b>ALARM · YILDIZ</b><span>174 · 56 · 44</span></div><div class="chip dk" style="background:rgb(204,0,0)"><i>1985</i><b>BAYRAK KIRMIZISI</b><span>204 · 0 · 0</span></div></div>
+      <div class="pair"><div class="chip lt" style="background:rgb(168,142,90)"><i>OYUN</i><b>PİRİNÇ</b><span>168 · 142 · 90</span></div><div class="chip lt" style="background:rgb(181,150,90)"><i>1985</i><b>ROZET PİRİNCİ</b><span>181 · 150 · 90</span></div></div>
+      </div>
+      <p class="pal-note">Her çiftte solda oyundaki malzemenin temel rengi, sağda 1980’lerdeki yaklaşık karşılığı.</p>
+    </div>
+  </div>
+  <div class="bar"><span>ДЕЛО № 0417 · <b lang="en">PROJECT SILENT</b></span><span>SOLARK STUDIO</span></div>
+  <div class="foot"><span>GÖRSEL KİMLİK</span><span class="num"></span></div>
+</section>
+
+<!-- ============ 08 · KİTLE ============ -->
+<section class="slide s-market" data-title="Kitle" data-note="Kimin için: arkadaşıyla akşam kısa bir tur arayan ikililer; iletişim kaosunu izleyiciye sunan yayıncılar; el kitabı ve şifrelerle fiziksel bulmaca seven kaçış odası oyuncuları. Neden şimdi: arkadaşla oynanan iletişim oyunları yayıncılar sayesinde görünür oldu. (Pazar verisi eklendiyse burada söyle.)">
+  <div class="label">07 <i>/</i> Kitle</div>
+  <h2>Kimin <em>için?</em></h2>
+  <div class="cards">
+    <div class="card"><div class="k">01 · İKİLİLER</div><h3>Arkadaşıyla oynayanlar</h3><p>Sesli sohbette buluşan, bir akşam kısa ve yoğun bir tur arayan iki arkadaş.</p></div>
+    <div class="card"><div class="k">02 · YAYINCILAR</div><h3>İçerik üreticileri</h3><p>Bağırma, panik, kahkaha: iletişim kaosu izlenir, kısa videoya kendiliğinden döner.</p></div>
+    <div class="card"><div class="k">03 · BULMACACILAR</div><h3>Atmosfer sevenler</h3><p>Sovyetler Birliği teması,&nbsp; tebeşir tablo, sigorta notu: dokunulan, fiziksel bulmacalar vs. ile tam olarak atmosferi yakalamak isteyenler.</p></div>
+  </div>
+  <div class="why">
+    <b>NEDEN ŞİMDİ</b>
+    <div>
+      <p>Arkadaşla oynanan, iletişime dayalı co-op oyunlar yayıncılar sayesinde geniş kitlelere ulaştı. Project Silent bu kitleye tanıdık bir his, yeni bir mekân ve kısa bir tur sunar. Hem mekaniksel hem de atmosfer olarak ilgi çekici bir oyundur.</p>
+      <p class="data" data-fill-row=""><span data-fill="pazar" data-label="PAZAR VERİSİ / HEDEF WISHLIST"></span></p>
+    </div>
+  </div>
+  <div class="bar"><span>ДЕЛО № 0417 · <b lang="en">PROJECT SILENT</b></span><span>SOLARK STUDIO</span></div>
+  <div class="foot"><span>KİTLE</span><span class="num"></span></div>
+</section>
+
+<!-- ============ 09 · BENZER OYUNLAR ============ -->
+<section class="slide s-comps" data-title="Benzer oyunlar" data-note="Bizi en çok Keep Talking'e benzetiyorlar: el kitabı ve asimetrik bilgi ortak. Farkımız iki oyuncunun da aynı kabinde, elleri iş başında olması. We Were Here'dan farkımız ayrı odalar yerine aynı kabin ve gerçek zamanlı kriz. Barotrauma'nın denizaltısı var ama karmaşık; biz iki kişi ve 10 dakika. Iron Lung'un gerilimi var ama tek kişilik; bizde gerilim ikiye bölünüp komediye dönüyor.">
+  <div class="label">08 <i>/</i> Konumlandırma</div>
+  <h2>Tanıdık his, <em>yeni mekân</em></h2>
+  <table class="comps">
+    <thead><tr><th>BENZER OYUN</th><th>ORTAK NOKTA</th><th><span lang="en">PROJECT SILENT</span>’IN FARKI</th></tr></thead>
+    <tbody>
+      <tr><td lang="en">Keep Talking and Nobody Explodes</td><td>El kitabı, asimetrik bilgi, iletişim</td><td>İki oyuncu da aynı kabinde ve elleri iş başında tek fark bomba değil, sürekli bozulan bir denizaltı.</td></tr>
+      <tr><td><span lang="en">We Were Here</span> serisi</td><td>İki kişilik online co-op, telsizle bulmaca</td><td>Ayrı odalar yerine aynı kabin; gerçek zamanlı kriz ve süre baskısı.</td></tr>
+      <tr><td lang="en">Barotrauma</td><td>Denizaltı, mürettebat, arızalar</td><td>İki kişi, 7–10 dakika; öğrenmesi dakikalar sürer.</td></tr>
+      <tr><td lang="en">Iron Lung</td><td>Denizaltı gerilimi, kör seyir</td><td>Tek başına değil: gerilim ikiye bölünür, komediye döner.</td></tr>
+      <tr class="us"><td lang="en">Project Silent</td><td>Aynı kabin, iki kişi, tek denizaltı</td><td>Soğuk Savaş kurgusu, PS1 kimliği, kısa ve tekrar oynanan turlar.</td></tr>
+    </tbody>
+  </table>
+  <div class="bar"><span>ДЕЛО № 0417 · <b lang="en">PROJECT SILENT</b></span><span>SOLARK STUDIO</span></div>
+  <div class="foot"><span>KONUMLANDIRMA</span><span class="num"></span></div>
+</section>
+
+<!-- ============ PAZAR VERİSİ ============ -->
+<section class="slide s-sales" data-title="Pazar verisi" data-note="Benzer oyunlar ne sattı: Keep Talking geliştiricisine göre 200 binin üstünde. We Were Here serisi ilk oyunu ücretsiz verip 20 milyonun üstünde oyuncuya ulaştı. Iron Lung tek geliştiricinin kısa denizaltı korkusu, tahminen 200-500 bin. Barotrauma 3 milyonun üstünde. Lethal Company tahminen 10 milyon civarı. Content Warning ilk gün ücretsizdi: 6,2 milyon kişi aldı, sonra iki ayda 2,2 milyon sattı. PEAK bir aylık game jam'den çıktı ve ilk ayında 5 milyonu geçti. Ortak nokta: 5-10 dolar, arkadaşla kısa turlar, yayıncı videoları. (T yazanlar üçüncü taraf tahmini; resmî sayı değil.)">
+  <div class="label">09 <i>/</i> Pazar</div>
+  <h2>Benzer oyunlar <em>ne sattı?</em></h2>
+  <div class="salesbox">
+  <table class="sales">
+    <thead><tr><th>OYUN</th><th>MODEL · FİYAT</th><th>SATIŞ</th><th>NE YAPTI</th></tr></thead>
+    <tbody>
+      <tr><td><span lang="en">Keep Talking and Nobody Explodes</span><small>2015</small></td><td>Premium, tek seferlik</td><td>200 bin+ (geliştirici) · Steam’de ~275 bin (T)</td><td>İletişim + el kitabı formülünü kurdu; VR ve konsollara taşındı.</td></tr>
+      <tr><td><span lang="en">We Were Here</span> serisi<small>2017–</small></td><td>İlk oyun ücretsiz, devamları ücretli</td><td>20 milyon+ oyuncu (yayıncı; ücretsizler dahil)</td><td>Ücretsiz ilk oyunla kitle topladı, ücretli devam oyunlarına taşıdı.</td></tr>
+      <tr><td><span lang="en">Iron Lung</span><small>2022</small></td><td>Premium · 6 → 8 $</td><td>200–500 bin sahip (T)</td><td>Tek geliştirici, kısa denizaltı korkusu; video ve haberlerle sıçradı.</td></tr>
+      <tr><td><span lang="en">Barotrauma</span><small>2019 erken erişim · 2023</small></td><td>Premium · erken erişim</td><td>3 milyon+ (geliştirici)</td><td>Denizaltı co-op’unu erken erişimde toplulukla büyüttü.</td></tr>
+      <tr><td><span lang="en">Lethal Company</span><small>2023</small></td><td>Premium · 9,99 $</td><td>~10 milyon (T)</td><td>Tek geliştirici; arkadaşla kısa co-op turları, yayıncılarla patladı.</td></tr>
+      <tr><td><span lang="en">Content Warning</span><small>2024</small></td><td>İlk 24 saat ücretsiz → 8 $</td><td>6,2 milyon ücretsiz + 2,2 milyon satış (2 ayda)</td><td>Ücretsiz lansmanla viral oldu, sonra ücretli satmaya devam etti.</td></tr>
+      <tr class="jam"><td><span lang="en">PEAK</span><small>2025</small></td><td>Premium · 7,99 $ (ilk hafta ~5 $)</td><td>5 milyon+ ilk ayda (geliştirici) · 10 milyon+ (T)</td><td>Bir aylık game jam’den çıktı; bizim gibi.</td></tr>
+    </tbody>
+  </table>
+  <p class="take"><b>Ortak nokta:</b> 5–10 $ fiyat, arkadaşla oynanan kısa turlar ve yayıncı videoları. Çoğu tek kişi ya da küçük bir ekip; PEAK bir game jam’den doğdu.</p>
+  <p class="src">T = üçüncü taraf tahmini (SteamSpy, Raijin, Alinea Analytics, GameDiscoverCo); diğerleri geliştirici ya da yayıncı açıklaması. Sayılar Aralık 2026 itibarıyla.</p>
+  </div>
+  <div class="bar"><span>ДЕЛО № 0417 · <b lang="en">PROJECT SILENT</b></span><span>SOLARK STUDIO</span></div>
+  <div class="foot"><span>PAZAR</span><span class="num"></span></div>
+</section>
+
+<!-- ============ 10 · DURUM ============ -->
+<section class="slide s-status" data-title="Bugün nerede" data-note="Bugün elimizde oynanabilir bir dikey dilim var. Steam üzerinden iki kişi online oynanıyor: davet et, katıl. Bütün istasyonlar çalışıyor, el kitabı, sesli eğitim, sinematik intro ve iki son hazır. Henüz olmayanlar: Steam mağaza sayfası (şu an Valve'ın test uygulamasıyla çalışıyoruz), İngilizce dil ve tam oyun içeriği. Teknik olarak Unity 6, URP, Mirror ve Steamworks; kararlar host'ta veriliyor. Kare süresi kazancı için sayı verme; sadece culling oranını söyle.">
+  <div class="left">
+    <div class="label">10 <i>/</i> Bugün</div>
+    <h2>Oynanabilir <em>dikey dilim</em></h2>
+  </div>
+  <div class="checks">
+    <div>Steam üzerinden online co-op: davet et, katıl</div>
+    <div>Radyo → Mors → şifre → sonar zinciri</div>
+    <div>Karşı torpido: sonar ve joystik</div>
+    <div>İki kişilik oksijen basınç istasyonu</div>
+    <div>Elektrik kesintisi ve sigorta kutusu</div>
+    <div>Kablo arızası ve dümen kilidi</div>
+    <div>Kanyon sürüşü, pusula ve periskop</div>
+    <div>16 sayfalık oyun içi el kitabı</div>
+    <div>Telsizden sesli eğitim</div>
+    <div>Sinematik intro: Rusça ses, Türkçe altyazı</div>
+    <div>İki sinematik son</div>
+    <div>Ana menü ve ayarlar</div>
+  </div>
+  <div class="side">
+    <figure class="shot"><img src="media/ui_ekip.jpg" alt="Oyundan kayıt: ekip terminali, Steam arkadaş listesi"><figcaption>EKİP TERMİNALİ · STEAM DAVETİ</figcaption></figure>
+    <div class="todo">
+      <p class="label">SIRADA</p>
+      <div>Steam mağaza sayfası (şimdilik Valve test uygulaması)</div>
+      <div>İngilizce ve diğer diller</div>
+      <div>Tam oyun içeriği (yol haritası)</div>
+    </div>
+  </div>
+  <div class="tech">
+    <span><b>UNITY 6</b> · URP</span><span><b>MIRROR</b> + STEAMWORKS</span><span>HOST-OTORİTER AĞ</span>
+    <span>PENCERE CULLING: ARKADAN BAKINCA DIŞ NESNELERİN <b>%35–74</b>’Ü ÇİZİLMEZ</span>
+  </div>
+  <div class="bar"><span>ДЕЛО № 0417 · <b lang="en">PROJECT SILENT</b></span><span>SOLARK STUDIO</span></div>
+  <div class="foot"><span>BUGÜN</span><span class="num"></span></div>
+</section>
+
+<!-- ============ 11 · YOL HARİTASI ============ -->
+<section class="slide s-road" data-title="Yol haritası" data-note="Yol haritamız bir öneri; tarihleri yayıncıyla birlikte netleştirmek istiyoruz. Bugün dikey dilim hazır. Birinci faz tam oyun içeriği: yeni kanyonlar ve görevler, yeni arızalar, zorluk seviyeleri. İkinci faz cila ve erişim: dil desteği, ambiyans, müzik, oyuncu testleri. Üçüncü faz Steam lansmanı. Daha sonrası: 3-4 kişilik mürettebat.">
+  <div class="label">11 <i>/</i> Yol haritası <i>·</i> öneri</div>
+  <h2>Dilimden <em>tam oyuna</em></h2>
+  <div class="road">
+    <div class="phase now"><div class="k">BUGÜN</div><h3>Dikey dilim</h3>
+      <ul><li>Tek kanyon, tüm istasyonlar</li><li>Steam’de 2 kişilik co-op</li><li>Intro, eğitim, iki son</li></ul></div>
+    <div class="phase"><div class="k">FAZ 1</div><h3>Tam oyun içeriği</h3>
+      <ul><li>Yeni kanyonlar ve görev dosyaları</li><li>Yeni arızalar: su sızıntısı, yangın, sıkışan vana</li><li>Zorluk seviyeleri</li></ul>
+      <div class="when" data-fill-row=""><span data-fill="faz1" data-label="TARİH"></span></div></div>
+    <div class="phase"><div class="k">FAZ 2</div><h3>Cila ve erişim</h3>
+      <ul><li>İngilizce ve diğer diller</li><li>Acil ışık ambiyansı, müzik, yeni sesler</li><li>Oyuncu testleri ve denge</li></ul>
+      <div class="when" data-fill-row=""><span data-fill="faz2" data-label="TARİH"></span></div></div>
+    <div class="phase"><div class="k">FAZ 3</div><h3>Steam lansmanı</h3>
+      <ul><li>Mağaza sayfası ve wishlist</li><li>Demo ve festival planı</li><li>Lansman ve topluluk</li></ul>
+      <div class="when" data-fill-row=""><span data-fill="faz3" data-label="TARİH"></span></div></div>
+  </div>
+  <p class="later"><b>Sonrası:</b> 3–4 kişilik mürettebat ve yeni istasyonlar (makine dairesi, balast).</p>
+  <div class="bar"><span>ДЕЛО № 0417 · <b lang="en">PROJECT SILENT</b></span><span>SOLARK STUDIO</span></div>
+  <div class="foot"><span>YOL HARİTASI</span><span class="num"></span></div>
+</section>
+
+<!-- ============ 12 · EKİP ============ -->
+<section class="slide s-team" data-title="Ekip" data-note="Biz Solark Studio, dört kişiyiz. Serhat sesler; Sefa arayüz ve oyun kodu; Mahmut Berk 3D ve bölüm tasarımı; Turan ana yazılım. Gördüğünüz dikey dilimi bir game jam'de, yaklaşık 48 saatte ürettik.">
+  <div class="label">12 <i>/</i> Ekip</div>
+  <h2 lang="en">Solark <em>Studio</em></h2>
+  <div class="studio"><img src="media/logo_solark.png" alt="Solark Studio logosu"></div>
+  <div class="team">
+    <div class="member"><figure class="shot"><img src="media/ekip_2_portre.webp" alt="Serhat Can Bakır portresi"></figure><h3>Serhat Can Bakır</h3><span>SES SANATÇISI</span></div>
+    <div class="member"><figure class="shot"><img src="media/ekip_1.webp" alt="Sefa Selim Tura portresi"></figure><h3>Sefa Selim Tura</h3><span>UI/UX · GAME DEVELOPER</span></div>
+    <div class="member"><figure class="shot"><img src="media/ekip_3.webp" alt="Mahmut Berk Yaman portresi"></figure><h3>Mahmut Berk Yaman</h3><span>3D ARTIST · LEVEL DESIGNER</span></div>
+    <div class="member"><figure class="shot"><img src="media/ekip_4.webp" alt="Turan Akgün portresi"></figure><h3>Turan Akgün</h3><span>MAIN DEVELOPER</span></div>
+  </div>
+  <p class="proof"><b>Dört kişilik çekirdek ekip.</b> Bu dikey dilimi bir game jam’de, yaklaşık 48 saatte ürettik.</p>
+  <div class="bar"><span>ДЕЛО № 0417 · <b lang="en">PROJECT SILENT</b></span><span>SOLARK STUDIO</span></div>
+  <div class="foot"><span>EKİP</span><span class="num"></span></div>
+</section>
+
+<!-- ============ 13 · STEAM SÜRÜMÜ + İŞ MODELİ ============ -->
+<section class="slide s-ask s-biz" data-title="Steam sürümü ve iş modeli" data-note="Burada bugünkü dikey dilimi değil, Steam'e çıkacak sürümü anlatıyoruz: yeni kanyonlar ve görev dosyaları, yeni arızalar, zorluk seviyeleri, atmosfer ve dil desteği. İş modeli: Steam'de tek seferlik satın alma. Benzer oyunlar 5-10 dolar bandında; 10 doların altındaki oyunlar wishlist'i satışa daha iyi çeviriyor. Wishlist: lansmandan önce en az 7 bin, hedefimiz 25 bin. Benzer oyunlarda ilk hafta satışı wishlist sayısının yaklaşık 0,15-0,2 katı; yani 25 binle ilk hafta 3.750 ile 5.000 arası satış bekleriz.">
+  <div class="col c1">
+    <div class="label">13 <i>/</i> Steam sürümü</div>
+    <h2>Steam’e <em>çıkacak oyun</em></h2>
+    <div class="facts">
+      <div><b>TÜR</b><span>2 kişilik online co-op · bulmaca · gerilim</span></div>
+      <div><b>TUR</b><span>7–10 dakika, tekrar tekrar oynanır</span></div>
+      <div><b>İÇERİK</b><span>Yeni kanyonlar ve görev dosyaları</span></div>
+      <div><b>ARIZALAR</b><span>Mevcutlara ek: su sızıntısı, yangın, sıkışan vana</span></div>
+      <div><b>ZORLUK</b><span>Zorluk seviyeleri</span></div>
+      <div><b>ATMOSFER</b><span>Acil ışık ambiyansı, müzik, yeni sesler</span></div>
+      <div><b>DİL</b><span>Türkçe, İngilizce ve diğer diller</span></div>
+    </div>
+  </div>
+  <div class="col c2">
+    <div class="label">İş modeli</div>
+    <h2>Satış</h2>
+    <div class="facts">
+      <div data-fill-row=""><b>PLATFORM</b><span data-fill="platform" data-label="PLATFORM"></span></div>
+      <div data-fill-row=""><b>SATIŞ MODELİ</b><span data-fill="model" data-label="SATIŞ MODELİ"></span></div>
+      <div data-fill-row=""><b>FİYAT</b><span data-fill="fiyat" data-label="FİYAT"></span></div>
+      <div data-fill-row=""><b>ÇIKIŞ</b><span data-fill="cikis" data-label="ÇIKIŞ HEDEFİ"></span></div>
+    </div>
+    <div class="wl">
+      <div class="k">WISHLIST HEDEFİ</div>
+      <table>
+        <thead><tr><th>LANSMANDA WISHLIST</th><th>İLK HAFTA SATIŞ (TAHMİN)</th></tr></thead>
+        <tbody>
+          <tr><td><b>7.000</b>alt sınır</td><td>~1.000–1.400</td></tr>
+          <tr><td><b>25.000</b>hedef</td><td>~3.750–5.000</td></tr>
+        </tbody>
+      </table>
+      <p><br></p>
+    </div>
+  </div>
+  <div class="bar"><span>ДЕЛО № 0417 · <b lang="en">PROJECT SILENT</b></span><span>SOLARK STUDIO</span></div>
+  <div class="foot"><span>STEAM SÜRÜMÜ VE İŞ MODELİ</span><span class="num"></span></div>
+</section>
+
+<!-- ============ 14 · TALEP ============ -->
+<section class="slide s-ask2" data-title="Talep" data-note="Bir yayıncı ortağı arıyoruz: pazarlama ve topluluk, Steam sayfası ve wishlist kampanyası, çok oyunculu QA ve lokalizasyon. Biz oynanabilir bir build, net bir yol haritası ve hızlı üreten bir ekip getiriyoruz.">
+  <div class="label">14 <i>/</i> Talep</div>
+  <h2>Yayıncı <em>ortağı</em> arıyoruz</h2>
+  <div class="need">
+      <div class="card"><div class="k">01</div><h3>Pazarlama ve topluluk</h3><p>Fragman, yayıncı ve içerik üreticisi ağı, sosyal medya.</p></div>
+      <div class="card"><div class="k">02</div><h3>Steam yayını</h3><p>Mağaza sayfası, wishlist kampanyası, festival ve lansman planı.</p></div>
+      <div class="card"><div class="k">03</div><h3>QA</h3><p>Çok oyunculu ve ağ testleri, farklı donanımlar.</p></div>
+      <div class="card"><div class="k">04</div><h3>Lokalizasyon</h3><p>İngilizce ve diğer diller: arayüz, altyazı.</p></div>
+  </div>
+  <p class="give"><b>BİZDEN</b>Oynanabilir bir build, net bir yol haritası ve hızlı üreten dört kişilik bir ekip.</p>
+  <div class="bar"><span>ДЕЛО № 0417 · <b lang="en">PROJECT SILENT</b></span><span>SOLARK STUDIO</span></div>
+  <div class="foot"><span>TALEP</span><span class="num"></span></div>
+</section>
+
+<!-- ============ 14 · KAPANIŞ ============ -->
+<section class="slide s-end" data-title="Teşekkürler" data-note="Teşekkürler. Build'i sizinle birlikte oynamak isteriz. Sorular?">
+  <figure class="logo"><img src="media/logo_acilis.png" alt="Solark Studio ve Project Silent logosu"></figure>
+  <h2>Teşekkürler<small>СПАСИБО · ДЕЛО ЗАКРЫТО</small></h2>
+  <div class="contact">
+    <div data-fill-row=""><b>İLETİŞİM</b><span data-fill="iletisim" data-label="E-POSTA / İLETİŞİM"></span></div>
+    <div data-fill-row=""><b>OYNANABİLİR BUILD</b><span data-fill="build" data-label="BUILD BAĞLANTISI"></span></div>
+  </div>
+  <div class="foot"><span>SOLARK STUDIO · PROJECT SILENT</span><span class="num"></span></div>
+</section>
+
+</div>
+
+<div id="progress"></div>
+<div id="toast"></div>
+<div id="theater"><video playsinline="" preload="none" controls=""></video><div class="skip">ESC: KAPAT · BOŞLUK: OYNAT / DURAKLAT</div></div>
+<div id="rotate">TELEFONU YAN ÇEVİR</div>
+
+<script>
+/* =====================================================================
+   DOLDURULACAK ALANLAR — buraya yazın. Boş ('') kalan alan:
+   hazırlık modunda kesik çizgili kutu, sunum modunda (P) gizli.
+   ===================================================================== */
+const FILL={
+  platform:'STEAM',   // örn. 'PC (Steam)'
+  model:'Tek seferlik satın alma',      // örn. 'Premium, tek seferlik satın alma'
+  fiyat:'2,99$ - 5,99$ (benzer oyunlardan daha düşük bir bant)',      // örn. '…'
+  cikis:'21.12.2026',      // örn. '2027 Q…'
+  pazar:'PEAK, Lethal Company ve R.E.P.O. gibi 8–10 $’lık arkadaşla oynanan co-op oyunlar milyonlarca kopya sattı. Ayrıntı: Pazar sayfası.',      // pazar verisi ya da hedef wishlist cümlesi
+  faz1:'7/12/2026',       // Faz 1 tarihi
+  faz2:'14/12/2026',       // Faz 2 tarihi
+  faz3:'21/12/2026',       // Faz 3 (lansman) tarihi
+  iletisim:'solarkstudio@gmail.com',   // iletişim e-postası
+  build:'https://xoronex.itch.io/project-silent'       // oynanabilir build bağlantısı
+};
+
+const stage=document.getElementById('stage');
+const slides=[...document.querySelectorAll('.slide')],N=slides.length;
+const toast=document.getElementById('toast'),progress=document.getElementById('progress');
+const theater=document.getElementById('theater'),tv=theater.querySelector('video');
+let cur=0,t0=null,tSlide=Date.now();
+
+function fit(){const s=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform=`translate(-50%,-50%) scale(${s})`;}
+addEventListener('resize',fit);fit();
+function say(t){toast.textContent=t;toast.classList.add('on');clearTimeout(say.h);say.h=setTimeout(()=>toast.classList.remove('on'),1600);}
+
+/* doldurulacak alanlar */
+document.querySelectorAll('[data-fill]').forEach(el=>{
+  const v=(FILL[el.dataset.fill]||'').trim(),row=el.closest('[data-fill-row]');
+  if(v){el.textContent=v;el.className='fill done';row?.classList.remove('empty');}
+  else{el.textContent='DOLDURUN · '+el.dataset.label;el.className='fill';row?.classList.add('empty');}
+});
+
+/* sayfa numaraları */
+slides.forEach((s,i)=>{const n=s.querySelector('.foot .num');if(n)n.textContent=`${String(i+1).padStart(2,'0')} / ${String(N).padStart(2,'0')}`;});
+
+/* sunum modu: P ya da ?sunum */
+let showMode=new URLSearchParams(location.search).has('sunum');
+try{if(localStorage.getItem('psPitchSunum')==='1')showMode=true;}catch(e){}
+function applyMode(){document.body.classList.toggle('sunum',showMode);try{localStorage.setItem('psPitchSunum',showMode?'1':'0');}catch(e){}post();}
+
+function show(n,dir){
+  n=Math.max(0,Math.min(N-1,n));if(n===cur&&slides[n].classList.contains('on'))return;
+  slides.forEach((s,i)=>{s.classList.toggle('on',i===n);s.classList.toggle('prev',i<n);});
+  cur=n;tSlide=Date.now();progress.style.width=((cur+1)/N*100)+'%';
+  history.replaceState(null,'','#'+(cur+1));post();
+}
+function go(d){if(stopVideo())return;if(t0===null&&d>0)t0=Date.now();show(cur+d);}
+
+/* video: tıkla ya da V */
+let ownFs=false;
+function playHere(){const p=slides[cur].querySelector('[data-video]');if(!p)return false;
+  if(tv.getAttribute('src')!==p.dataset.video)tv.src=p.dataset.video;tv.poster=p.dataset.poster||'';tv.currentTime=0;tv.muted=false;
+  theater.classList.add('on');tv.play().catch(()=>{});
+  if(!document.fullscreenElement&&theater.requestFullscreen){try{theater.requestFullscreen().then(()=>{ownFs=true;}).catch(()=>{});}catch(e){}}
+  return true;}
+function stopVideo(){if(!theater.classList.contains('on'))return false;tv.pause();theater.classList.remove('on');
+  if(ownFs&&document.fullscreenElement===theater)document.exitFullscreen().catch(()=>{});ownFs=false;return true;}
+document.addEventListener('fullscreenchange',()=>{if(ownFs&&!document.fullscreenElement){ownFs=false;stopVideo();}});
+tv.addEventListener('ended',stopVideo);
+
+/* sunucu notları penceresi (N) */
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+const elapsed=()=>t0===null?0:Math.floor((Date.now()-t0)/1000);
+const NOTES_HTML=`<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><title>Sunucu notları · Project Silent</title><style>
+*{box-sizing:border-box;margin:0;padding:0}body{background:#111210;color:#efe6cf;font-family:Calibri,"Segoe UI",Arial,sans-serif;height:100vh;display:flex;flex-direction:column;padding:22px 28px;gap:14px}
+.top{display:flex;justify-content:space-between;align-items:baseline;font:bold 15px Consolas,monospace;letter-spacing:.12em;color:#a69e88}
+#clock{font:bold 42px Consolas,monospace;color:#efe6cf}#title{font:44px/1 Impact,"Arial Narrow",sans-serif;color:#e0533f}
+#note{flex:1;font-size:29px;line-height:1.42;overflow:auto}.foot{display:flex;justify-content:space-between;font:bold 15px Consolas,monospace;letter-spacing:.1em;color:#a69e88}#next{color:#efe6cf}
+</style></head><body><div class="top"><span id="pos">—</span><span id="clock">0:00</span><span id="mode">—</span></div><div id="title">—</div><div id="note"></div>
+<div class="foot"><span>SIRADAKİ: <b id="next">—</b></span><span>→ İLERİ · ← GERİ · V VİDEO</span></div>
+<script>
+const $=id=>document.getElementById(id);
+addEventListener('message',e=>{const m=e.data;if(!m||!m.psPitch)return;$('pos').textContent='SLAYT '+m.cur+' / '+m.N;$('mode').textContent=m.mode?'SUNUM MODU':'HAZIRLIK MODU';
+$('clock').textContent=m.clock+'  ·  bu slayt '+m.slide;$('title').textContent=m.title;$('next').textContent=m.next;$('note').textContent=m.note;});
+function cmd(c){if(window.opener&&!window.opener.closed)window.opener.postMessage({psCmd:c},'*');}
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();cmd('next');}else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();cmd('prev');}else if(e.key==='v'||e.key==='V')cmd('video');});
+cmd('hello');
+<\/script></body></html>`;
+let notes=null;
+function post(){if(!notes||notes.closed)return;
+  notes.postMessage({psPitch:1,cur:cur+1,N,mode:showMode,title:slides[cur].dataset.title,next:cur+1<N?slides[cur+1].dataset.title:'—',
+    note:slides[cur].dataset.note||'',clock:fmt(elapsed()),slide:fmt(Math.floor((Date.now()-tSlide)/1000))},'*');}
+setInterval(post,1000);
+function openNotes(){notes=window.open('','psPitchNotes','width=900,height=620');
+  if(!notes){say('NOT PENCERESİ AÇILAMADI (AÇILIR PENCERE ENGELİ)');return;}
+  notes.document.open();notes.document.write(NOTES_HTML);notes.document.close();setTimeout(post,400);}
+addEventListener('message',e=>{const m=e.data;if(!m||!m.psCmd)return;
+  if(m.psCmd==='next')go(1);else if(m.psCmd==='prev')go(-1);else if(m.psCmd==='video'){if(!stopVideo())playHere();}else post();});
+
+/* tuşlar */
+addEventListener('keydown',e=>{
+  if(theater.classList.contains('on')){const k=e.key;
+    if(k==='Escape'||k==='v'||k==='V'){e.preventDefault();stopVideo();}
+    else if(k===' '||k==='k'||k==='K'||k==='Enter'){e.preventDefault();tv.paused?tv.play().catch(()=>{}):tv.pause();}
+    else if(k==='ArrowRight'||k==='ArrowLeft'){e.preventDefault();tv.currentTime=Math.max(0,tv.currentTime+(k==='ArrowRight'?5:-5));}
+    else if(k==='ArrowUp'||k==='ArrowDown'){e.preventDefault();tv.volume=Math.min(1,Math.max(0,tv.volume+(k==='ArrowUp'?.1:-.1)));}
+    else if(k==='m'||k==='M')tv.muted=!tv.muted;
+    return;}
+  if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(1);}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(-1);}
+  else if(e.key==='Home')show(0);else if(e.key==='End')show(N-1);
+  else if(e.key==='v'||e.key==='V'){if(!stopVideo())playHere();}
+  else if(e.key==='n'||e.key==='N')openNotes();
+  else if(e.key==='p'||e.key==='P'){showMode=!showMode;applyMode();say(showMode?'SUNUM MODU: BOŞ ALANLAR GİZLİ':'HAZIRLIK MODU: BOŞ ALANLAR GÖRÜNÜR');}
+  else if(e.key==='r'||e.key==='R'){t0=null;say('SÜRE SIFIRLANDI');}
+  else if(e.key==='f'||e.key==='F'){(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen())?.catch?.(()=>{});}
+});
+addEventListener('click',e=>{
+  if(theater.contains(e.target))return;
+  if(e.target.closest('[data-video]')&&slides[cur].contains(e.target)){playHere();return;}
+  go(e.clientX<innerWidth*0.3&&cur>0?-1:1);});
+let tx=null;
+addEventListener('touchstart',e=>{tx=e.touches[0].clientX;},{passive:true});
+addEventListener('touchend',e=>{if(tx===null||theater.classList.contains('on')){tx=null;return;}const dx=e.changedTouches[0].clientX-tx;tx=null;
+  if(Math.abs(dx)>40)go(dx<0?1:-1);},{passive:true});
+
+applyMode();
+const h=parseInt(location.hash.slice(1),10);show(h>=1&&h<=N?h-1:0);
+</script>
+<script src="versions.js" defer=""></script>
+<script src="editor.js" defer="" data-root=".slide" data-notes=".slide" data-upload="https://github.com/mbyaman/project-silent/upload/main"></script>
+
+
+
+</body></html>
