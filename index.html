@@ -171,10 +171,19 @@ ul.list li::before{content:"";position:absolute;left:2px;top:12px;width:11px;hei
 ul.list li b{color:var(--ink);font-weight:600}
 .s-art .collage{position:absolute;right:100px;top:140px;width:760px;height:650px}
 .s-art .collage .shot{position:absolute}
-.s-art .c1{left:0;top:0;width:760px;height:428px}
-.s-art .c2{left:0;top:470px;width:236px;height:180px}
-.s-art .c3{left:262px;top:470px;width:236px;height:180px}
-.s-art .c4{left:524px;top:470px;width:236px;height:180px}
+.s-art .c1{left:0;top:0;width:760px;height:330px}
+.pal{position:absolute;left:0;top:362px;width:760px}
+.pal-head{display:flex;justify-content:space-between;font:13px var(--mono);letter-spacing:.2em;color:var(--red);border-bottom:1px solid var(--line);padding-bottom:8px}
+.pal-head span:last-child{color:var(--mute)}
+.pal-grid{margin-top:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px 16px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.chip{position:relative;height:104px;padding:10px;display:flex;flex-direction:column;justify-content:flex-end;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.3)}
+.chip i{position:absolute;right:8px;top:7px;font:10px var(--mono);font-style:normal;letter-spacing:.12em;opacity:.75}
+.chip b{font:700 14px/1.1 var(--body);text-transform:uppercase;letter-spacing:.02em}
+.chip span{margin-top:4px;font:11px var(--mono);letter-spacing:.04em;opacity:.85}
+.chip.lt{color:#1a1b16}.chip.dk{color:#f3e9cf}
+.pal-note{margin-top:10px;font:12px var(--mono);letter-spacing:.06em;color:var(--dim)}
 
 /* ---------- 08 KİTLE ---------- */
 .s-market .cards{position:absolute;left:100px;right:100px;top:290px;grid-template-columns:repeat(3,1fr)}
@@ -221,7 +230,9 @@ table.comps{position:absolute;left:100px;right:100px;top:290px;border-collapse:c
 .phase ul{margin-top:14px;list-style:none}
 .phase li{margin-top:8px;font-size:20px;line-height:1.35;color:#d3cab3;padding-left:18px;position:relative}
 .phase li::before{content:"–";position:absolute;left:0;color:var(--dim)}
-.phase .when{margin-top:18px}
+.phase .when{margin-top:20px;padding-top:12px;border-top:1px dashed rgba(200,55,42,.55)}
+.phase .when::before{content:"HEDEF TARİH";display:block;margin-bottom:6px;font:13px var(--mono);letter-spacing:.2em;color:var(--mute)}
+.slide .phase .when .fill.done{display:block;font:400 38px/1 var(--head);color:var(--red);letter-spacing:.02em}
 .s-road .later{position:absolute;left:100px;right:100px;top:680px;font-size:22px;color:var(--mute);border-left:3px solid var(--brass);padding-left:20px}
 .s-road .later b{color:var(--ink);font-weight:600}
 
@@ -236,9 +247,41 @@ table.comps{position:absolute;left:100px;right:100px;top:290px;border-collapse:c
 .s-team .proof b{color:var(--ink);font-weight:600}
 
 /* ---------- 13 İŞ MODELİ + TALEP ---------- */
+/* pazar verisi */
+.salesbox{position:absolute;left:100px;right:100px;top:244px}
+table.sales{width:100%;border-collapse:collapse}
+.sales th{text-align:left;font:13px var(--mono);letter-spacing:.2em;color:var(--mute);font-weight:400;padding:0 16px 10px 0;border-bottom:1px solid var(--line)}
+.sales td{padding:9px 16px 9px 0;border-bottom:1px solid var(--line);font-size:17px;line-height:1.28;color:#d3cab3;vertical-align:top}
+.sales td:first-child{width:290px;font:400 20px/1.1 var(--head);color:var(--ink);text-transform:uppercase}
+.sales td:first-child small{display:block;margin-top:3px;font:12px var(--mono);letter-spacing:.14em;color:var(--dim);text-transform:none}
+.sales td:nth-child(2){width:270px}
+.sales td:nth-child(3){width:400px;color:var(--ink);font-weight:600}
+.sales tr.jam td{background:rgba(159,224,138,.08)}
+.sales tr.jam td:first-child{color:var(--green);padding-left:14px}
+.s-sales .take{margin-top:22px;font-size:22px;line-height:1.38;color:#ddd4bd;border-left:3px solid var(--red);padding-left:20px}
+.s-sales .take b{color:var(--ink);font-weight:600}
+.src{margin-top:12px;font:12px var(--mono);letter-spacing:.06em;color:var(--dim)}
+/* steam sürümü */
 .s-ask .col{position:absolute;top:132px}
-.s-ask .c1{left:100px;width:600px}
-.s-ask .c2{left:800px;right:100px}
+.s-ask .c1{left:100px;width:640px}
+.s-ask .c2{left:820px;right:100px}
+.s-biz .facts div{padding:12px 0}
+.s-biz .facts span,.slide .s-biz .facts .fill.done,.s-biz .facts .fill.done{font-size:21px}
+.slide .facts .fill.done{font-size:21px;color:var(--ink)}
+.s-biz .c2 .facts div{grid-template-columns:170px 1fr}
+.wl{margin-top:26px;border:1px solid var(--line);border-top:3px solid var(--green);background:var(--panel);padding:16px 20px}
+.wl .k{font:13px var(--mono);letter-spacing:.2em;color:var(--green)}
+.wl table{width:100%;margin-top:10px;border-collapse:collapse}
+.wl th{text-align:left;font:12px var(--mono);letter-spacing:.16em;color:var(--mute);font-weight:400;padding:0 0 6px}
+.wl td{padding:7px 0;border-top:1px solid var(--line);font-size:20px;color:var(--ink)}
+.wl td b{font:400 26px var(--head);color:var(--green);margin-right:8px}
+.wl p{margin-top:10px;font:12px/1.5 var(--mono);letter-spacing:.04em;color:var(--dim)}
+/* talep */
+.s-ask2 .need{position:absolute;left:100px;right:100px;top:300px;margin:0;grid-template-columns:repeat(4,1fr);gap:24px}
+.s-ask2 .need .card{padding:24px 24px 28px}
+.s-ask2 .need .card h3{font-size:28px}
+.s-ask2 .need .card p{font-size:21px}
+.s-ask2 .give{position:absolute;left:100px;right:100px;top:560px;margin:0;font-size:24px}
 .facts{margin-top:30px;border-top:1px solid var(--line)}
 .facts div{display:grid;grid-template-columns:200px 1fr;gap:18px;align-items:center;padding:17px 0;border-bottom:1px solid var(--line)}
 .facts b{font:14px var(--mono);letter-spacing:.2em;color:var(--mute);font-weight:400}
@@ -401,7 +444,7 @@ table.comps{position:absolute;left:100px;right:100px;top:290px;border-collapse:c
 </section>
 
 <!-- ============ 07 · GÖRSEL KİMLİK ============ -->
-<section class="slide s-art" data-title="Görsel kimlik" data-note="Görsel dil retro, PS1 tarzı: az poligon, filtresiz doku, fosfor ekranlar, film greni ve 22 kHz ses. Hem bir kimlik hem de küçük bir ekiple üretilebilir bir dil. Denizaltı Amerikalıların, mürettebat Sovyet: dolapta Amerikan bayrağı, duvarda Mayıs 1985 takvimi. Ekranda neredeyse hiç HUD yok; arayüz kabinin içinde. Ana menü de gizli bir Sovyet dosyası gibi.">
+<section class="slide s-art" data-title="Görsel kimlik" data-note="Görsel dil retro, PS1 tarzı: az poligon, filtresiz doku, fosfor ekranlar, film greni ve 22 kHz ses. Hem bir kimlik hem de küçük bir ekiple üretilebilir bir dil. Denizaltı Amerikalıların, mürettebat Sovyet: dolapta Amerikan bayrağı, duvarda Mayıs 1985 takvimi. Ekranda neredeyse hiç HUD yok; arayüz kabinin içinde. Ana menü de gizli bir Sovyet dosyası gibi. Sağ altta geminin renkleri: her çiftte oyundaki renk ve yanında 1980'lerdeki karşılığı, RGB kodlarıyla.">
   <div class="left">
     <div class="label">06 <i>/</i> Görsel kimlik</div>
     <h2>PS1 ruhu,<br><em>1985</em> kabini</h2>
@@ -415,9 +458,18 @@ table.comps{position:absolute;left:100px;right:100px;top:290px;border-collapse:c
   </div>
   <div class="collage">
     <figure class="shot c1"><img src="media/ui_ana_menu.webp" alt="Ana menü: kanyonda paslı denizaltı"><figcaption>ANA MENÜ</figcaption></figure>
-    <figure class="shot c2"><img src="media/ic_dolap.jpg" alt="Mürettebat dolapları"><figcaption>DOLAPLAR</figcaption></figure>
-    <figure class="shot c3"><img src="media/ic_duvar.jpg" alt="Telsiz masasının duvarı"><figcaption>TELSİZ DUVARI</figcaption></figure>
-    <figure class="shot c4"><img src="media/ui_oyun_ici.jpg" alt="Oyun içi arayüz: nişangâh etiketleri"><figcaption>KABİN ARAYÜZÜ</figcaption></figure>
+    <div class="pal">
+      <div class="pal-head"><span>GEMİNİN RENKLERİ</span><span>OYUNDA ↔ DÖNEMDE · RGB</span></div>
+      <div class="pal-grid">
+      <div class="pair"><div class="chip dk" style="background:rgb(136,143,120)"><i>OYUN</i><b>KABİN DUVARI</b><span>136 · 143 · 120</span></div><div class="chip lt" style="background:rgb(151,171,131)"><i>1985</i><b>SOVYET İÇ MEKÂN YEŞİLİ</b><span>151 · 171 · 131</span></div></div>
+      <div class="pair"><div class="chip dk" style="background:rgb(100,105,73)"><i>OYUN</i><b>KONSOLLAR</b><span>100 · 105 · 73</span></div><div class="chip dk" style="background:rgb(90,94,56)"><i>1985</i><b>ASKERÎ HAKİ</b><span>90 · 94 · 56</span></div></div>
+      <div class="pair"><div class="chip dk" style="background:rgb(77,98,99)"><i>OYUN</i><b>DIŞ GÖVDE</b><span>77 · 98 · 99</span></div><div class="chip dk" style="background:rgb(104,112,112)"><i>1985</i><b>DONANMA GRİSİ</b><span>104 · 112 · 112</span></div></div>
+      <div class="pair"><div class="chip lt" style="background:rgb(186,178,147)"><i>OYUN</i><b>KADRAN · ETİKET</b><span>186 · 178 · 147</span></div><div class="chip lt" style="background:rgb(222,210,170)"><i>1985</i><b>FİLDİŞİ EMAYE</b><span>222 · 210 · 170</span></div></div>
+      <div class="pair"><div class="chip dk" style="background:rgb(174,56,44)"><i>OYUN</i><b>ALARM · YILDIZ</b><span>174 · 56 · 44</span></div><div class="chip dk" style="background:rgb(204,0,0)"><i>1985</i><b>BAYRAK KIRMIZISI</b><span>204 · 0 · 0</span></div></div>
+      <div class="pair"><div class="chip lt" style="background:rgb(168,142,90)"><i>OYUN</i><b>PİRİNÇ</b><span>168 · 142 · 90</span></div><div class="chip lt" style="background:rgb(181,150,90)"><i>1985</i><b>ROZET PİRİNCİ</b><span>181 · 150 · 90</span></div></div>
+      </div>
+      <p class="pal-note">Her çiftte solda oyundaki malzemenin temel rengi, sağda 1980’lerdeki yaklaşık karşılığı.</p>
+    </div>
   </div>
   <div class="bar"><span>ДЕЛО № 0417 · <b lang="en">PROJECT SILENT</b></span><span>SOLARK STUDIO</span></div>
   <div class="foot"><span>GÖRSEL KİMLİK</span><span class="num"></span></div>
@@ -461,10 +513,34 @@ table.comps{position:absolute;left:100px;right:100px;top:290px;border-collapse:c
   <div class="foot"><span>KONUMLANDIRMA</span><span class="num"></span></div>
 </section>
 
+<!-- ============ PAZAR VERİSİ ============ -->
+<section class="slide s-sales" data-title="Pazar verisi" data-note="Benzer oyunlar ne sattı: Keep Talking geliştiricisine göre 200 binin üstünde. We Were Here serisi ilk oyunu ücretsiz verip 20 milyonun üstünde oyuncuya ulaştı. Iron Lung tek geliştiricinin kısa denizaltı korkusu, tahminen 200-500 bin. Barotrauma 3 milyonun üstünde. Lethal Company tahminen 10 milyon civarı. Content Warning ilk gün ücretsizdi: 6,2 milyon kişi aldı, sonra iki ayda 2,2 milyon sattı. PEAK bir aylık game jam'den çıktı ve ilk ayında 5 milyonu geçti. Ortak nokta: 5-10 dolar, arkadaşla kısa turlar, yayıncı videoları. (T yazanlar üçüncü taraf tahmini; resmî sayı değil.)">
+  <div class="label">09 <i>/</i> Pazar</div>
+  <h2>Benzer oyunlar <em>ne sattı?</em></h2>
+  <div class="salesbox">
+  <table class="sales">
+    <thead><tr><th>OYUN</th><th>MODEL · FİYAT</th><th>SATIŞ</th><th>NE YAPTI</th></tr></thead>
+    <tbody>
+      <tr><td><span lang="en">Keep Talking and Nobody Explodes</span><small>2015</small></td><td>Premium, tek seferlik</td><td>200 bin+ (geliştirici) · Steam’de ~275 bin (T)</td><td>İletişim + el kitabı formülünü kurdu; VR ve konsollara taşındı.</td></tr>
+      <tr><td><span lang="en">We Were Here</span> serisi<small>2017–</small></td><td>İlk oyun ücretsiz, devamları ücretli</td><td>20 milyon+ oyuncu (yayıncı; ücretsizler dahil)</td><td>Ücretsiz ilk oyunla kitle topladı, ücretli devam oyunlarına taşıdı.</td></tr>
+      <tr><td><span lang="en">Iron Lung</span><small>2022</small></td><td>Premium · 6 → 8 $</td><td>200–500 bin sahip (T)</td><td>Tek geliştirici, kısa denizaltı korkusu; video ve haberlerle sıçradı.</td></tr>
+      <tr><td><span lang="en">Barotrauma</span><small>2019 erken erişim · 2023</small></td><td>Premium · erken erişim</td><td>3 milyon+ (geliştirici)</td><td>Denizaltı co-op’unu erken erişimde toplulukla büyüttü.</td></tr>
+      <tr><td><span lang="en">Lethal Company</span><small>2023</small></td><td>Premium · 9,99 $</td><td>~10 milyon (T)</td><td>Tek geliştirici; arkadaşla kısa co-op turları, yayıncılarla patladı.</td></tr>
+      <tr><td><span lang="en">Content Warning</span><small>2024</small></td><td>İlk 24 saat ücretsiz → 8 $</td><td>6,2 milyon ücretsiz + 2,2 milyon satış (2 ayda)</td><td>Ücretsiz lansmanla viral oldu, sonra ücretli satmaya devam etti.</td></tr>
+      <tr class="jam"><td><span lang="en">PEAK</span><small>2025</small></td><td>Premium · 7,99 $ (ilk hafta ~5 $)</td><td>5 milyon+ ilk ayda (geliştirici) · 10 milyon+ (T)</td><td>Bir aylık game jam’den çıktı; bizim gibi.</td></tr>
+    </tbody>
+  </table>
+  <p class="take"><b>Ortak nokta:</b> 5–10 $ fiyat, arkadaşla oynanan kısa turlar ve yayıncı videoları. Çoğu tek kişi ya da küçük bir ekip; PEAK bir game jam’den doğdu.</p>
+  <p class="src">T = üçüncü taraf tahmini (SteamSpy, Raijin, Alinea Analytics, GameDiscoverCo); diğerleri geliştirici ya da yayıncı açıklaması. Sayılar Aralık 2026 itibarıyla.</p>
+  </div>
+  <div class="bar"><span>ДЕЛО № 0417 · <b lang="en">PROJECT SILENT</b></span><span>SOLARK STUDIO</span></div>
+  <div class="foot"><span>PAZAR</span><span class="num"></span></div>
+</section>
+
 <!-- ============ 10 · DURUM ============ -->
 <section class="slide s-status" data-title="Bugün nerede" data-note="Bugün elimizde oynanabilir bir dikey dilim var. Steam üzerinden iki kişi online oynanıyor: davet et, katıl. Bütün istasyonlar çalışıyor, el kitabı, sesli eğitim, sinematik intro ve iki son hazır. Henüz olmayanlar: Steam mağaza sayfası (şu an Valve'ın test uygulamasıyla çalışıyoruz), İngilizce dil ve tam oyun içeriği. Teknik olarak Unity 6, URP, Mirror ve Steamworks; kararlar host'ta veriliyor. Kare süresi kazancı için sayı verme; sadece culling oranını söyle.">
   <div class="left">
-    <div class="label">09 <i>/</i> Bugün</div>
+    <div class="label">10 <i>/</i> Bugün</div>
     <h2>Oynanabilir <em>dikey dilim</em></h2>
   </div>
   <div class="checks">
@@ -500,7 +576,7 @@ table.comps{position:absolute;left:100px;right:100px;top:290px;border-collapse:c
 
 <!-- ============ 11 · YOL HARİTASI ============ -->
 <section class="slide s-road" data-title="Yol haritası" data-note="Yol haritamız bir öneri; tarihleri yayıncıyla birlikte netleştirmek istiyoruz. Bugün dikey dilim hazır. Birinci faz tam oyun içeriği: yeni kanyonlar ve görevler, yeni arızalar, zorluk seviyeleri. İkinci faz cila ve erişim: dil desteği, ambiyans, müzik, oyuncu testleri. Üçüncü faz Steam lansmanı. Daha sonrası: 3-4 kişilik mürettebat.">
-  <div class="label">10 <i>/</i> Yol haritası <i>·</i> öneri</div>
+  <div class="label">11 <i>/</i> Yol haritası <i>·</i> öneri</div>
   <h2>Dilimden <em>tam oyuna</em></h2>
   <div class="road">
     <div class="phase now"><div class="k">BUGÜN</div><h3>Dikey dilim</h3>
@@ -509,7 +585,7 @@ table.comps{position:absolute;left:100px;right:100px;top:290px;border-collapse:c
       <ul><li>Yeni kanyonlar ve görev dosyaları</li><li>Yeni arızalar: su sızıntısı, yangın, sıkışan vana</li><li>Zorluk seviyeleri</li></ul>
       <div class="when" data-fill-row=""><span data-fill="faz1" data-label="TARİH"></span></div></div>
     <div class="phase"><div class="k">FAZ 2</div><h3>Cila ve erişim</h3>
-      <ul><li>İngilizce, Rusça ve diğer diller</li><li>Acil ışık ambiyansı, müzik, yeni sesler</li><li>Oyuncu testleri ve denge</li></ul>
+      <ul><li>İngilizce ve diğer diller</li><li>Acil ışık ambiyansı, müzik, yeni sesler</li><li>Oyuncu testleri ve denge</li></ul>
       <div class="when" data-fill-row=""><span data-fill="faz2" data-label="TARİH"></span></div></div>
     <div class="phase"><div class="k">FAZ 3</div><h3>Steam lansmanı</h3>
       <ul><li>Mağaza sayfası ve wishlist</li><li>Demo ve festival planı</li><li>Lansman ve topluluk</li></ul>
@@ -522,7 +598,7 @@ table.comps{position:absolute;left:100px;right:100px;top:290px;border-collapse:c
 
 <!-- ============ 12 · EKİP ============ -->
 <section class="slide s-team" data-title="Ekip" data-note="Biz Solark Studio, dört kişiyiz. Serhat sesler; Sefa arayüz ve oyun kodu; Mahmut Berk 3D ve bölüm tasarımı; Turan ana yazılım. Gördüğünüz dikey dilimi bir game jam'de, yaklaşık 48 saatte ürettik.">
-  <div class="label">11 <i>/</i> Ekip</div>
+  <div class="label">12 <i>/</i> Ekip</div>
   <h2 lang="en">Solark <em>Studio</em></h2>
   <div class="studio"><img src="media/logo_solark.png" alt="Solark Studio logosu"></div>
   <div class="team">
@@ -536,33 +612,59 @@ table.comps{position:absolute;left:100px;right:100px;top:290px;border-collapse:c
   <div class="foot"><span>EKİP</span><span class="num"></span></div>
 </section>
 
-<!-- ============ 13 · İŞ MODELİ + TALEP ============ -->
-<section class="slide s-ask" data-title="İş modeli ve talep" data-note="Platform, model, fiyat ve tarih bilgilerini söyle. Bir yayıncı ortağı arıyoruz: pazarlama ve topluluk, Steam sayfası ve wishlist kampanyası, çok oyunculu QA ve lokalizasyon. Biz oynanabilir bir build, net bir yol haritası ve hızlı üreten bir ekip getiriyoruz.">
+<!-- ============ 13 · STEAM SÜRÜMÜ + İŞ MODELİ ============ -->
+<section class="slide s-ask s-biz" data-title="Steam sürümü ve iş modeli" data-note="Burada bugünkü dikey dilimi değil, Steam'e çıkacak sürümü anlatıyoruz: yeni kanyonlar ve görev dosyaları, yeni arızalar, zorluk seviyeleri, atmosfer ve dil desteği. İş modeli: Steam'de tek seferlik satın alma. Benzer oyunlar 5-10 dolar bandında; 10 doların altındaki oyunlar wishlist'i satışa daha iyi çeviriyor. Wishlist: lansmandan önce en az 7 bin, hedefimiz 25 bin. Benzer oyunlarda ilk hafta satışı wishlist sayısının yaklaşık 0,15-0,2 katı; yani 25 binle ilk hafta 3.750 ile 5.000 arası satış bekleriz.">
   <div class="col c1">
-    <div class="label">12 <i>/</i> İş modeli</div>
-    <h2>Ürün</h2>
+    <div class="label">13 <i>/</i> Steam sürümü</div>
+    <h2>Steam’e <em>çıkacak oyun</em></h2>
     <div class="facts">
-      <div><b>TÜR</b><span>2 kişilik online co-op, bulmaca, gerilim</span></div>
-      <div><b>TUR SÜRESİ</b><span>7–10 dakika</span></div>
-      <div data-fill-row=""><b>PLATFORM</b><span data-fill="platform" data-label="PLATFORM"></span></div>
-      <div data-fill-row=""><b>SATIŞ MODELİ</b><span data-fill="model" data-label="SATIŞ MODELİ"></span></div>
-      <div data-fill-row=""><b>FİYAT</b><span data-fill="fiyat" data-label="FİYAT"></span></div>
-      <div data-fill-row=""><b>ÇIKIŞ HEDEFİ</b><span data-fill="cikis" data-label="ÇIKIŞ HEDEFİ"></span></div>
+      <div><b>TÜR</b><span>2 kişilik online co-op · bulmaca · gerilim</span></div>
+      <div><b>TUR</b><span>7–10 dakika, tekrar tekrar oynanır</span></div>
+      <div><b>İÇERİK</b><span>Yeni kanyonlar ve görev dosyaları</span></div>
+      <div><b>ARIZALAR</b><span>Mevcutlara ek: su sızıntısı, yangın, sıkışan vana</span></div>
+      <div><b>ZORLUK</b><span>Zorluk seviyeleri</span></div>
+      <div><b>ATMOSFER</b><span>Acil ışık ambiyansı, müzik, yeni sesler</span></div>
+      <div><b>DİL</b><span>Türkçe, İngilizce ve diğer diller</span></div>
     </div>
   </div>
   <div class="col c2">
-    <div class="label">13 <i>/</i> Talep</div>
-    <h2>Yayıncı <em>ortağı</em> arıyoruz</h2>
-    <div class="need">
+    <div class="label">İş modeli</div>
+    <h2>Satış</h2>
+    <div class="facts">
+      <div data-fill-row=""><b>PLATFORM</b><span data-fill="platform" data-label="PLATFORM"></span></div>
+      <div data-fill-row=""><b>SATIŞ MODELİ</b><span data-fill="model" data-label="SATIŞ MODELİ"></span></div>
+      <div data-fill-row=""><b>FİYAT</b><span data-fill="fiyat" data-label="FİYAT"></span></div>
+      <div data-fill-row=""><b>ÇIKIŞ</b><span data-fill="cikis" data-label="ÇIKIŞ HEDEFİ"></span></div>
+    </div>
+    <div class="wl">
+      <div class="k">WISHLIST HEDEFİ</div>
+      <table>
+        <thead><tr><th>LANSMANDA WISHLIST</th><th>İLK HAFTA SATIŞ (TAHMİN)</th></tr></thead>
+        <tbody>
+          <tr><td><b>7.000</b>alt sınır</td><td>~1.000–1.400</td></tr>
+          <tr><td><b>25.000</b>hedef</td><td>~3.750–5.000</td></tr>
+        </tbody>
+      </table>
+      <p>Alt sınır: Chris Zukowski (How To Market A Game). Dönüşüm: ilk hafta satış ≈ wishlist × 0,15–0,2 (GameDiscoverCo medyanları); 10 $ üstü oyunlarda medyan 0,10×.</p>
+    </div>
+  </div>
+  <div class="bar"><span>ДЕЛО № 0417 · <b lang="en">PROJECT SILENT</b></span><span>SOLARK STUDIO</span></div>
+  <div class="foot"><span>STEAM SÜRÜMÜ VE İŞ MODELİ</span><span class="num"></span></div>
+</section>
+
+<!-- ============ 14 · TALEP ============ -->
+<section class="slide s-ask2" data-title="Talep" data-note="Bir yayıncı ortağı arıyoruz: pazarlama ve topluluk, Steam sayfası ve wishlist kampanyası, çok oyunculu QA ve lokalizasyon. Biz oynanabilir bir build, net bir yol haritası ve hızlı üreten bir ekip getiriyoruz.">
+  <div class="label">14 <i>/</i> Talep</div>
+  <h2>Yayıncı <em>ortağı</em> arıyoruz</h2>
+  <div class="need">
       <div class="card"><div class="k">01</div><h3>Pazarlama ve topluluk</h3><p>Fragman, yayıncı ve içerik üreticisi ağı, sosyal medya.</p></div>
       <div class="card"><div class="k">02</div><h3>Steam yayını</h3><p>Mağaza sayfası, wishlist kampanyası, festival ve lansman planı.</p></div>
       <div class="card"><div class="k">03</div><h3>QA</h3><p>Çok oyunculu ve ağ testleri, farklı donanımlar.</p></div>
       <div class="card"><div class="k">04</div><h3>Lokalizasyon</h3><p>İngilizce ve diğer diller: arayüz, altyazı.</p></div>
-    </div>
-    <p class="give"><b>BİZDEN</b>Oynanabilir bir build, net bir yol haritası ve hızlı üreten dört kişilik bir ekip.</p>
   </div>
+  <p class="give"><b>BİZDEN</b>Oynanabilir bir build, net bir yol haritası ve hızlı üreten dört kişilik bir ekip.</p>
   <div class="bar"><span>ДЕЛО № 0417 · <b lang="en">PROJECT SILENT</b></span><span>SOLARK STUDIO</span></div>
-  <div class="foot"><span>İŞ MODELİ VE TALEP</span><span class="num"></span></div>
+  <div class="foot"><span>TALEP</span><span class="num"></span></div>
 </section>
 
 <!-- ============ 14 · KAPANIŞ ============ -->
@@ -590,10 +692,10 @@ table.comps{position:absolute;left:100px;right:100px;top:290px;border-collapse:c
    ===================================================================== */
 const FILL={
   platform:'STEAM',   // örn. 'PC (Steam)'
-  model:'',      // örn. 'Premium, tek seferlik satın alma'
-  fiyat:'',      // örn. '…'
+  model:'Premium · tek seferlik satın alma',      // örn. 'Premium, tek seferlik satın alma'
+  fiyat:'7,99–9,99 $ (benzer oyunların bandı)',      // örn. '…'
   cikis:'21.12.2026',      // örn. '2027 Q…'
-  pazar:'',      // pazar verisi ya da hedef wishlist cümlesi
+  pazar:'PEAK, Lethal Company ve R.E.P.O. gibi 8–10 $’lık arkadaşla oynanan co-op oyunlar milyonlarca kopya sattı (tahmin). Ayrıntı: Pazar sayfası.',      // pazar verisi ya da hedef wishlist cümlesi
   faz1:'7/12/2026',       // Faz 1 tarihi
   faz2:'14/12/2026',       // Faz 2 tarihi
   faz3:'21/12/2026',       // Faz 3 (lansman) tarihi
