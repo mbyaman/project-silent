@@ -103,11 +103,19 @@ body.sunum [data-fill-row].empty{display:none!important}
 .s-cover .bg::after{content:"";position:absolute;inset:0;
   background:linear-gradient(90deg,rgba(8,9,7,.97) 0%,rgba(8,9,7,.9) 38%,rgba(8,9,7,.35) 70%,rgba(8,9,7,.55) 100%),
              linear-gradient(0deg,rgba(8,9,7,.9),transparent 40%)}
-.s-cover .inner{position:absolute;left:100px;top:150px;width:860px}
-.s-cover h1{margin-top:22px;font-size:150px}
+.s-cover .inner{position:absolute;left:100px;top:104px;width:880px}
+.s-cover h1{margin-top:18px;font-size:134px}
 .s-cover .cyr{margin-top:14px;font:26px var(--mono);letter-spacing:.42em;color:var(--mute)}
-.s-cover .lead{margin-top:34px;font-size:34px;max-width:720px}
-.s-cover .stamp{margin-top:34px}
+.s-cover .lead{margin-top:28px;font-size:30px;max-width:820px}
+.s-cover .stamp{margin-top:0}
+.s-cover .badges{margin-top:34px;display:flex;align-items:center;gap:30px}
+.award{display:flex;align-items:center;gap:14px;padding:10px 18px 10px 12px;border:2px solid var(--brass);background:rgba(201,169,106,.1);
+  box-shadow:0 10px 24px rgba(0,0,0,.45)}
+.award .medal{width:46px;height:46px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 35% 30%,#f3dc9a,#c9a96a 55%,#8a6a2f);box-shadow:inset 0 0 0 3px rgba(0,0,0,.25);
+  font:400 24px/1 var(--head);color:#3a2a0e}
+.award b{display:block;font:400 30px/1 var(--head);color:var(--brass);letter-spacing:.02em}
+.award span{display:block;margin-top:4px;font:13px var(--mono);letter-spacing:.22em;color:var(--ink)}
 .s-cover .meta{position:absolute;left:100px;bottom:70px;display:flex;align-items:center;gap:28px}
 .s-cover .meta img{width:76px;height:76px;background:#000;padding:4px}
 .s-cover .meta span{font:15px var(--mono);letter-spacing:.22em;color:var(--mute);line-height:1.8}
@@ -231,8 +239,16 @@ table.comps{position:absolute;left:100px;right:100px;top:290px;border-collapse:c
 .phase li{margin-top:8px;font-size:20px;line-height:1.35;color:#d3cab3;padding-left:18px;position:relative}
 .phase li::before{content:"–";position:absolute;left:0;color:var(--dim)}
 .phase .when{margin-top:20px;padding-top:12px;border-top:1px dashed rgba(200,55,42,.55)}
-.phase .when::before{content:"HEDEF TARİH";display:block;margin-bottom:6px;font:13px var(--mono);letter-spacing:.2em;color:var(--mute)}
-.slide .phase .when .fill.done{display:block;font:400 38px/1 var(--head);color:var(--red);letter-spacing:.02em}
+.phase .when::before{content:attr(data-k);display:block;margin-bottom:6px;font:13px var(--mono);letter-spacing:.2em;color:var(--mute)}
+.slide .phase .when .fill.done,.phase .when .date{display:block;font:400 34px/1 var(--head);color:var(--red);letter-spacing:.02em}
+.s-road .road{grid-template-columns:repeat(5,1fr);gap:22px}
+.s-road .phase h3{font-size:25px}
+.s-road .phase li{font-size:18px}
+.phase.ready::before{border-color:var(--green)}
+.phase.ready .k{color:var(--green)}
+.phase.launch::before{background:var(--red);border-color:var(--red);box-shadow:0 0 0 6px rgba(200,55,42,.2)}
+.phase.launch .k{color:var(--red)}
+.phase.launch .when{border-top-color:var(--red)}
 .s-road .later{position:absolute;left:100px;right:100px;top:680px;font-size:22px;color:var(--mute);border-left:3px solid var(--brass);padding-left:20px}
 .s-road .later b{color:var(--ink);font-weight:600}
 
@@ -277,7 +293,9 @@ table.sales{width:100%;border-collapse:collapse}
 .wl td b{font:400 26px var(--head);color:var(--green);margin-right:8px}
 .wl p{margin-top:10px;font:12px/1.5 var(--mono);letter-spacing:.04em;color:var(--dim)}
 /* talep */
-.s-ask2 .need{position:absolute;left:100px;right:100px;top:300px;margin:0;grid-template-columns:repeat(4,1fr);gap:24px}
+.s-ask2 .ready{position:absolute;left:100px;right:100px;top:240px;font-size:23px;color:#ddd4bd}
+.s-ask2 .ready b{color:var(--green);font-weight:600}
+.s-ask2 .need{position:absolute;left:100px;right:100px;top:310px;margin:0;grid-template-columns:repeat(4,1fr);gap:24px}
 .s-ask2 .need .card{padding:24px 24px 28px}
 .s-ask2 .need .card h3{font-size:28px}
 .s-ask2 .need .card p{font-size:21px}
@@ -337,14 +355,17 @@ table.sales{width:100%;border-collapse:collapse}
 <div id="stage">
 
 <!-- ============ 01 · KAPAK ============ -->
-<section class="slide s-cover" data-title="Kapak" data-note="Merhaba, biz Solark Studio. Size Project Silent'ı anlatacağız: iki kişilik, online co-op bir Soğuk Savaş denizaltı kaçışı. Tek cümleyle: konuşmadan kurtuluş yok.">
+<section class="slide s-cover" data-title="Kapak" data-note="(41PlayLab Jam'de birinci olduk; bunu en başta söyle.) Merhaba, biz Solark Studio. Size Project Silent'ı anlatacağız: iki kişilik, online co-op bir Soğuk Savaş denizaltı kaçışı. Tek cümleyle: konuşmadan kurtuluş yok.">
   <div class="bg"></div>
   <div class="inner">
     <div class="label">Yayıncı sunumu <i>·</i> Dosya № 0417</div>
     <h1 lang="en">Project<br>Silent</h1>
     <div class="cyr">ПРОЕКТ ТИШИНА</div>
     <p class="lead">İki kişilik Soğuk Savaş dönemi denizaltı kaçış operasyonu.<br><b>İletişim olmadan kurtuluş yok.</b></p>
-    <div class="stamp">СОВЕРШЕННО СЕКРЕТНО</div>
+    <div class="badges">
+      <div class="stamp">СОВЕРШЕННО СЕКРЕТНО</div>
+      <div class="award"><div class="medal">1</div><div><b>JAM BİRİNCİSİ</b><span>41PLAYLAB JAM</span></div></div>
+    </div>
   </div>
   <div class="meta">
     <img src="media/logo_solark.png" alt="Solark Studio logosu">
@@ -557,21 +578,24 @@ table.sales{width:100%;border-collapse:collapse}
 </section>
 
 <!-- ============ 11 · YOL HARİTASI ============ -->
-<section class="slide s-road" data-title="Yol haritası" data-note="Yol haritamız bir öneri; tarihleri yayıncıyla birlikte netleştirmek istiyoruz. Bugün dikey dilim hazır. Birinci faz tam oyun içeriği: yeni kanyonlar ve görevler, yeni arızalar, zorluk seviyeleri. İkinci faz cila ve erişim: dil desteği, ambiyans, müzik, oyuncu testleri. Üçüncü faz Steam lansmanı. Daha sonrası: 3-4 kişilik mürettebat.">
-  <div class="label">10 <i>/</i> Yol haritası <i>·</i> öneri</div>
-  <h2>Dilimden <em>tam oyuna</em></h2>
+<section class="slide s-road" data-title="Yol haritası" data-note="Oyunu üç haftada tamamlıyoruz: 7 Aralık'ta tam oyun içeriği, 14 Aralık'ta cila ve dil, 21 Aralık'ta oyun yayına hazır; Next Fest demosu dahil. Yayıncıya kalan iş yayın tarafı: Ocak başında mağaza sayfası (Next Fest kaydı 10 Ocak'ta kapanıyor), wishlist, 22 Şubat - 1 Mart Steam Next Fest ve ardından çıkış. Daha sonrası: 3-4 kişilik mürettebat.">
+  <div class="label">10 <i>/</i> Yol haritası</div>
+  <h2>3 haftada hazır, <em>Next Fest’te çıkış</em></h2>
   <div class="road">
     <div class="phase now"><div class="k">BUGÜN</div><h3>Dikey dilim</h3>
       <ul><li>Tek kanyon, tüm istasyonlar</li><li>Steam’de 2 kişilik co-op</li><li>Intro, eğitim, iki son</li></ul></div>
     <div class="phase"><div class="k">FAZ 1</div><h3>Tam oyun içeriği</h3>
       <ul><li>Yeni kanyonlar ve görev dosyaları</li><li>Yeni arızalar: su sızıntısı, yangın, sıkışan vana</li><li>Zorluk seviyeleri</li></ul>
-      <div class="when" data-fill-row=""><span data-fill="faz1" data-label="TARİH"></span></div></div>
+      <div class="when" data-k="HEDEF TARİH" data-fill-row=""><span data-fill="faz1" data-label="TARİH"></span></div></div>
     <div class="phase"><div class="k">FAZ 2</div><h3>Cila ve erişim</h3>
       <ul><li>İngilizce ve diğer diller</li><li>Acil ışık ambiyansı, müzik, yeni sesler</li><li>Oyuncu testleri ve denge</li></ul>
-      <div class="when" data-fill-row=""><span data-fill="faz2" data-label="TARİH"></span></div></div>
-    <div class="phase"><div class="k">FAZ 3</div><h3>Steam lansmanı</h3>
-      <ul><li>Mağaza sayfası ve wishlist</li><li>Demo ve festival planı</li><li>Lansman ve topluluk</li></ul>
-      <div class="when" data-fill-row=""><span data-fill="faz3" data-label="TARİH"></span></div></div>
+      <div class="when" data-k="HEDEF TARİH" data-fill-row=""><span data-fill="faz2" data-label="TARİH"></span></div></div>
+    <div class="phase ready"><div class="k">FAZ 3</div><h3>Oyun hazır</h3>
+      <ul><li>Steam’e hazır tam sürüm</li><li>Next Fest demosu</li><li>Yayıncıya teslim: düğmeye basmak kalır</li></ul>
+      <div class="when" data-k="OYUN HAZIR" data-fill-row=""><span data-fill="faz3" data-label="TARİH"></span></div></div>
+    <div class="phase launch"><div class="k">YAYINCIYLA</div><h3>Next Fest ve çıkış</h3>
+      <ul><li>Mağaza sayfası: Ocak başı (Next Fest kaydı 10 Ocak)</li><li>Wishlist kampanyası</li><li>Steam Next Fest: 22 Şubat – 1 Mart 2027, ardından çıkış</li></ul>
+      <div class="when" data-k="HEDEF ÇIKIŞ"><span class="date">ŞUBAT 2027</span></div></div>
   </div>
   <p class="later"><b>Sonrası:</b> 3–4 kişilik mürettebat ve yeni istasyonlar (makine dairesi, balast).</p>
   <div class="bar"><span>ДЕЛО № 0417 · <b lang="en">PROJECT SILENT</b></span><span>SOLARK STUDIO</span></div>
@@ -579,7 +603,7 @@ table.sales{width:100%;border-collapse:collapse}
 </section>
 
 <!-- ============ 12 · EKİP ============ -->
-<section class="slide s-team" data-title="Ekip" data-note="Biz Solark Studio, dört kişiyiz. Serhat sesler; Sefa arayüz ve oyun kodu; Mahmut Berk 3D ve bölüm tasarımı; Turan ana yazılım. Gördüğünüz dikey dilimi bir game jam'de, yaklaşık 48 saatte ürettik.">
+<section class="slide s-team" data-title="Ekip" data-note="Biz Solark Studio, dört kişiyiz. Serhat sesler; Sefa arayüz ve oyun kodu; Mahmut Berk 3D ve bölüm tasarımı; Turan ana yazılım. Gördüğünüz dikey dilimi yaklaşık 48 saatte ürettik ve 41PlayLab Jam'de birinci olduk.">
   <div class="label">11 <i>/</i> Ekip</div>
   <h2 lang="en">Solark <em>Studio</em></h2>
   <div class="studio"><img src="media/logo_solark.png" alt="Solark Studio logosu"></div>
@@ -589,13 +613,13 @@ table.sales{width:100%;border-collapse:collapse}
     <div class="member"><figure class="shot"><img src="media/ekip_3.webp" alt="Mahmut Berk Yaman portresi"></figure><h3>Mahmut Berk Yaman</h3><span>3D ARTIST · LEVEL DESIGNER</span></div>
     <div class="member"><figure class="shot"><img src="media/ekip_4.webp" alt="Turan Akgün portresi"></figure><h3>Turan Akgün</h3><span>MAIN DEVELOPER</span></div>
   </div>
-  <p class="proof"><b>Dört kişilik çekirdek ekip.</b> Bu dikey dilimi bir game jam’de, yaklaşık 48 saatte ürettik.</p>
+  <p class="proof"><b>Dört kişilik çekirdek ekip.</b> Bu dikey dilimi yaklaşık 48 saatte ürettik ve <b>41PlayLab Jam’de birinci olduk.</b></p>
   <div class="bar"><span>ДЕЛО № 0417 · <b lang="en">PROJECT SILENT</b></span><span>SOLARK STUDIO</span></div>
   <div class="foot"><span>EKİP</span><span class="num"></span></div>
 </section>
 
 <!-- ============ 13 · STEAM SÜRÜMÜ + İŞ MODELİ ============ -->
-<section class="slide s-ask s-biz" data-title="Steam sürümü ve iş modeli" data-note="Burada bugünkü dikey dilimi değil, Steam'e çıkacak sürümü anlatıyoruz: yeni kanyonlar ve görev dosyaları, yeni arızalar, zorluk seviyeleri, atmosfer ve dil desteği. İş modeli: Steam'de tek seferlik satın alma. Benzer oyunlar 5-10 dolar bandında; 10 doların altındaki oyunlar wishlist'i satışa daha iyi çeviriyor. Wishlist: lansmandan önce en az 7 bin, hedefimiz 25 bin. Benzer oyunlarda ilk hafta satışı wishlist sayısının yaklaşık 0,15-0,2 katı; yani 25 binle ilk hafta 3.750 ile 5.000 arası satış bekleriz.">
+<section class="slide s-ask s-biz" data-title="Steam sürümü ve iş modeli" data-note="Burada bugünkü dikey dilimi değil, Steam'e çıkacak sürümü anlatıyoruz: yeni kanyonlar ve görev dosyaları, yeni arızalar, zorluk seviyeleri, atmosfer ve dil desteği. İş modeli: Steam'de tek seferlik satın alma. Fiyatı 2-5 dolar arası düşünüyoruz; benzer oyunlar 5-10 dolar bandında ve 10 doların altındaki oyunlar wishlist'i satışa daha iyi çeviriyor. Çıkışı Şubat 2027 Steam Next Fest'e göre planlıyoruz. Wishlist: lansmandan önce en az 7 bin, hedefimiz 25 bin. Benzer oyunlarda ilk hafta satışı wishlist sayısının yaklaşık 0,15-0,2 katı; yani 25 binle ilk hafta 3.750 ile 5.000 arası satış bekleriz.">
   <div class="col c1">
     <div class="label">12 <i>/</i> Steam sürümü</div>
     <h2>Steam’e <em>çıkacak oyun</em></h2>
@@ -635,9 +659,10 @@ table.sales{width:100%;border-collapse:collapse}
 </section>
 
 <!-- ============ 14 · TALEP ============ -->
-<section class="slide s-ask2" data-title="Talep" data-note="Bir yayıncı ortağı arıyoruz: pazarlama ve topluluk, Steam sayfası ve wishlist kampanyası, çok oyunculu QA ve lokalizasyon. Biz oynanabilir bir build, net bir yol haritası ve hızlı üreten bir ekip getiriyoruz.">
+<section class="slide s-ask2" data-title="Talep" data-note="Oyun 21 Aralık'ta hazır olacak; geliştirme bizde. Bir yayıncı ortağı arıyoruz, yani publishing tarafı için: pazarlama ve topluluk, Steam sayfası ve wishlist kampanyası, çok oyunculu QA ve lokalizasyon. Biz oynanabilir bir build, net bir yol haritası ve hızlı üreten bir ekip getiriyoruz.">
   <div class="label">13 <i>/</i> Talep</div>
   <h2>Yayıncı <em>ortağı</em> arıyoruz</h2>
+  <p class="ready"><b>Oyun 21 Aralık 2026’da hazır.</b> Sizden beklediğimiz yayın tarafı: mağaza sayfası, Şubat 2027 Next Fest ve çıkış.</p>
   <div class="need">
       <div class="card"><div class="k">01</div><h3>Pazarlama ve topluluk</h3><p>Fragman, yayıncı ve içerik üreticisi ağı, sosyal medya.</p></div>
       <div class="card"><div class="k">02</div><h3>Steam yayını</h3><p>Mağaza sayfası, wishlist kampanyası, festival ve lansman planı.</p></div>
@@ -675,8 +700,8 @@ table.sales{width:100%;border-collapse:collapse}
 const FILL={
   platform:'STEAM',   // örn. 'PC (Steam)'
   model:'Premium · tek seferlik satın alma',      // örn. 'Premium, tek seferlik satın alma'
-  fiyat:'7,99–9,99 $ (benzer oyunların bandı)',      // örn. '…'
-  cikis:'21.12.2026',      // örn. '2027 Q…'
+  fiyat:'2–5 $',      // örn. '…'
+  cikis:'Steam Next Fest · Şubat 2027 (oyun 21.12.2026’da hazır)',      // örn. '2027 Q…'
   pazar:'PEAK, Lethal Company ve R.E.P.O. gibi 8–10 $’lık arkadaşla oynanan co-op oyunlar milyonlarca kopya sattı (tahmin). Ayrıntı: Pazar sayfası.',      // pazar verisi ya da hedef wishlist cümlesi
   faz1:'7/12/2026',       // Faz 1 tarihi
   faz2:'14/12/2026',       // Faz 2 tarihi
