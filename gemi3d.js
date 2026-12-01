@@ -316,12 +316,12 @@ export function home() { fly(HOME.pos.clone(), HOME.tgt.clone()); }
 
 let first = true;
 function resize() {
-  const w = view.clientWidth, h = view.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+  const w = view.clientWidth, h = view.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
   const d = Math.max(16 / (Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect), 7 / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
   HOME.pos.set(0, d * .28, d); scene.fog.near = d + 4; scene.fog.far = d + 45;
   if (first) { camera.position.copy(HOME.pos); controls.target.copy(HOME.tgt); first = false; }
 }
-addEventListener("resize", resize); resize();
+addEventListener("resize", resize); new ResizeObserver(resize).observe(view); resize();
 
 const v = new THREE.Vector3();
 let lastTex = 0;
