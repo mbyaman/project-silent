@@ -4,7 +4,8 @@
 (function(){
   const VERSIONS=[
     {file:'jam.html',  tag:'v1', name:'JAM SUNUMU'},
-    {file:'index.html',tag:'v2', name:'YAYINCI SUNUMU'}
+    {file:'index.html',tag:'v2', name:'YAYINCI SUNUMU'},
+    {file:'revize.html',tag:'v3', name:'REVİZE SUNUM'}
   ];
   const here=(location.pathname.split('/').pop()||'index.html');
   const i=VERSIONS.findIndex(v=>v.file===here);
