@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PROJECT SILENT · Steam · Denizaltı ve sistemler</title>
+<style>
+:root{--bg:#0e1113;--pan:#161b1f;--pan2:#1d2328;--line:#2b333a;--tx:#e8e4da;--mut:#9aa3a8;--acc:#d2452f;--teal:#3fb3a2;--amb:#e0a33a}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--tx);font-family:"Segoe UI",Inter,Arial,sans-serif}
+#app{display:grid;grid-template-columns:clamp(200px,16vw,270px) 1fr clamp(320px,28vw,460px);height:100%}
+/* sol liste */
+#side{background:var(--pan);border-right:1px solid var(--line);overflow-y:auto;padding:18px 0}
+#side h1{font:600 13px "Segoe UI";letter-spacing:.18em;color:var(--mut);padding:0 20px 4px}
+#side h2{font:700 22px "Segoe UI";padding:0 20px 14px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.grp{padding:8px 0}
+.grp>button{display:flex;gap:10px;align-items:center;width:100%;background:none;border:0;color:var(--tx);font:700 14px "Segoe UI";letter-spacing:.06em;padding:8px 20px;cursor:pointer;text-align:left}
+.grp>button .no{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--pan2);border:1px solid var(--line);font-size:12px;color:var(--mut)}
+.grp>button:hover,.grp>button.on{color:#fff}.grp>button.on .no{background:var(--acc);border-color:var(--acc);color:#fff}
+.sys{display:block;width:100%;background:none;border:0;color:var(--mut);font:14px "Segoe UI";padding:6px 20px 6px 52px;cursor:pointer;text-align:left;position:relative}
+.sys:hover{color:var(--tx)}
+.sys.on{color:#fff;background:linear-gradient(90deg,rgba(210,69,47,.22),transparent)}
+.sys.on::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--acc)}
+.sys em{font-style:normal;font-size:11px;color:var(--amb);margin-left:6px;font-weight:700}
+/* 3D */
+#view{position:relative;overflow:hidden}
+#cv{width:100%;height:100%;display:block}
+#hs{position:absolute;inset:0;pointer-events:none}
+.hs{position:absolute;left:0;top:0;pointer-events:auto;display:flex;align-items:center;gap:6px;background:none;border:0;cursor:pointer;transform-origin:0 0;margin:-13px 0 0 -13px}
+.hs i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:rgba(14,17,19,.85);border:2px solid var(--amb);color:var(--amb);font:700 12px "Segoe UI";font-style:normal;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+.hs span{font:600 12px "Segoe UI";color:#fff;background:rgba(14,17,19,.85);padding:3px 8px;border-radius:3px;white-space:nowrap;opacity:0;transition:opacity .15s}
+.hs:hover span,.hs.on span{opacity:1}
+.hs.on i{background:var(--acc);border-color:var(--acc);color:#fff}
+.hs.far i{width:20px;height:20px;font-size:10px}
+.rl{position:absolute;left:0;top:0;pointer-events:auto;transform-origin:0 0;margin:-30px 0 0 -50px;width:100px;white-space:nowrap;background:rgba(14,17,19,.85);border:1px solid var(--line);color:#fff;font:700 12px "Segoe UI";letter-spacing:.1em;padding:5px 0;border-radius:3px;cursor:pointer}
+.rl:hover{border-color:var(--acc)}
+#tools{position:absolute;left:16px;bottom:14px;display:flex;gap:8px}
+#tools button{background:rgba(22,27,31,.9);border:1px solid var(--line);color:var(--tx);font:600 13px "Segoe UI";padding:7px 12px;border-radius:3px;cursor:pointer}
+#tools button:hover{border-color:var(--acc)}
+#hint{position:absolute;right:16px;bottom:16px;font:12px "Segoe UI";color:var(--mut)}
+/* sağ panel */
+#panel{background:var(--pan);border-left:1px solid var(--line);overflow-y:auto;padding:22px 24px 28px}
+#panel .room{font:700 12px "Segoe UI";letter-spacing:.18em;color:var(--mut)}
+#panel h3{font:700 30px/1.15 "Segoe UI";margin:6px 0 10px}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.bd{font:700 12px "Segoe UI";letter-spacing:.06em;padding:4px 9px;border-radius:3px;background:var(--pan2);border:1px solid var(--line)}
+.bd.p{background:var(--acc);border-color:var(--acc);color:#fff}
+#panel .lead{font:16px/1.5 "Segoe UI";color:#d9d5cb;margin-bottom:16px}
+#anim{width:100%;aspect-ratio:400/220;display:block;border-radius:4px;background:#0b0f11;border:1px solid var(--line);margin-bottom:18px}
+#panel h5{font:700 12px "Segoe UI";letter-spacing:.18em;color:var(--mut);margin:16px 0 8px}
+#panel ol{padding-left:22px;font:15px/1.55 "Segoe UI";color:#d9d5cb}
+#panel ol li{margin-bottom:5px}
+#panel ol li::marker{color:var(--amb);font-weight:700}
+.cost{border-left:3px solid var(--acc);background:rgba(210,69,47,.08);padding:10px 14px;font:15px/1.5 "Segoe UI";color:#e9d9d4}
+.links{display:flex;gap:8px;flex-wrap:wrap}
+.links button{background:var(--pan2);border:1px solid var(--line);color:var(--tx);font:13px "Segoe UI";padding:5px 10px;border-radius:3px;cursor:pointer}
+.links button:hover{border-color:var(--acc)}
+.intro p{font:16px/1.6 "Segoe UI";color:#d9d5cb;margin-bottom:12px}
+.intro table{width:100%;border-collapse:collapse;font:14px "Segoe UI";margin-top:6px}
+.intro td{padding:7px 4px;border-bottom:1px solid var(--line);color:#d9d5cb}
+.intro td:first-child{color:var(--mut);width:42%}
+</style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div id="app">
+  <nav id="side"><h1>PROJECT SILENT · STEAM</h1><h2>Denizaltı</h2><div id="list"></div></nav>
+  <main id="view"><canvas id="cv"></canvas><div id="hs"></div>
+    <div id="tools"><button id="home">Bütün gemi</button></div>
+    <div id="hint">Sürükle: döndür · Tekerlek: yakınlaş · Sağ tık: kaydır</div></main>
+  <aside id="panel"></aside>
+</div>
+
+<script>
+// ---------- veri ----------
+const ROOMS=[
+ {no:1,name:"KAPTAN ODASI",ru:"ЦЕНТРАЛЬНЫЙ ПОСТ"},
+ {no:2,name:"RADAR ODASI",ru:"РЛС"},
+ {no:3,name:"YATAKHANE",ru:"КУБРИК"},
+ {no:4,name:"ELEKTRİK ODASI",ru:"ЩИТ"},
+ {no:5,name:"TORPİDO ODASI",ru:"ТОРПЕДНЫЙ"},
+ {no:6,name:"MOTOR · AKÜ",ru:"ДИЗЕЛЬНЫЙ"},
+ {no:0,name:"GEMİ GENELİ",ru:""}];
+const SYS=[
+ {id:"dumen",room:1,title:"Dümen ve ön cam",who:"Kaptan",p:[13.6,.45,-.6],anim:"dumen",
+  lead:"Kaptan gemiyi ön camdan bakarak sürer. Kaptan neredeyse hiç bu odadan çıkmaz: yolu izler, ekibe ne yapacağını söyler.",
+  how:["Dümen, jam'deki gibi ön cama bakar; kaptan camdan ve 3D haritadan yolu izler.","Hız kolu ve burun kolu ile hız ve derinlik ayarlanır.","Kaptan her odaya giden kendi borusundan emir verir."],
+  cost:"Dümeni kimse tutmazsa gemi kayalara çarpar; kısa süre için otopilot devreye girebilir.",links:["harita","otopilot","boru"]},
+ {id:"harita",room:1,title:"3D harita",who:"Kaptan",p:[11.4,-.45,-.4],anim:"harita",
+  lead:"Kaptan odasındaki masada denizin 3D modeli durur. Sonar her dalga attığında harita aydınlanır.",
+  how:["Radar odasında sonarcı bir mayını işaretler.","İşaretlenen mayın kaptanın 3D haritasına düşer.","Mayınlar sonar sinyali açılıp kapandıkça, haritadaki dalgalarla birlikte görünür ve kaybolur.","İşaretlenmeyen mayın haritada yoktur."],
+  cost:"İşaretlenmemiş bir mayına çarpan gemi hasar alır: bir odada yangın ya da su alma başlar.",links:["mayin","dumen"]},
+ {id:"pano",room:1,title:"Arıza panosu",who:"Kaptan",p:[12.2,.9,-2.1],anim:"pano",
+  lead:"Her odanın panoda bir lambası vardır. Bir odada arıza çıkınca o odanın lambası kırmızı yanıp söner.",
+  how:["Arıza çıkar, odanın lambası kırmızı yanıp söner.","Kaptan o odanın borusundan emri verir: \"Elektrik, sigorta!\"","Mürettebat koşar ve arızayı giderir; lamba yeşile döner."],
+  cost:"Kaptan panoyu kaçırırsa arıza büyür: motor durur, radar kör kalır ya da dümen kilitlenir.",links:["boru","sigorta","yakit"]},
+ {id:"otopilot",room:1,title:"Otopilot",who:"Kaptan",p:[14.1,.35,-1.65],anim:"otopilot",
+  lead:"Gelişmiş bir otopilot gemiyi kısa süre için doğru yöne kendisi götürür. Böylece kaptan da arada başka işlere katılabilir.",
+  how:["Kaptan otopilotu açar; gemi hedef rotayı kendisi izler.","En fazla 15–20 saniye çalışır, sonra ısınır.","Isınınca 30 saniye kullanılamaz; kaptan dümene geri döner."],
+  cost:"Süreyi yanlış kullanan kaptan, tam ihtiyaç anında otopilotsuz kalır.",links:["dumen","sessizlik"]},
+ {id:"boru",room:1,title:"Konuşma boruları",who:"Herkes",p:[11.1,1.45,-1.6],anim:"boru",
+  lead:"İki çeşit ses vardır. 80'lerin denizaltılarındaki haberleşmeyi oynanabilir biçimde yansıtır.",
+  how:["Yakın ses: aynı odada doğrudan konuşulur; ses uzaklıkla azalır, çelik bölmelerde yankılanır.","Konuşma boruları geminin her yerini dolaşır ve hepsi birbirine bağlıdır.","Oyuncu bir boru ağzına geçince hangi odayla konuşacağını seçer; böylece sesler karışmaz.","Kaptan odasında her odaya giden ayrı bir boru vardır; kaptan anlık bilgiyi en hızlı verir."],
+  cost:"Borudan konuşmak da ses yapar: sessizlikte saniyede +4 gürültü.",links:["sessizlik","pano"]},
+ {id:"radar",room:2,title:"Radarı açmak",who:"1 kişi",p:[6.9,.35,-1.3],anim:"radar",
+  lead:"Radar, oyunun adını aldığı yerdir: düşman gemilerinin konumunu gösterir. Oyun için uydurulmuş, bulmaca çözdüren bir sistemdir.",
+  how:["Radar başta kilitlidir; önce doğru radyo sinyali bulunur: iki düğme çevrilerek dalga hedef dalgayla üst üste getirilir.","Sinyal yakalanınca lambadan Mors kodu akar.","Mors kelimesi çözülüp girilir; radar açılır ve düşmanlar ızgarada görünür."],
+  cost:"Radar kapalıyken torpido odası kördür: kimse hedefin karesini söyleyemez.",links:["atesh","mayin"]},
+ {id:"mayin",room:2,title:"Mayın işaretleme (sonar)",who:"1 kişi",p:[5.5,.25,-1.3],anim:"mayin",
+  lead:"Radar odasında sonar da vardır. Sonarcı yol üzerindeki mayınları bulup işaretler.",
+  how:["Sonar ekranında yolun önü taranır, yankılar mayınların yerini gösterir.","Sonarcı mayını işaretler.","İşaretlenen mayın kaptan odasındaki 3D haritaya yansır ve kaptan etrafından dolaşır."],
+  cost:"İşaretlenmeyen mayın haritada görünmez; çarpılırsa gemi hasar alır.",links:["harita"]},
+ {id:"oksijen",room:3,title:"Oksijen boşaltma",who:"2 kişi",p:[4.3,-.2,-1.4],anim:"oksijen",
+  lead:"Jam'deki oksijen basınç istasyonu yatakhaneye taşınır. Basınç kendi kendine sürekli dolar.",
+  how:["Basınç yükselir; %75'te sarı, %90'da kırmızı alarm çalar, tüpler şişer ve kızarır.","İki oyuncu iki ayrı pompayı aynı anda basılı tutar.","Biri bırakırsa boşaltma durur; ikisi birlikte tutunca basınç sıfıra iner."],
+  cost:"Basınç %100 olursa tüpler patlar ve oyun biter.",links:["fan"]},
+ {id:"fan",room:3,title:"Havalandırma fanları",who:"1 kişi",p:[2.2,1.7,-1.2],anim:"fan",
+  lead:"Yatakhanedeki fanlar gemiye hava verir ama gürültü yapar.",
+  how:["Fanlar normalde açıktır.","Sessizlik başlayınca biri yatakhaneye koşup fanları kapatır.","Tehlike geçince fanlar yeniden açılır."],
+  cost:"Açık fan sessizlikte saniyede +5 gürültü yapar.",links:["sessizlik"]},
+ {id:"elkitabi",room:3,title:"Ranzalar ve el kitabı",who:"Herkes",p:[1.4,-.75,-1.25],anim:"elkitabi",
+  lead:"Oyun yatakhanede, ranzalarda başlar. El kitabı oyunun nasıl oynandığını anlatan basit bir kılavuzdur.",
+  how:["Mürettebat ranzalarda uyanır.","El kitabı kontrolleri ve odaların işlerini kısaca anlatır.","Bulmacaların çözümü el kitabında değil, odalardaki makinelerdedir."],
+  cost:"—",links:[]},
+ {id:"sigorta",room:4,title:"Sigorta kutusu",who:"1 kişi",p:[-3.4,.3,-1.7],anim:"sigorta",
+  lead:"Elektrik odası geminin kalbidir. Sigorta kutusu bütün sistemlere elektrik verir.",
+  how:["Bir sigorta yanar; bağlı sistemler kararır, kaptanın panosunda lamba yanar.","Elektrikçi kutuda yanmış sigortayı bulur ve değiştirir.","Elektrik geri gelir, sistemler yeniden çalışır."],
+  cost:"Sigorta kutusu tamamen giderse gemideki bütün sistemler durur.",links:["kablo","pano"]},
+ {id:"kablo",room:4,title:"Dümen kabloları",who:"1 kişi",p:[-1.5,.2,-1.5],anim:"kablo",
+  lead:"Dümenin altından geçen kablolar elektrik odasında toplanır.",
+  how:["Arızada kablolar yerinden çıkar ve dümen kilitlenir.","Elektrikçi kabloları renklerine göre doğru uçlara takar.","Borudan kaptana \"dümen serbest\" denir."],
+  cost:"Kablolar bağlanana kadar kaptan gemiyi çeviremez.",links:["dumen","sigorta"]},
+ {id:"atesh",room:5,title:"Torpido ateşleme",who:"2 oda",p:[-8.4,-.3,-1.0],anim:"atesh",
+  lead:"Radar odası düşmanın yerini görür ama nişangâhı yoktur. Torpido odasının nişangâhı vardır ama düşmanı göremez. Vuruş ancak iki oda konuşursa olur.",
+  how:["Radarcı düşmanın karesini boruyla söyler: \"B4!\"","Torpidocu tavan vinciyle torpidoyu kızağa taşır.","Sürgüyü iter, torpido tüpe girer; kapağı kapatır.","Nişangâhı B4 karesine getirir, konumu girer ve ateşler."],
+  cost:"Yanlış kare ya da geç atış: düşman kaçar ve karşılık verir.",links:["radar","karsi"]},
+ {id:"karsi",room:5,title:"Karşı torpido",who:"1 kişi",p:[-5.9,.32,-1.3],anim:"karsi",
+  lead:"Bize atılan torpidolar radarda kırmızı görünür. Torpido odasındaki joystick ile güdümlü karşı torpido atılır.",
+  how:["Sol tıkla joystick konumuna geçilir.","Fare hareketiyle radar haritasında nişangâh gezdirilir.","Nişangâh gelen torpidonun üstünde 3 saniye tutulursa karşı torpido kendiliğinden çıkar.","Bazı torpidolar hızlıdır; onları takip etmek zordur."],
+  cost:"Vurulamayan torpido gemiye çarpar: yangın ya da su alma.",links:["atesh","hasar"]},
+ {id:"yakit",room:6,title:"Yakıt hattı",who:"1 kişi",p:[-13.9,.65,-1.9],anim:"yakit",
+  lead:"Gemi hareket etmek için yakıt kullanır. Motor durursa gemi de durur.",
+  how:["Motor durunca üstünde uyarı çıkar, motor sesi kesilir.","Ekrana yakıt hattı açılır: borular çevrilir.","Başlangıçtan dökülen yakıt borulardan motora ulaşınca motor yeniden çalışır."],
+  cost:"Motor çalışana kadar gemi olduğu yerde kalır.",links:["isinma","aku"]},
+ {id:"aku",room:6,title:"Akü renk sırası",who:"1 kişi",p:[-11.2,.2,-1.6],anim:"aku",
+  lead:"Akü bozulursa motor hızının yarısını kaybeder.",
+  how:["Akü panelinde renkli lambalar bir sıra gösterir: mavi.","Oyuncu aynı sırayla basar; sıra bir renk uzar: mavi, sarı.","Mavi, sarı, kırmızı… sıra tamamlanınca akü düzelir."],
+  cost:"Akü düzelene kadar gemi %50 hızla gider.",links:["yakit"]},
+ {id:"isinma",room:6,title:"Dizel ısınması",who:"3 kişi",p:[-12.2,-.3,-1.1],anim:"isinma",
+  lead:"Motor çalıştıkça ısınır. Blok kızarır, buhar tüsler, ibre sarıdan kırmızıya geçer.",
+  how:["Isı göstergesi sürekli yükselir.","Bloğun üç yanında birer el pompası vardır.","Lamba ritimle yanar; üç oyuncu her yanışta aynı anda pompaya basar.","Ritim tutarsa motor soğur."],
+  cost:"Isı %100 olursa motor kilitlenir ve gemi durur.",links:["yakit"]},
+ {id:"sessizlik",room:0,title:"Sessizlik",who:"4 kişi",p:[1.2,4.1,-.6],anim:"sessizlik",
+  lead:"Yolda bazı düşman gemileri tam üstümüzden geçer. Geminin dinleme alanı 3D haritada turuncu görünür. Gemideki her ses sayılır.",
+  how:["Kaptan turuncu alanı görür ve borudan \"Sessizlik!\" der.","Herkes yerinde donar; yatakhanede fanlar kapanır, motor susar.","Kaptanda ve her boru ağzında 0–100 gürültü göstergesi vardır; adım +4, koşu +10, konuşma +3/sn, boru +4/sn, açık fan +5/sn, motor +10/sn, düşen eşya +20. Sessiz geçen her saniye −8.","Gösterge 40'ta sarı uyarı verir."],
+  cost:"Turuncu alanda gösterge 60'ın üstünde toplam 10 saniye kalırsa fark ediliriz: art arda 3 derinlik bombası, her biri bir odada yangın ya da su alma.",links:["fan","boru","hasar"]},
+ {id:"hasar",room:0,title:"Yangın, su alma, batma",who:"Herkes",p:[-3.8,4.1,-.6],anim:"hasar",
+  lead:"Bunlar bulmaca değildir; ekibin hatalarının cezası olarak çıkan, herkesin yapabileceği küçük işlerdir.",
+  how:["Torpido ya da bomba isabetinde bir odada yangın çıkar ya da cıvatalar patlayıp su sızar.","Sorunlu oda büyük bir ünlemle gösterilir; ekip önce orayı düzeltir.","Yangın yayılarak ilerler; su yavaş yavaş dolar."],
+  cost:"Herhangi bir oda tamamen suyla dolarsa ya da tamamen yanarsa gemi batar. Kaptan odası hiç yanmaz, su almaz.",links:["sessizlik","karsi"]}
+];
+SYS.forEach((s,i)=>s.n=i+1);
+window.ROOMS=ROOMS;window.SYS=SYS;
+</script>
+
+<script>
+// ---------- küçük animasyonlar (2D) ----------
+const A={};
+const TAU=Math.PI*2;
+function bg(x){x.fillStyle="#0b0f11";x.fillRect(0,0,400,220)}
+function T(x,s,px,py,o={}){x.fillStyle=o.c||"#e8e4da";x.font=`${o.b===false?"":"600 "}${o.s||13}px Segoe UI,Arial`;x.textAlign=o.a||"center";x.textBaseline="middle";x.fillText(s,px,py)}
+function rr(x,a,b,w,h,c,st){x.beginPath();x.rect(a,b,w,h);if(c){x.fillStyle=c;x.fill()}if(st){x.strokeStyle=st;x.lineWidth=2;x.stroke()}}
+function dot(x,a,b,r,c){x.beginPath();x.arc(a,b,r,0,TAU);x.fillStyle=c;x.fill()}
+function subTop(x,a,b,ang=0,c="#8fe38a"){x.save();x.translate(a,b);x.rotate(ang);x.beginPath();x.moveTo(14,0);x.lineTo(-10,-7);x.lineTo(-10,7);x.closePath();x.fillStyle=c;x.fill();x.restore()}
+const ROOMN=["MOTOR","TORPİDO","ELEKTRİK","YATAKH.","RADAR","KAPTAN"];
+function shipRow(x,y,fill){for(let i=0;i<6;i++){const a=20+i*61;rr(x,a,y,57,46,fill?fill(i):"#1a2126","#33404a");T(x,ROOMN[i],a+28,y+58,{s:10,c:"#9aa3a8"})}}
+
+A.dumen=(x,t)=>{bg(x);const off=t*60;x.strokeStyle="#3a4a4a";x.lineWidth=3;
+ for(const side of[-1,1]){x.beginPath();for(let i=0;i<=40;i++){const px=i*10,py=110+side*55+Math.sin((px+off)*.02)*28;i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke()}
+ const cy=110+Math.sin((140+off)*.02)*28,ang=Math.cos((140+off)*.02)*.5;subTop(x,140,cy,ang);
+ T(x,"Kaptan camdan bakar, kanyondan geçer",200,200,{s:12,c:"#9aa3a8"})};
+A.harita=(x,t)=>{bg(x);x.strokeStyle="rgba(63,179,162,.5)";x.lineWidth=1.5;
+ for(let k=0;k<6;k++){x.beginPath();for(let i=0;i<=40;i++){const px=i*10,py=40+k*28+Math.sin(i*.5+t*1.2+k)*5;i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke()}
+ const r=(t%3)/3*260;x.strokeStyle=`rgba(143,227,138,${1-r/260})`;x.lineWidth=2;x.beginPath();x.arc(60,150,r,0,TAU);x.stroke();subTop(x,60,150,-.3);
+ [[190,90,1],[280,140,1],[320,70,1],[230,170,0]].forEach(([a,b,m])=>{const d=Math.hypot(a-60,b-150),lit=Math.abs(d-r)<60;
+  if(m){dot(x,a,b,7,lit?"#ff5a48":"rgba(255,90,72,.35)")}else{x.setLineDash([3,3]);x.strokeStyle="#555";x.beginPath();x.arc(a,b,7,0,TAU);x.stroke();x.setLineDash([]);T(x,"işaretlenmedi",a,b+16,{s:10,c:"#666"})}});
+ T(x,"İşaretlenen mayınlar ping ile görünür",200,14,{s:12,c:"#9aa3a8"})};
+A.pano=(x,t)=>{bg(x);const ph=t%7,names=["RADAR","YATAKH.","ELEKTRİK","TORPİDO","MOTOR"];
+ names.forEach((n,i)=>{const a=50+i*75,bad=i===2&&ph<4.5;dot(x,a,80,18,bad?(Math.floor(t*3)%2?"#ff3b2a":"#5a1a14"):"#3fa35a");T(x,n,a,115,{s:11,c:"#9aa3a8"})});
+ if(ph>1&&ph<4.5){rr(x,70,145,260,40,"#1d2328","#33404a");T(x,"Kaptan: \"Elektrik, sigorta!\"",200,165,{s:14})}
+ if(ph>=4.5)T(x,"Arıza giderildi",200,165,{s:14,c:"#3fa35a"})};
+A.otopilot=(x,t)=>{bg(x);const c=t%10,on=c<4,k=on?c/4:1-(c-4)/6;
+ T(x,on?"OTOPİLOT AÇIK":"SOĞUYOR",200,30,{s:15,c:on?"#3fb3a2":"#e0a33a"});
+ rr(x,50,50,300,22,null,"#33404a");rr(x,50,50,300*k,22,on?"#3fb3a2":"#e0a33a");
+ T(x,on?"en fazla 15–20 sn":"30 sn bekleme",200,90,{s:12,c:"#9aa3a8"});
+ x.strokeStyle="#33404a";x.setLineDash([6,6]);x.beginPath();x.moveTo(30,170);x.bezierCurveTo(140,120,260,210,370,150);x.stroke();x.setLineDash([]);
+ const u=(t*.12)%1,px=30+340*u,py=170+Math.sin(u*Math.PI*1.6)*-22;subTop(x,px,py,-.1,on?"#3fb3a2":"#8fe38a");
+ if(!on)T(x,"Kaptan dümene döner",200,200,{s:12,c:"#e0a33a"})};
+A.boru=(x,t)=>{bg(x);shipRow(x,110);x.strokeStyle="#b5853a";x.lineWidth=6;x.beginPath();x.moveTo(30,80);x.lineTo(370,80);x.stroke();
+ for(let i=0;i<6;i++){x.beginPath();x.moveTo(48+i*61,80);x.lineTo(48+i*61,105);x.stroke()}
+ const target=Math.floor(t/2.5)%5,tx=48+target*61,k=(t%2.5)/2.5,px=353-(353-tx)*Math.min(1,k*1.4);
+ dot(x,px,80,7,"#ff5a3c");rr(x,20+target*61,110,57,46,null,"#ff5a3c");
+ T(x,"Kaptan borusu → "+ROOMN[target],200,40,{s:14});T(x,"Boru ağzında oda seçilir, sesler karışmaz",200,205,{s:11,c:"#9aa3a8"})};
+A.radar=(x,t)=>{bg(x);const c=t%10;
+ if(c<4){const m=1-Math.min(1,c/3.2);[["#8fe38a",1],["#e0a33a",1+m*.9]].forEach(([col,f])=>{x.strokeStyle=col;x.lineWidth=3;x.beginPath();for(let i=0;i<=80;i++){const px=20+i*4.5,py=110+Math.sin(i*.3*f+t*3)*40;i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke()});T(x,"1 · Sinyali eşle",200,20,{s:14})}
+ else if(c<7){T(x,"2 · Mors kodunu çöz",200,20,{s:14});const s="−··· ·−· ···−",off=(c-4)*120;T(x,s,380-off,110,{s:34,c:"#ffd25a"});T(x,"BOT",200,180,{s:22,c:"#8fe38a"})}
+ else{T(x,"3 · Radar açık",200,20,{s:14,c:"#8fe38a"});const a=t*2;x.strokeStyle="rgba(143,227,138,.4)";x.lineWidth=1.5;for(const r of[30,60,85]){x.beginPath();x.arc(200,120,r,0,TAU);x.stroke()}
+  x.strokeStyle="#8fe38a";x.beginPath();x.moveTo(200,120);x.lineTo(200+Math.cos(a)*85,120+Math.sin(a)*85);x.stroke();dot(x,250,85,6,"#ff5a48");dot(x,160,160,6,"#ff5a48")}};
+A.mayin=(x,t)=>{bg(x);const n=8,m=4,cw=28,ox=30,oy=40,sweep=(t*2)%(n+3);
+ const mines=[[3,1],[5,2],[6,0]];
+ for(let i=0;i<n;i++)for(let j=0;j<m;j++){const seen=i<sweep;rr(x,ox+i*cw,oy+j*cw,cw-3,cw-3,seen?"#16302a":"#1a2126");
+  const mine=mines.find(q=>q[0]===i&&q[1]===j);if(seen&&mine)dot(x,ox+i*cw+12,oy+j*cw+12,7,"#ff5a48")}
+ x.fillStyle="rgba(143,227,138,.25)";x.fillRect(ox+Math.min(sweep,n)*cw-4,oy,4,m*cw);
+ T(x,"→",275,96,{s:26,c:"#9aa3a8"});rr(x,300,50,85,95,"#0f2c2a","#33404a");T(x,"3D HARİTA",342,40,{s:10,c:"#9aa3a8"});
+ mines.forEach(([i,j],k)=>{if(i<sweep-1)dot(x,312+i*8,64+j*20+k*4,5,"#ff5a48")});
+ T(x,"Sonarcı işaretler, kaptan haritada görür",200,200,{s:12,c:"#9aa3a8"})};
+A.oksijen=(x,t)=>{bg(x);const c=t%8,p=c<5?40+c*11:95-(c-5)*30;const v=Math.max(0,Math.min(100,p));
+ const col=v>=90?"#d2452f":v>=75?"#e0a33a":"#3fa35a";rr(x,180,40,40,140,null,"#33404a");rr(x,180,180-140*v/100,40,140*v/100,col);T(x,Math.round(v)+"%",200,195,{s:13});
+ const down=c>=5;for(const a of[90,310]){rr(x,a-22,70,44,100,"#4a5f55");rr(x,a-28,down?78:58,56,8,"#d2452f");rr(x,a-3,down?86:66,6,10,"#888")}
+ T(x,down?"İkisi birden basılı tutuyor":"Basınç doluyor…",200,20,{s:13,c:down?"#8fe38a":"#e0a33a"})};
+A.fan=(x,t)=>{bg(x);const c=t%8,on=c<3||c>6.5,sp=on?t*12:(c<4.5?(3+(4.5-c)*6):0);x.save();x.translate(120,110);x.rotate(sp);
+ for(let i=0;i<4;i++){x.rotate(TAU/4);x.fillStyle="#bfb594";x.beginPath();x.ellipse(28,0,30,9,0,0,TAU);x.fill()}x.restore();dot(x,120,110,8,"#333");
+ x.strokeStyle="#33404a";x.lineWidth=3;x.beginPath();x.arc(120,110,66,0,TAU);x.stroke();
+ const nv=on?70:Math.max(10,70-(c-3)*20);rr(x,240,60,130,18,null,"#33404a");rr(x,240,60,130*nv/100,18,nv>60?"#d2452f":nv>40?"#e0a33a":"#3fa35a");
+ T(x,"GÜRÜLTÜ",305,45,{s:11,c:"#9aa3a8"});T(x,on?"Fan açık: +5/sn":"Fan kapalı",305,110,{s:14,c:on?"#e0a33a":"#8fe38a"})};
+A.elkitabi=(x,t)=>{bg(x);rr(x,110,40,180,140,"#8a2a20");rr(x,200,44,86,132,"#e8e0c8");const k=(t%3)/3,w=86*Math.cos(k*Math.PI);
+ x.fillStyle="#d8cfb4";x.fillRect(200,44,w,132);rr(x,114,44,86,132,"#e8e0c8");T(x,"NASIL",157,90,{s:14,c:"#8a2a20"});T(x,"OYNANIR?",157,110,{s:14,c:"#8a2a20"});
+ T(x,"Kısa kılavuz: kontroller ve odalar",200,205,{s:12,c:"#9aa3a8"})};
+A.sigorta=(x,t)=>{bg(x);const c=t%7,bad=c<4;for(let i=0;i<5;i++)for(let j=0;j<3;j++){const b=i===2&&j===1;rr(x,40+i*36,40+j*44,26,34,b&&bad?"#2a2a2a":"#e0b040","#33404a")}
+ if(bad&&c>1.8){const hx=40+2*36+13+(4-c)*30,hy=40+44+50;dot(x,hx,hy,10,"#c9a27a");T(x,"değiştir",hx,hy+22,{s:11,c:"#9aa3a8"})}
+ ["RADAR","TORPİDO","MOTOR"].forEach((n,i)=>{dot(x,280,60+i*45,10,bad&&i!==2?"#333":"#ffd25a");T(x,n,330,60+i*45,{s:12,c:bad&&i!==2?"#666":"#e8e4da",a:"left"})});
+ T(x,bad?"Sigorta yandı: sistemler karardı":"Elektrik geri geldi",200,205,{s:13,c:bad?"#d2452f":"#8fe38a"})};
+A.kablo=(x,t)=>{bg(x);const cols=["#c0392b","#2a6fd1","#e0b040","#3fa35a"],c=t%8,fix=Math.min(1,Math.max(0,(c-2)/3));const wrong=[2,0,3,1];
+ cols.forEach((col,i)=>{rr(x,60,40+i*38,16,16,col);rr(x,320,40+i*38,16,16,col);const to=wrong[i]+(i-wrong[i])*fix;x.strokeStyle=col;x.lineWidth=4;x.beginPath();x.moveTo(76,48+i*38);x.bezierCurveTo(200,48+i*38,200,48+to*38,320,48+to*38);x.stroke()});
+ T(x,fix>=1?"Dümen serbest":"Dümen kilitli",200,200,{s:14,c:fix>=1?"#8fe38a":"#d2452f"})};
+function grid(x,ox,oy,s,label){x.strokeStyle="#33404a";x.lineWidth=1.5;for(let i=0;i<=4;i++){x.beginPath();x.moveTo(ox+i*s,oy);x.lineTo(ox+i*s,oy+4*s);x.stroke();x.beginPath();x.moveTo(ox,oy+i*s);x.lineTo(ox+4*s,oy+i*s);x.stroke()}
+ for(let i=0;i<4;i++){T(x,""+(i+1),ox+i*s+s/2,oy-8,{s:10,c:"#9aa3a8"});T(x,"ABCD"[i],ox-9,oy+i*s+s/2,{s:10,c:"#9aa3a8"})}T(x,label,ox+2*s,oy+4*s+14,{s:11,c:"#9aa3a8"});dot(x,ox+2*s,oy+2*s,5,"#8fe38a")}
+A.atesh=(x,t)=>{bg(x);const s=32,c=t%12;grid(x,30,30,s,"RADAR");grid(x,250,30,s,"TORPİDO");
+ x.fillStyle="#ff5a48";x.beginPath();x.moveTo(30+3*s+6,30+s+20);x.lineTo(30+4*s-6,30+s+20);x.lineTo(30+4*s-10,30+s+26);x.lineTo(30+3*s+10,30+s+26);x.fill();
+ if(c>1&&c<3){const k=(c-1)/2;T(x,"\"B4!\"",160+60*k,60,{s:18,c:"#ffd25a"})}
+ const k=Math.min(1,Math.max(0,(c-3)/1.5)),ax=250+2*s+(1.5*s)*k,ay=30+2*s+(-.5*s)*k;x.strokeStyle="#ff5a3c";x.lineWidth=2;x.beginPath();x.arc(ax,ay,11,0,TAU);x.stroke();x.beginPath();x.moveTo(ax-16,ay);x.lineTo(ax+16,ay);x.moveTo(ax,ay-16);x.lineTo(ax,ay+16);x.stroke();
+ const steps=["vinç","kızak","sürgü","kapak","konum","ATEŞ"];steps.forEach((st,i)=>{const on=c>4.5+i*.9;T(x,(on?"✓ ":"· ")+st,40+i*58,200,{s:12,c:on?(i===5?"#ff5a3c":"#8fe38a"):"#555",a:"left"})})};
+A.karsi=(x,t)=>{bg(x);const c=t%7,cx=200,cy=110;x.fillStyle="#0f2c2a";x.beginPath();x.arc(cx,cy,95,0,TAU);x.fill();x.strokeStyle="rgba(63,179,162,.4)";for(const r of[35,70]){x.beginPath();x.arc(cx,cy,r,0,TAU);x.stroke()}
+ dot(x,cx,cy,6,"#8fe38a");const k=Math.min(1,c/5),tx=cx+80*(1-k*.55),ty=cy-60*(1-k*.55);
+ if(c<5.2){dot(x,tx,ty,6,"#ff3b2a");const lock=Math.max(0,Math.min(1,(c-1.5)/3));const ax=tx+(1-Math.min(1,c/1.5))*-60;x.strokeStyle="#ffd25a";x.lineWidth=2;x.beginPath();x.arc(ax,ty,14,0,TAU);x.stroke();
+  x.lineWidth=4;x.beginPath();x.arc(ax,ty,20,-Math.PI/2,-Math.PI/2+TAU*lock);x.stroke();T(x,lock>=1?"ATEŞ":(lock*3).toFixed(1)+" sn",ax+44,ty-18,{s:12,c:"#ffd25a"})}
+ else{x.strokeStyle="#ffd25a";x.lineWidth=3;x.beginPath();x.arc(tx,ty,(c-5.2)*40,0,TAU);x.stroke();T(x,"Vuruldu",cx,200,{s:14,c:"#8fe38a"})}};
+A.yakit=(x,t)=>{bg(x);const n=5,s=48,ox=40,oy=40,c=t%9,fixed=Math.floor(c*1.1);
+ for(let i=0;i<n;i++){const ok=i<fixed,ang=ok?0:Math.PI/2*((i+1)%3+1);rr(x,ox+i*s,oy+s,s-4,s-4,"#1a2126","#33404a");x.save();x.translate(ox+i*s+s/2-2,oy+s+s/2-2);x.rotate(ang);x.strokeStyle=ok&&c>n/1.1?"#e0a33a":"#7a7464";x.lineWidth=10;x.beginPath();x.moveTo(-s/2+2,0);x.lineTo(s/2-2,0);x.stroke();x.restore()}
+ T(x,"YAKIT",ox-4,oy+s+22,{s:10,c:"#e0a33a",a:"right"});const run=c>n/1.1+.5;rr(x,ox+n*s+10,oy+s-10,70,66,run?"#5a3a2a":"#2a2a2a","#33404a");T(x,"MOTOR",ox+n*s+45,oy+s+23,{s:12,c:run?"#ffd25a":"#666"});
+ T(x,run?"Motor çalıştı, gemi ilerliyor":"Motor durdu: borular çevrilir",200,190,{s:13,c:run?"#8fe38a":"#d2452f"})};
+A.aku=(x,t)=>{bg(x);const cols=["#2a6fd1","#e0b040","#c0392b","#e07b2a"],names=["mavi","sarı","kırmızı","turuncu"],c=t%10,lvl=Math.min(4,1+Math.floor(c/2.2)),step=Math.floor((c%2.2)/.5);
+ cols.forEach((col,i)=>{const lit=i<lvl&&i===step;x.globalAlpha=lit?1:.25;rr(x,60+i*75,50,60,60,col);x.globalAlpha=1});
+ T(x,names.slice(0,lvl).join(" · "),200,140,{s:14});const sp=c>8.8?100:50;rr(x,100,170,200,14,null,"#33404a");rr(x,100,170,200*sp/100,14,sp<100?"#e0a33a":"#3fa35a");T(x,"HIZ %"+sp,200,200,{s:12,c:"#9aa3a8"})};
+A.isinma=(x,t)=>{bg(x);const c=t%9,heat=c<4?50+c*10:90-(c-4)*12,beat=Math.floor(t*1.6)%2===0;
+ rr(x,150,60,100,70,`rgb(${90+heat*1.4},${60},${40})`);x.strokeStyle="rgba(220,220,220,.4)";x.lineWidth=3;for(const a of[175,225]){x.beginPath();x.moveTo(a,56);x.quadraticCurveTo(a+8,40,a,24);x.stroke()}
+ dot(x,200,190,9,beat?"#ffd25a":"#3a3420");T(x,"ritim",222,190,{s:10,c:"#9aa3a8",a:"left"});
+ [[100,95],[300,95],[200,160]].forEach(([a,b])=>{const d=beat&&c>4?6:0;rr(x,a-14,b-6+d,28,6,"#d2452f");rr(x,a-2,b+d,4,20,"#888")});
+ rr(x,340,40,18,140,null,"#33404a");const v=Math.max(0,Math.min(100,heat));rr(x,340,180-140*v/100,18,140*v/100,v>85?"#d2452f":v>65?"#e0a33a":"#3fa35a");T(x,"ISI",349,28,{s:10,c:"#9aa3a8"});
+ T(x,c>4?"Üçü birlikte basıyor: soğuyor":"Isınıyor…",120,20,{s:13,c:c>4?"#8fe38a":"#e0a33a"})};
+A.sessizlik=(x,t)=>{bg(x);x.fillStyle="#123241";x.fillRect(0,40,400,180);const sx=(t*30)%520-60;
+ x.fillStyle="#d8d0bb";x.beginPath();x.moveTo(sx-34,36);x.lineTo(sx+34,36);x.lineTo(sx+26,46);x.lineTo(sx-26,46);x.fill();
+ x.fillStyle="rgba(224,123,42,.35)";x.beginPath();x.moveTo(sx-14,46);x.lineTo(sx-70,220);x.lineTo(sx+70,220);x.lineTo(sx+14,46);x.fill();
+ x.fillStyle="#0b0f11";x.beginPath();x.ellipse(200,160,48,13,0,0,TAU);x.fill();rr(x,190,140,18,10,"#0b0f11");
+ const inside=Math.abs(sx-200)<60,nv=inside?30+Math.max(0,Math.sin(t*3))*8:55;
+ rr(x,20,10,140,14,null,"#33404a");rr(x,20,10,140*nv/100,14,nv>60?"#d2452f":nv>40?"#e0a33a":"#3fa35a");x.fillStyle="#fff";x.fillRect(20+140*.6,6,2,22);
+ T(x,inside?"Herkes donar · fan kapalı · motor sus":"Gürültü göstergesi",280,17,{s:12,c:inside?"#8fe38a":"#9aa3a8"})};
+A.hasar=(x,t)=>{bg(x);shipRow(x,70,i=>i===5?"#1a2a1f":"#1a2126");const c=t%8;
+ const f=Math.min(1,c/5);x.fillStyle="#e07b2a";for(let k=0;k<6;k++){const a=20+2*61+8+k*8;if(k/6<f)x.fillRect(a,116-14-Math.sin(t*8+k)*5,7,14+Math.sin(t*8+k)*5)}
+ const w=Math.min(1,c/6);x.fillStyle="rgba(42,134,196,.7)";x.fillRect(20+1*61,116-46*w,57,46*w);
+ T(x,"!",20+2*61+28,52,{s:22,c:"#d2452f"});T(x,"!",20+61+28,52,{s:22,c:"#d2452f"});T(x,"✓ yanmaz, su almaz",20+5*61+28,150,{s:10,c:"#8fe38a"});
+ T(x,w>=1?"Bir oda tamamen dolarsa: gemi batar":"Yangın yayılır · su yavaş dolar",200,200,{s:13,c:w>=1?"#d2452f":"#e8e4da"})};
+window.ANIM=A;
+</script>
+
+<script type="module">
+import { setHotspots, setRoomLabels, focusRoom, focusSystem, home } from "./gemi3d.js";
+const list=document.getElementById("list"),panel=document.getElementById("panel");
+const byId=Object.fromEntries(SYS.map(s=>[s.id,s]));
+let animId=null,cur=null;
+ROOMS.forEach(r=>{const g=document.createElement("div");g.className="grp";
+ const b=document.createElement("button");b.dataset.room=r.no;b.innerHTML=`<span class="no">${r.no||"•"}</span>${r.name}`;b.onclick=()=>pickRoom(r.no);g.appendChild(b);
+ SYS.filter(s=>s.room===r.no).forEach(s=>{const e=document.createElement("button");e.className="sys";e.dataset.id=s.id;e.innerHTML=`${s.title}<em>${s.who==="2 kişi"||s.who==="3 kişi"||s.who==="4 kişi"?s.who.toUpperCase():""}</em>`;e.onclick=()=>pick(s.id);g.appendChild(e)});
+ list.appendChild(g)});
+function mark(id,room){document.querySelectorAll(".sys").forEach(e=>e.classList.toggle("on",e.dataset.id===id));document.querySelectorAll(".grp>button").forEach(e=>e.classList.toggle("on",+e.dataset.room===room))}
+function intro(){cancelAnimationFrame(animId);cur=null;mark(null,-1);
+ panel.innerHTML=`<div class="intro"><div class="room">YENİ DENİZALTI</div><h3>6 oda, 4 kişi</h3>
+ <p>Kaptan önde kalır ve gemiyi yönetir. Mürettebat odalar arasında koşar; birbirine yakın sesle ya da konuşma borularıyla ulaşır.</p>
+ <p>Odaları ya da numaralı noktaları seç: her sistemin nasıl çalıştığı ve bozulunca gemiye ne olduğu burada açılır.</p>
+ <table><tr><td>Oda</td><td>6 (baştan kıça)</td></tr><tr><td>İstasyon</td><td>Her çalışma odasında 2</td></tr><tr><td>Ortak işler</td><td>Oksijen (2) · Dizel ısınması (3) · Sessizlik (4)</td></tr><tr><td>Tehlike</td><td>Yangın · su alma · sessizlik</td></tr></table></div>`}
+function pickRoom(no){if(no===0){home();intro();mark(null,0);return}focusRoom(no);const r=ROOMS.find(q=>q.no===no);const ss=SYS.filter(s=>s.room===no);
+ cancelAnimationFrame(animId);cur=null;mark(null,no);
+ panel.innerHTML=`<div class="room">ODA ${no} · ${r.ru}</div><h3>${r.name}</h3><p class="lead">${{1:"Kaptan neredeyse hiç buradan çıkmaz: yolu izler, arızaları görür, ekibe emir verir.",2:"Düşmanları gösteren radar ve mayınları bulan sonar burada.",3:"Oyun burada başlar. Hava sistemi de burada: oksijen ve fanlar.",4:"Geminin kalbi: elektrik ve dümen kabloları.",5:"Saldırı ve savunma: torpido ateşleme ve karşı torpido.",6:"Gemiyi yürüten motor ve akü."}[no]}</p>
+ <h5>SİSTEMLER</h5><div class="links">${ss.map(s=>`<button data-go="${s.id}">${s.n} · ${s.title}</button>`).join("")}</div>`;
+ panel.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>pick(b.dataset.go))}
+function pick(id){const s=byId[id];cur=s;focusSystem(s);mark(id,s.room);const r=ROOMS.find(q=>q.no===s.room);
+ panel.innerHTML=`<div class="room">${s.room?"ODA "+s.room+" · ":""}${r.name}</div><h3>${s.title}</h3>
+ <div class="badges"><span class="bd ${/kişi|oda/.test(s.who)&&s.who!=="1 kişi"?"p":""}">${s.who.toUpperCase()}</span></div>
+ <p class="lead">${s.lead}</p><canvas id="anim" width="400" height="220"></canvas>
+ <h5>NASIL ÇALIŞIR</h5><ol>${s.how.map(h=>`<li>${h}</li>`).join("")}</ol>
+ ${s.cost!=="—"?`<h5>BEDELİ</h5><div class="cost">${s.cost}</div>`:""}
+ ${s.links.length?`<h5>BAĞLANTILI</h5><div class="links">${s.links.map(l=>`<button data-go="${l}">${byId[l].title}</button>`).join("")}</div>`:""}`;
+ panel.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>pick(b.dataset.go));
+ const cv=document.getElementById("anim"),x=cv.getContext("2d"),f=ANIM[s.anim],t0=performance.now();
+ cancelAnimationFrame(animId);const loop=n=>{f(x,(n-t0)/1000);animId=requestAnimationFrame(loop)};animId=requestAnimationFrame(loop)}
+setHotspots(SYS,pick);setRoomLabels(ROOMS.filter(r=>r.no),pickRoom);
+document.getElementById("home").onclick=()=>{home();intro()};
+intro();
+// sunuma gömülüyse ok tuşlarını sunuma ilet
+if(window.self!==window.top){addEventListener("keydown",e=>{if(["ArrowRight","ArrowLeft","PageUp","PageDown"].includes(e.key))parent.postMessage({deckKey:e.key},"*")})}
+</script>
+</body>
+</html>
