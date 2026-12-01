@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PROJECT SILENT · Yeni denizaltı · Dosya № 0418</title>
+<style>
+:root{color-scheme:dark;--ink:#2b2a26;--paper:#eee0bb;--red:#a32d2d;--brass:#a8772f}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#0b0b09;font-family:Consolas,"Courier New",monospace;user-select:none}
+#desk{position:fixed;inset:0;background:radial-gradient(ellipse 65% 60% at 50% 45%,rgba(255,196,120,.16),transparent 70%),radial-gradient(ellipse at center,#2b2a22 0%,#15140f 60%,#070706 100%)}
+#sheet{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center;
+  background-color:var(--paper);border-radius:4px;box-shadow:0 30px 80px rgba(0,0,0,.6),inset 0 0 80px rgba(120,80,30,.28);
+  background-image:radial-gradient(circle at 85% 88%,rgba(140,96,40,.16),transparent 22%),radial-gradient(circle at 10% 10%,rgba(140,96,40,.1),transparent 18%),
+  linear-gradient(rgba(43,42,38,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(43,42,38,.05) 1px,transparent 1px);
+  background-size:auto,auto,40px 40px,40px 40px}
+.hdr{position:absolute;left:60px;right:60px;top:38px;display:flex;align-items:flex-end;gap:28px;border-bottom:3px double var(--ink);padding-bottom:12px;color:var(--ink)}
+.hdr .t{font:64px/0.9 Impact,"Arial Narrow",sans-serif;letter-spacing:.02em}
+.hdr .s{font:bold 15px Consolas,monospace;letter-spacing:.18em;opacity:.8;padding-bottom:6px}
+.hdr .stamp{margin-left:auto;font:bold 16px Consolas,monospace;letter-spacing:.3em;color:var(--red);border:3px solid var(--red);padding:6px 14px;transform:rotate(-3deg);opacity:.85}
+#mode{position:absolute;left:60px;top:126px;display:flex;border:2px solid var(--ink)}
+#mode button{font:bold 14px Consolas,monospace;letter-spacing:.14em;background:none;border:none;color:var(--ink);padding:7px 16px;cursor:pointer}
+#mode button+button{border-left:2px solid var(--ink)}
+#mode button.cur{background:var(--ink);color:var(--paper)}
+#replay{position:absolute;right:60px;top:128px;font:bold 13px Consolas,monospace;letter-spacing:.15em;background:none;border:1.5px solid var(--ink);color:var(--ink);padding:6px 10px;cursor:pointer}
+#replay:hover{background:var(--ink);color:var(--paper)}
+.pane{position:absolute;inset:0;transition:opacity .45s}
+.pane.off{opacity:0;pointer-events:none}
+
+/* steam kesiti */
+#sub{position:absolute;left:0;top:150px;width:1600px;height:600px}
+.room{cursor:pointer}
+.room .hl{fill:var(--red);opacity:0;transition:opacity .2s}
+.room:hover .hl{opacity:.08}
+.tag{cursor:pointer}
+.tag rect.bg{fill:#e6d7ab;stroke:var(--ink);stroke-width:1.5;transition:fill .15s}
+.tag:hover rect.bg{fill:var(--ink)}
+.tag:hover text{fill:var(--paper)}
+.tag text{font:bold 15px Consolas,monospace;fill:var(--ink)}
+.tag text.n{font:24px Impact,sans-serif}
+.tag text.r{font:13px Consolas,monospace;opacity:.75}
+.plate{transition:transform 1.1s cubic-bezier(.6,.05,.3,1),opacity 1.1s}
+#sub.open .plate{transform:translateY(-320px);opacity:0}
+.tagwrap{opacity:0;transition:opacity .6s .2s}
+#sub.open .tagwrap{opacity:1}
+@keyframes blink{50%{opacity:.15}}
+.blink{animation:blink 1s steps(2) infinite}
+@keyframes voice{to{stroke-dashoffset:-60}}
+.voice{stroke-dasharray:8 22;animation:voice 1.4s linear infinite}
+@keyframes sweep{to{transform:rotate(360deg)}}
+.sweep{animation:sweep 3s linear infinite}
+.legend{position:absolute;left:60px;right:60px;bottom:40px;display:flex;gap:34px;font:15px Consolas,monospace;color:var(--ink);align-items:center;border-top:1.5px solid var(--ink);padding-top:14px}
+.legend i{display:inline-block;vertical-align:middle;margin-right:8px}
+.legend .roles{margin-left:auto;display:flex;gap:18px}
+.legend .roles span{display:flex;align-items:center;gap:6px}
+.legend .roles b{display:inline-block;width:14px;height:14px;border-radius:50%;border:1.5px solid var(--ink)}
+
+/* jam (öncesi) */
+#jam .shot{position:absolute;left:60px;top:190px;width:640px;height:400px;border:3px solid var(--ink);background:#111 center/cover;box-shadow:6px 8px 0 rgba(43,42,38,.25)}
+#jam .cap{position:absolute;left:60px;top:600px;width:640px;font:bold 14px Consolas,monospace;letter-spacing:.12em;color:var(--ink)}
+#jam .cap span{color:var(--red)}
+#cmp{position:absolute;left:750px;top:190px;width:790px;border-collapse:collapse;color:var(--ink)}
+#cmp th{color:var(--ink);font:bold 13px Consolas,monospace;letter-spacing:.2em;text-align:left;padding:0 12px 10px;border-bottom:2.5px solid var(--ink)}
+#cmp th.s{color:var(--red)}
+#cmp td{color:var(--ink);font:17px/1.3 Calibri,"Segoe UI",Arial,sans-serif;padding:11px 12px;border-bottom:1px solid rgba(43,42,38,.3);vertical-align:top}
+#cmp td.k{font:bold 13px Consolas,monospace;letter-spacing:.12em;width:150px;padding-top:14px}
+#cmp td.a{opacity:.75;width:250px}
+#cmp td.b{font-weight:bold}
+#cmp td.b::before{content:"→ ";color:var(--red)}
+#jam .go{position:absolute;left:750px;top:700px;font:bold 15px Consolas,monospace;letter-spacing:.14em;background:var(--ink);color:var(--paper);border:none;padding:10px 18px;cursor:pointer}
+#jam .go:hover{background:var(--red)}
+
+/* ---------- oda paneli ---------- */
+#ov{position:fixed;inset:0;background:rgba(5,5,4,.84);opacity:0;pointer-events:none;transition:opacity .35s}
+#ov.on{opacity:1;pointer-events:auto}
+#card{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center;display:flex;background:#161511;border-radius:6px;box-shadow:0 30px 90px rgba(0,0,0,.8);overflow:hidden}
+#view{position:relative;flex:0 0 1040px;background:#0d0c0a}
+#view canvas{width:100%;height:100%;display:block;image-rendering:pixelated;cursor:grab}
+#view canvas:active{cursor:grabbing}
+#hs{position:absolute;inset:0;pointer-events:none}
+.hs{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;cursor:pointer;width:26px;height:26px;border-radius:50%;background:#e8b04a;color:#1a1710;
+  font:bold 14px/26px Consolas,monospace;text-align:center;box-shadow:0 0 0 3px rgba(20,18,14,.7);transition:opacity .2s,transform .15s}
+.hs:hover,.hs.cur{transform:translate(-50%,-50%) scale(1.2);background:#fff1c8;z-index:2}
+.hs span{position:absolute;left:32px;top:0;white-space:nowrap;background:rgba(20,18,14,.92);color:#f3e6c4;border:1px solid #c9a35a;padding:0 8px;font:bold 13px/24px Consolas,monospace;opacity:0;transition:opacity .15s;pointer-events:none}
+.hs:hover span,.hs.cur span{opacity:1}
+#minimap{position:absolute;left:18px;top:14px;width:300px;height:64px}
+#before{position:absolute;right:16px;top:14px;width:250px;background:rgba(20,18,14,.9);border:1px solid #c9a35a;padding:6px}
+#before .h{display:flex;justify-content:space-between;font:bold 11px Consolas,monospace;letter-spacing:.16em;color:#e8b04a;margin-bottom:5px}
+#before .im{height:140px;background:#000 center/cover}
+#before .none{height:140px;display:flex;align-items:center;justify-content:center;text-align:center;font:bold 13px/1.4 Consolas,monospace;color:#b8ab88;border:1px dashed #6b6250}
+#before .t{font:12px/1.35 Consolas,monospace;color:#d8cba8;margin-top:5px}
+#viewnote{position:absolute;left:18px;bottom:14px;font:13px Consolas,monospace;color:#b8ab88;opacity:.8}
+#reset{position:absolute;right:16px;bottom:12px;font:bold 12px Consolas,monospace;letter-spacing:.12em;background:rgba(20,18,14,.85);color:#e8b04a;border:1px solid #c9a35a;padding:6px 10px;cursor:pointer}
+#reset:hover{background:#e8b04a;color:#1a1710}
+#steamtag{position:absolute;left:18px;top:86px;font:bold 11px Consolas,monospace;letter-spacing:.2em;color:#1a1710;background:#e8b04a;padding:3px 8px}
+#err{position:absolute;inset:0;display:none;align-items:center;justify-content:center;color:#b8ab88;font:15px Consolas;text-align:center;padding:40px}
+#info{flex:1;position:relative;padding:36px 40px;color:var(--ink);background-color:var(--paper);box-shadow:inset 0 0 60px rgba(120,80,30,.3);overflow:hidden;display:flex;flex-direction:column}
+#info .ru{font:bold 14px Consolas,monospace;letter-spacing:.22em;opacity:.7}
+#info h2{font:50px/0.95 Impact,"Arial Narrow",sans-serif;margin:8px 0 12px}
+#info .who{display:flex;gap:8px;align-items:center;font:bold 14px Consolas,monospace;margin-bottom:16px;flex-wrap:wrap}
+#info .who b{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--ink);padding:2px 8px;border-radius:12px}
+#info .who b i{width:11px;height:11px;border-radius:50%;display:inline-block}
+#info .lbl{font:bold 13px Consolas,monospace;letter-spacing:.22em;color:var(--red);margin:0 0 6px}
+#info .amac{font:18px/1.35 Calibri,"Segoe UI",Arial,sans-serif;margin-bottom:14px}
+#ist{list-style:none;margin-bottom:14px;columns:2;column-gap:12px}
+#ist li{font:15px/1.3 Calibri,"Segoe UI",Arial,sans-serif;padding:4px 6px;cursor:pointer;break-inside:avoid;display:flex;gap:8px;align-items:flex-start;border-radius:3px}
+#ist li:hover,#ist li.cur{background:rgba(43,42,38,.12)}
+#ist li em{font:bold 12px/20px Consolas;font-style:normal;flex:0 0 20px;height:20px;border-radius:50%;background:var(--ink);color:var(--paper);text-align:center}
+.steps{display:flex;flex-direction:column;gap:7px}
+.step{display:flex;gap:10px;align-items:flex-start;font:15px/1.35 Calibri,"Segoe UI",Arial,sans-serif}
+.k{flex:0 0 auto;font:bold 12px Consolas,monospace;color:#fff;padding:2px 7px;border-radius:10px;white-space:nowrap}
+.step .t{flex:1}
+.flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font:14px Calibri,sans-serif;background:rgba(43,42,38,.07);padding:8px 10px;border-left:3px solid var(--red);margin-bottom:4px}
+.flow .a{opacity:.6}
+#info .sonuc{margin-top:auto;margin-bottom:58px;border:2.5px solid var(--ink);padding:10px 14px;font:bold 15px/1.3 Consolas,monospace}
+#info .sonuc::before{content:"SONUÇ  ";color:var(--red);letter-spacing:.2em}
+#tabs{position:absolute;left:40px;right:40px;bottom:20px;display:flex;gap:6px}
+#tabs button{flex:1;font:20px Impact,sans-serif;background:none;border:1.5px solid var(--ink);color:var(--ink);padding:5px 0;cursor:pointer}
+#tabs button.cur,#tabs button:hover{background:var(--ink);color:var(--paper)}
+#x{position:absolute;right:16px;top:10px;font:bold 22px Consolas;background:none;border:none;color:var(--ink);cursor:pointer}
+</style>
+</head>
+<body>
+<div id="desk"></div>
+
+<div id="sheet">
+  <div class="hdr">
+    <div class="t" id="htitle">YENİ DENİZALTI</div>
+    <div class="s" id="hsub">PROJECT SILENT · STEAM KAPSAMI · 7 BÖLME · 4 MÜRETTEBAT</div>
+    <div class="stamp">СОВ. СЕКРЕТНО</div>
+  </div>
+  <div id="mode"><button data-m="jam">ÖNCE · JAM</button><button data-m="steam" class="cur">SONRA · STEAM</button></div>
+  <button id="replay">↻ YENİDEN AÇ</button>
+
+  <!-- ÖNCE: jam sürümü -->
+  <div class="pane off" id="jam">
+    <div class="shot" style="background-image:url(media/kapsam/coop_kabin.jpg)"></div>
+    <div class="cap"><span>JAM SÜRÜMÜ ·</span> TEK KABİN, İKİ KİŞİ — BÜTÜN İSTASYONLAR AYNI ODADA</div>
+    <table id="cmp">
+      <tr><th></th><th>ÖNCE · JAM</th><th class="s">SONRA · STEAM</th></tr>
+      <tr><td class="k">OYUNCU</td><td class="a">2 kişi</td><td class="b">4 kişi, 4 rol: kaptan, sonarcı, torpidocu, makinist</td></tr>
+      <tr><td class="k">DENİZALTI</td><td class="a">Tek kabin</td><td class="b">7 bölme, dar koridorlar, bölme kapakları</td></tr>
+      <tr><td class="k">İLETİŞİM</td><td class="a">Aynı odada; oyun içi ses yok</td><td class="b">Yankılı yakın ses + bütün bölmeleri dolaşan konuşma boruları</td></tr>
+      <tr><td class="k">GÖREV</td><td class="a">Tek harita: kaçış</td><td class="b">Operasyonlar: Kaçış ve Av (sevilirse 3–4)</td></tr>
+      <tr><td class="k">İŞLER</td><td class="a">7 sistem (el kitabı dahil)</td><td class="b">Odalara dağılır + 9 yenilik</td></tr>
+      <tr><td class="k">KAPTAN</td><td class="a">Yok</td><td class="b">Arıza panosundan ekibi yönlendiren kaptan</td></tr>
+      <tr><td class="k">TORPİDO</td><td class="a">Joystick + ateş düğmesi</td><td class="b">Yükle → ayarla → ateş: 3 kişilik zincir</td></tr>
+    </table>
+    <button class="go" onclick="setMode('steam')">YENİ DENİZALTIYI AÇ →</button>
+  </div>
+
+  <!-- SONRA: steam sürümü -->
+  <div class="pane" id="steam">
+  <svg id="sub" viewBox="0 0 1600 600" aria-label="Denizaltının yandan kesiti, yedi bölme">
+    <defs>
+      <clipPath id="hull"><path id="hullp" d="M110 290 Q150 178 290 170 L1400 170 Q1545 178 1552 290 Q1545 402 1400 410 L290 410 Q150 402 110 290Z"/></clipPath>
+      <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#2b2a26" stroke-width="1" opacity=".3"/></pattern>
+      <pattern id="rivet" width="34" height="34" patternUnits="userSpaceOnUse"><rect width="34" height="34" fill="#4a4b40"/><circle cx="5" cy="5" r="1.6" fill="#2d2e27"/><line x1="0" y1="33.5" x2="34" y2="33.5" stroke="#34352d"/></pattern>
+    </defs>
+    <path d="M1250 172 L1275 84 L1420 84 L1448 172" fill="#e3d3a6" stroke="#2b2a26" stroke-width="2.5"/>
+    <line x1="1340" y1="30" x2="1340" y2="300" stroke="#2b2a26" stroke-width="5"/>
+    <rect x="1330" y="26" width="22" height="12" fill="#2b2a26"/>
+    <line x1="1300" y1="50" x2="1300" y2="84" stroke="#2b2a26" stroke-width="2.5"/><line x1="1288" y1="58" x2="1312" y2="58" stroke="#2b2a26" stroke-width="2"/>
+    <polygon points="1372,84 1394,84 1385,64" fill="#a32d2d"/>
+    <path d="M110 290 L70 236 L82 290 L70 344Z" fill="#e3d3a6" stroke="#2b2a26" stroke-width="2"/>
+    <ellipse cx="96" cy="290" rx="6" ry="26" fill="#a8772f" stroke="#2b2a26"/>
+    <g clip-path="url(#hull)">
+      <rect x="100" y="165" width="1460" height="250" fill="#e8d9b0"/>
+      <rect x="100" y="372" width="1460" height="44" fill="url(#hatch)"/>
+      <line x1="100" y1="372" x2="1560" y2="372" stroke="#2b2a26" stroke-width="2.5"/>
+      <text x="720" y="397" font-family="Consolas" font-size="12" fill="#2b2a26" opacity=".5" letter-spacing="3">AKÜ · SİNTİNE · BALAST TANKLARI</text>
+      <g stroke="#2b2a26" stroke-width="2.2" fill="#ddcc9c">
+        <rect x="132" y="286" width="96" height="22" rx="11"/><rect x="132" y="318" width="96" height="22" rx="11"/>
+        <rect x="200" y="226" width="44" height="40"/>
+        <rect x="286" y="290" width="96" height="76" rx="30"/>
+        <rect x="392" y="216" width="18" height="70"/>
+        <rect x="438" y="288" width="78" height="80"/><rect x="530" y="288" width="78" height="80"/>
+        <circle cx="580" cy="232" r="18" fill="none"/>
+        <rect x="640" y="236" width="80" height="12"/><rect x="640" y="284" width="80" height="12"/><rect x="640" y="332" width="80" height="12"/>
+        <rect x="770" y="226" width="16" height="140" rx="8"/><rect x="792" y="226" width="16" height="140" rx="8"/>
+        <rect x="838" y="246" width="120" height="18" rx="9" fill="#55704a"/><rect x="838" y="300" width="120" height="18" rx="9"/><rect x="838" y="332" width="120" height="18" rx="9"/>
+        <circle cx="1000" cy="270" r="14"/><circle cx="1000" cy="306" r="14"/><circle cx="1000" cy="342" r="14"/>
+        <rect x="1058" y="270" width="72" height="100"/><rect x="1144" y="288" width="60" height="40"/>
+        <rect x="1420" y="300" width="60" height="70"/>
+        <rect x="1250" y="214" width="62" height="38" fill="#3a3a33"/>
+      </g>
+      <circle cx="1094" cy="306" r="24" fill="#1f3326" stroke="#2b2a26" stroke-width="2"/>
+      <line class="sweep" style="transform-origin:1094px 306px" x1="1094" y1="306" x2="1116" y2="306" stroke="#7fe08a" stroke-width="2"/>
+      <circle class="blink" cx="1287" cy="226" r="4" fill="#e24b4a"/>
+      <circle cx="1263" cy="226" r="3" fill="#7fae5a"/><circle cx="1275" cy="226" r="3" fill="#7fae5a"/><circle cx="1299" cy="226" r="3" fill="#7fae5a"/>
+      <path d="M1505 218 Q1530 250 1534 290" stroke="#5f9aa3" stroke-width="10" fill="none" opacity=".85"/>
+      <circle cx="1400" cy="318" r="22" fill="none" stroke="#2b2a26" stroke-width="3"/><circle cx="1400" cy="318" r="4" fill="#2b2a26"/>
+      <line x1="1400" y1="340" x2="1400" y2="372" stroke="#2b2a26" stroke-width="3"/>
+      <path d="M160 200 L1470 200 M190 200 V226 M340 200 V226 M520 200 V226 M740 200 V226 M900 200 V226 M1180 200 V226 M1380 200 V226" fill="none" stroke="#a8772f" stroke-width="6" stroke-linejoin="round"/>
+      <path class="voice" d="M1380 200 L190 200" fill="none" stroke="#a32d2d" stroke-width="3"/>
+      <g fill="#a8772f" stroke="#2b2a26" stroke-width="1">
+        <path d="M182 226h16l5 12h-26z"/><path d="M332 226h16l5 12h-26z"/><path d="M512 226h16l5 12h-26z"/><path d="M732 226h16l5 12h-26z"/><path d="M892 226h16l5 12h-26z"/><path d="M1172 226h16l5 12h-26z"/><path d="M1372 226h16l5 12h-26z"/>
+      </g>
+      <g stroke="#2b2a26" stroke-width="4">
+        <line x1="270" y1="170" x2="270" y2="410"/><line x1="420" y1="170" x2="420" y2="410"/><line x1="620" y1="170" x2="620" y2="410"/>
+        <line x1="820" y1="170" x2="820" y2="410"/><line x1="1040" y1="170" x2="1040" y2="410"/><line x1="1220" y1="170" x2="1220" y2="410"/>
+      </g>
+      <g fill="#e8d9b0" stroke="#2b2a26" stroke-width="2.5">
+        <ellipse cx="270" cy="320" rx="9" ry="30"/><ellipse cx="420" cy="320" rx="9" ry="30"/><ellipse cx="620" cy="320" rx="9" ry="30"/>
+        <ellipse cx="820" cy="320" rx="9" ry="30"/><ellipse cx="1040" cy="320" rx="9" ry="30"/><ellipse cx="1220" cy="320" rx="9" ry="30"/>
+      </g>
+      <g stroke="#2b2a26" stroke-width="1.5">
+        <circle cx="1310" cy="320" r="9" fill="#c0392b"/><rect x="1303" y="329" width="14" height="43" rx="4" fill="#5a5f45"/>
+        <circle cx="1100" cy="330" r="9" fill="#2f8f83"/><rect x="1093" y="339" width="14" height="33" rx="4" fill="#5a5f45"/>
+        <circle cx="978" cy="320" r="9" fill="#e0a33a"/><rect x="971" y="329" width="14" height="43" rx="4" fill="#5a5f45"/>
+        <circle cx="526" cy="330" r="9" fill="#6c9a3a"/><rect x="519" y="339" width="14" height="33" rx="4" fill="#5a5f45"/>
+      </g>
+      <g id="hits"></g>
+      <g id="plates"></g>
+    </g>
+    <use href="#hullp" fill="none" stroke="#2b2a26" stroke-width="3.5"/>
+    <text x="1555" y="160" font-family="Consolas" font-size="12" fill="#2b2a26" opacity=".6" text-anchor="end" letter-spacing="2">BAŞ ▸</text>
+    <text x="70" y="160" font-family="Consolas" font-size="12" fill="#2b2a26" opacity=".6" letter-spacing="2">◂ KIÇ</text>
+    <g id="tags" class="tagwrap"></g>
+  </svg>
+  <div class="legend">
+    <span><i style="width:30px;height:6px;background:#a8772f"></i>konuşma borusu</span>
+    <span><i style="width:30px;height:3px;background:#a32d2d"></i>borudaki ses</span>
+    <span><i style="width:14px;height:22px;border:2.5px solid #2b2a26;border-radius:50%"></i>bölme kapağı</span>
+    <div class="roles" id="roles"></div>
+  </div>
+  </div>
+</div>
+
+<div id="ov">
+  <div id="card">
+    <div id="view"><canvas id="cv"></canvas><div id="hs"></div><svg id="minimap" viewBox="0 0 300 64"></svg>
+      <div id="steamtag">SONRA · STEAM KONSEPTİ</div>
+      <div id="before"><div class="h"><span>ÖNCE · JAM</span><span id="bstat"></span></div><div id="bimg"></div><div class="t" id="btxt"></div></div>
+      <div id="viewnote">sürükle: döndür · tekerlek: yakınlaş · numaraya tıkla: istasyona git</div>
+      <button id="reset">GENEL GÖRÜNÜM</button>
+      <div id="err">3D görünüm açılamadı (three.js yüklenemedi; internet bağlantısı gerekir).</div></div>
+    <div id="info">
+      <button id="x" title="Kapat (Esc)">✕</button>
+      <div class="ru" id="iru"></div>
+      <h2 id="iname"></h2>
+      <div class="who" id="iwho"></div>
+      <div class="lbl">AMAÇ</div><div class="amac" id="iamac"></div>
+      <div class="lbl">İSTASYONLAR</div><ul id="ist"></ul>
+      <div class="lbl">EKİP İŞİ</div><div class="steps" id="imek"></div>
+      <div class="sonuc" id="ison"></div>
+      <div id="tabs"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const ROLES={K:["Kaptan","#c0392b"],S:["Sonarcı","#2f8f83"],T:["Torpidocu","#e0a33a"],M:["Makinist","#6c9a3a"],H:["Herkes","#5a5f45"]};
+const J="media/kapsam/";
+const ROOMS=[
+ {no:7,x0:110,x1:270,name:"Kıç torpido odası",short:"kartuş · kıç tüpler",ru:"7-Й ОТСЕК · КОРМОВОЙ ТОРПЕДНЫЙ",roles:["T","M"],
+  jam:null,jamTxt:"Jam'de yok: arkadan gelen torpido yalnız dümenle kaçılıyordu.",
+  amac:"Arkadan gelen torpidoyu savuşturmak.",
+  flow:[["S","torpido arkadan!"],["T","kartuşu bırak"],["H","dümen sert kırar"]],
+  mek:[["T","Kartuş rafından aldatıcıyı atıcıya sürer, kolu çeker."],["H","Aynı anda köprüde dümen sert kırılır; zamanlama tutarsa torpido kartuşa gider."]],
+  son:"Geminin en uzak odası: borudan duyulmak en zor burada."},
+ {no:6,x0:270,x1:420,name:"Elektrik motor odası",short:"sigorta panosu",ru:"6-Й ОТСЕК · ЭЛЕКТРОМОТОРНЫЙ",roles:["M"],
+  jam:"hd_sigorta.webp",jamTxt:"Sigorta kutusu kabinin duvarındaydı; herkes yanındaydı.",
+  amac:"Elektriği ayakta tutmak.",
+  flow:[["H","ışıklar söndü"],["M","panoyu aç"],["M","lamba → sigorta"]],
+  mek:[["M","Kesintide panodaki lambaların rengi harfi, yanan sayı rakamı verir; doğru sigorta takılır."],["K","Arıza panosunda bu bölmenin lambası kırmızı yanar; makinisti borudan çağırır."]],
+  son:"Işıklar sönünce bütün gemi bu odaya bakar."},
+ {no:5,x0:420,x1:620,name:"Dizel makine dairesi",short:"gürültü · balast",ru:"5-Й ОТСЕК · ДИЗЕЛЬНЫЙ",roles:["M"],
+  jam:null,jamTxt:"Jam'de yok: makine, gürültü ve balast yoktu.",
+  amac:"Güç, derinlik ve gürültü.",
+  flow:[["K","sessiz koşu!"],["M","fan + pompa kapat"],["K","gösterge yeşil"]],
+  mek:[["M","Sessiz koşu: fan ve sintine pompası şalterden kapatılır."],["M","Hızlı dalış: balast vanaları açılır."],["H","Derinlik bombası: sızıntıya tahta tıkaç; biri tutar, biri çakar."]],
+  son:"Gürültünün kaynağı burası: sessizlik bu odadan başlar."},
+ {no:4,x0:620,x1:820,name:"Mürettebat bölmesi",short:"oksijen · el kitabı",ru:"4-Й ОТСЕК · ЖИЛОЙ",roles:["H"],
+  jam:"hd_oksijen.webp",jamTxt:"Oksijen, ranza ve el kitabı aynı kabindeydi.",
+  amac:"Gemiyi nefes alır tutmak ve bilgiyi saklamak.",
+  flow:[["H","basınç sarı"],["H","iki kişi"],["H","pompaları birlikte bas"]],
+  mek:[["H","Oksijen: iki oyuncu iki pompayı aynı anda basar (jam'den kalır)."],["H","El kitabı ve Mors tablosu burada; okunan, borudan diğer odalara anlatılır."]],
+  son:"\"Bilgi bir odada, iş başka odada\" kuralının merkezi."},
+ {no:3,x0:820,x1:1040,name:"Torpido odası",short:"yükle · ayarla",ru:"3-Й ОТСЕК · ТОРПЕДНЫЙ",roles:["T"],
+  jam:"hd_torpido.webp",jamTxt:"Torpido dümen konsolundaki joystick ve düğmeyle atılıyordu; yükleme otomatikti.",
+  amac:"Torpidoyu elle hazırlamak.",
+  flow:[["S","kerteriz 045"],["T","yükle · açı · derinlik"],["T","tüp hazır!"],["K","ateş"]],
+  mek:[["T","Vinçle torpidoyu raftan indirir, kızakla tüpe iter, kapağı kapatır."],["T","Açı ve derinlik çarklarını sonarın söylediğine çevirir, borudan \"tüp hazır\" der."],["K","Köprüdeki kırmızı düğmeyle ateşler."]],
+  son:"Ateş kaptandan, emek bu odadan: borudan bağırışmanın kalbi."},
+ {no:2,x0:1040,x1:1220,name:"Sonar ve telsiz odası",short:"dinle · çöz",ru:"2-Й ОТСЕК · ГИДРОАКУСТИКА",roles:["S"],
+  jam:"hd_frekans.webp",jamTxt:"Telsiz, Mors ve Amerikan sonarı kabinde yan yanaydı.",
+  amac:"Denizi dinlemek, Amerikan sonarına girmek.",
+  flow:[["S","kulaklıkta pervane"],["S","tarif et"],["K","karar ver"]],
+  mek:[["S","Kulaklıktaki pervane sesini yalnız sonarcı duyar; tipini ve yönünü borudan anlatır."],["S","Frekansı bulur, Mors kelimesini dinler; tablosu mürettebat bölmesindedir."],["S","Termoklin katmanının derinliğini söyler; köprü altına iner."]],
+  son:"Gemide yalnız sonarcı duyar; herkes onun anlattığıyla hareket eder."},
+ {no:1,x0:1220,x1:1552,name:"Köprü · kontrol odası",short:"dümen · kaptan",ru:"1-Й ОТСЕК · ЦЕНТРАЛЬНЫЙ ПОСТ",roles:["K","H"],
+  jam:"coop_kabin.jpg",jamTxt:"Jam'in tek kabini: dümen ön cama bakıyordu. Bu düzen korunur.",
+  amac:"Gemiyi yönetmek; jam'deki kabinin büyümüş hali.",
+  flow:[["K","panoda kırmızı"],["K","borudan çağır"],["H","bölme düzeltir"]],
+  mek:[["H","Dümen ön cama bakar (jam'deki gibi): biri yönü, biri dalış çarkıyla derinliği tutar (hangi rolün tutacağı netleşecek)."],["K","Arıza panosunda kırmızı yanan bölmeye ekibi yönlendirir; sessiz koşu emrini verir."],["K","Torpido hazır olunca ateşler; karşı tedbirde sert döner."]],
+  son:"Kaptan arızayı görür ama düzeltemez; ekip düzeltir ama göremez."}
+];
+const NS="http://www.w3.org/2000/svg";
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent&&parent.appendChild(e);return e}
+const order=[...ROOMS].sort((a,b)=>a.x0-b.x0);
+const hits=document.getElementById("hits"),plates=document.getElementById("plates"),tags=document.getElementById("tags");
+order.forEach((r,i)=>{
+  const g=el("g",{class:"room"},hits);el("rect",{class:"hl",x:r.x0,y:170,width:r.x1-r.x0,height:240},g);g.onclick=()=>openRoom(r.no);
+  const p=el("g",{class:"plate",style:`transition-delay:${.35+i*.2}s`},plates);
+  el("rect",{x:r.x0-(i?0:30),y:140,width:r.x1-r.x0+(i===order.length-1?30:0)+(i?0:30),height:290,fill:"url(#rivet)"},p);
+  el("text",{x:(r.x0+r.x1)/2,y:304,"text-anchor":"middle","font-family":"Impact","font-size":42,fill:"#2d2e27"},p).textContent=r.no;
+  const cx=(r.x0+r.x1)/2,w=Math.max(150,r.name.length*9.2+46),ty=i%2?492:432;
+  const t=el("g",{class:"tag",transform:`translate(${cx-w/2} ${ty})`},tags);t.onclick=()=>openRoom(r.no);
+  el("line",{x1:w/2,y1:412-ty,x2:w/2,y2:0,stroke:"#2b2a26","stroke-width":1,"stroke-dasharray":"3 3"},t);
+  el("rect",{class:"bg",width:w,height:50,rx:2},t);
+  el("text",{x:10,y:32,class:"n"},t).textContent=r.no;
+  el("text",{x:34,y:21},t).textContent=r.name.toUpperCase();
+  el("text",{x:34,y:40,class:"r"},t).textContent=r.short;
+  r.roles.forEach((k,j)=>el("circle",{cx:w-12-j*14,cy:12,r:5,fill:ROLES[k][1],stroke:"#2b2a26"},t));
+});
+document.getElementById("roles").innerHTML=["K","S","T","M"].map(k=>`<span><b style="background:${ROLES[k][1]}"></b>${ROLES[k][0]}</span>`).join("");
+const sub=document.getElementById("sub");
+function openHull(){sub.classList.remove("open");void sub.getBoundingClientRect();setTimeout(()=>sub.classList.add("open"),60)}
+function setMode(m){
+  document.querySelectorAll("#mode button").forEach(b=>b.classList.toggle("cur",b.dataset.m===m));
+  document.getElementById("jam").classList.toggle("off",m!=="jam");
+  document.getElementById("steam").classList.toggle("off",m!=="steam");
+  document.getElementById("replay").style.visibility=m==="steam"?"visible":"hidden";
+  document.getElementById("htitle").textContent=m==="jam"?"ÖNCE VE SONRA":"YENİ DENİZALTI";
+  document.getElementById("hsub").textContent=m==="jam"?"PROJECT SILENT · JAM SÜRÜMÜ → STEAM SÜRÜMÜ":"PROJECT SILENT · STEAM KAPSAMI · 7 BÖLME · 4 MÜRETTEBAT";
+  if(m==="steam")openHull();
+}
+window.setMode=setMode;
+document.querySelectorAll("#mode button").forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+document.getElementById("replay").onclick=openHull;setTimeout(openHull,500);
+function fit(){const s=Math.min(innerWidth/1600,innerHeight/900)*0.97;
+  document.getElementById("sheet").style.transform=`translate(-50%,-50%) scale(${s})`;
+  document.getElementById("card").style.transform=`translate(-50%,-50%) scale(${s})`;window.dispatchEvent(new Event("fitted"))}
+addEventListener("resize",fit);fit();
+
+const mm=document.getElementById("minimap");
+function drawMini(no){
+  mm.innerHTML="";el("path",{d:"M6 32 Q10 12 30 11 L262 11 Q292 13 294 32 Q292 51 262 53 L30 53 Q10 51 6 32Z",fill:"rgba(20,18,14,.8)",stroke:"#c9a35a","stroke-width":1.5},mm);
+  order.forEach(r=>{const x0=6+(r.x0-110)/(1552-110)*288,x1=6+(r.x1-110)/(1552-110)*288;
+    const g=el("g",{style:"cursor:pointer"},mm);g.onclick=()=>openRoom(r.no);
+    el("rect",{x:x0+1,y:14,width:x1-x0-2,height:36,fill:r.no===no?"#e8b04a":"transparent"},g);
+    el("text",{x:(x0+x1)/2,y:37,"text-anchor":"middle","font-family":"Impact","font-size":15,fill:r.no===no?"#1a1710":"#c9a35a"},g).textContent=r.no;
+    if(r.x1<1552)el("line",{x1:x1,y1:12,x2:x1,y2:52,stroke:"#c9a35a","stroke-width":1},mm)});
+}
+const tag=k=>`<span class="k" style="background:${ROLES[k][1]}">${ROLES[k][0]}</span>`;
+const ov=document.getElementById("ov");
+window.currentRoom=null;
+function openRoom(no){
+  const r=ROOMS.find(q=>q.no===no);window.currentRoom=no;
+  document.getElementById("iru").textContent=r.ru;
+  document.getElementById("iname").textContent=r.name.toUpperCase();
+  document.getElementById("iwho").innerHTML=r.roles.map(k=>`<b><i style="background:${ROLES[k][1]}"></i>${ROLES[k][0]}</b>`).join("");
+  document.getElementById("iamac").textContent=r.amac;
+  document.getElementById("ist").innerHTML="";
+  document.getElementById("imek").innerHTML=`<div class="flow">${r.flow.map(([k,s])=>tag(k)+" "+s).join(' <span class="a">→</span> ')}</div>`+
+    r.mek.map(([k,s])=>`<div class="step">${tag(k)}<div class="t">${s}</div></div>`).join("");
+  document.getElementById("ison").textContent=r.son;
+  document.getElementById("bimg").outerHTML=r.jam?`<div id="bimg" class="im" style="background-image:url(${J+r.jam})"></div>`:`<div id="bimg" class="none">JAM'DE YOK<br>YENİ BÖLME</div>`;
+  document.getElementById("bstat").textContent=r.jam?"VARDI":"YENİ";
+  document.getElementById("btxt").textContent=r.jamTxt;
+  document.getElementById("tabs").innerHTML=order.map(q=>`<button class="${q.no===no?"cur":""}" title="${q.name}" onclick="openRoom(${q.no})">${q.no}</button>`).join("");
+  drawMini(no);
+  ov.classList.add("on");
+  window.showRoom3D&&window.showRoom3D(no);
+}
+window.openRoom=openRoom;
+window.setStations=list=>{
+  const ul=document.getElementById("ist");
+  ul.innerHTML=list.map((s,i)=>`<li data-i="${i}"><em>${i+1}</em>${s}</li>`).join("");
+  ul.querySelectorAll("li").forEach(li=>li.onclick=()=>window.focusStation&&window.focusStation(+li.dataset.i));
+};
+window.markStation=i=>document.querySelectorAll("#ist li").forEach(li=>li.classList.toggle("cur",+li.dataset.i===i));
+function closeRoom(){ov.classList.remove("on");window.currentRoom=null;window.hideRoom3D&&window.hideRoom3D()}
+document.getElementById("x").onclick=closeRoom;
+document.getElementById("reset").onclick=()=>window.resetView&&window.resetView();
+const EMBED=window.self!==window.top;
+if(EMBED){document.getElementById("mode").style.display="none";}
+addEventListener("keydown",e=>{
+  if(EMBED&&!window.currentRoom&&(e.key==="ArrowRight"||e.key==="ArrowLeft"||e.key===" "||e.key==="PageDown"||e.key==="PageUp")){parent.postMessage({deckKey:e.key},"*");return}
+  if(e.key==="Escape")closeRoom();
+  if(window.currentRoom&&(e.key==="ArrowRight"||e.key==="ArrowLeft")){
+    const i=order.findIndex(q=>q.no===window.currentRoom),j=(i+(e.key==="ArrowRight"?1:-1)+order.length)%order.length;openRoom(order[j].no)}
+});
+</script>
+
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<script type="module" src="oda3d.js"></script>
+<script>setTimeout(()=>{if(!window.showRoom3D){document.getElementById("err").style.display="flex"}},6000)</script>
+</body>
+</html>
