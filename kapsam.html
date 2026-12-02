@@ -36,6 +36,20 @@ td.b{font-weight:600}
 .op{background:var(--pan);border:1px solid var(--line);border-left:3px solid var(--acc);padding:14px 18px;border-radius:4px}
 .op b{display:block;font:700 clamp(16px,1.4vw,21px) "Segoe UI";margin-bottom:4px}
 .op span{font:clamp(13px,1.1vw,16px)/1.45 "Segoe UI";color:var(--mut)}
+/* operasyonlar */
+.opsl{display:grid;grid-template-columns:1fr clamp(240px,22vw,340px);gap:2vw;height:100%}
+.opcv{min-height:0;display:flex;align-items:flex-start}
+.opcv canvas{width:100%;max-height:100%;aspect-ratio:960/460;object-fit:contain;border-radius:6px;border:1px solid var(--line);background:#06141b}
+.tabs{display:flex;gap:6px;margin-bottom:16px}
+.tabs button{flex:1;background:var(--pan);border:1px solid var(--line);color:var(--tx);font:600 13px "Segoe UI";padding:8px 4px;border-radius:3px;cursor:pointer}
+.tabs button.on{background:var(--acc);border-color:var(--acc)}
+.tabs button:disabled{opacity:.4;cursor:default}
+#opinfo h4{font:700 clamp(18px,1.6vw,24px) "Segoe UI";margin-bottom:6px}
+#opinfo p{font:clamp(13px,1.05vw,16px)/1.5 "Segoe UI";color:var(--mut);margin-bottom:12px}
+#opinfo ol{list-style:none;counter-reset:s}
+#opinfo li{counter-increment:s;position:relative;padding:8px 0 8px 34px;border-top:1px solid var(--line);font:clamp(13px,1.05vw,16px)/1.4 "Segoe UI";color:var(--mut);transition:color .2s}
+#opinfo li::before{content:counter(s);position:absolute;left:0;top:8px;width:22px;height:22px;border-radius:50%;background:var(--pan2);display:grid;place-items:center;font:700 11px "Segoe UI"}
+#opinfo li.on{color:var(--tx)}#opinfo li.on::before{background:var(--acc);color:#fff}
 /* gömülü */
 .embed{padding:0}
 .embed iframe{border:0;width:100%;height:100%;background:var(--bg)}
@@ -84,11 +98,21 @@ body.emb #nav{left:50%;right:auto;transform:translateX(-50%);bottom:10px}
         <tr><td class="k">İLETİŞİM</td><td class="a">Aynı oda</td><td class="b">Yakın ses + odalar arası konuşma boruları</td></tr>
         <tr><td class="k">BULMACA</td><td class="a">Tek kabinde</td><td class="b">Her odada 2 istasyon; 2, 3 ve 4 kişilik ortak işler</td></tr>
         <tr><td class="k">TEHLİKE</td><td class="a">Arıza</td><td class="b">Yangın, su alma, sessizlik</td></tr>
+        <tr><td class="k">GÖREV</td><td class="a">Tek bölüm</td><td class="b">Operasyonlar: Kaçış, Av, Buz Altı</td></tr>
       </table>
-      <div class="ops">
-        <div class="op"><b>Operasyon 1 · Kaçış</b><span>Radarla düşmanları ve mayınları görüp kaç.</span></div>
-        <div class="op"><b>Operasyon 2 · Av</b><span>Amerikan gemisini fark edilmeden batır.</span></div>
-      </div>
+    </div>
+  </div></div>
+</section>
+
+<section class="slide" id="ops">
+  <div class="kick">02 · OPERASYONLAR</div>
+  <h1>Her operasyon yeni bir harita</h1>
+  <div class="sub">Ana menüden seçilir. Harita, hedef ve açılış sinematiği değişir; ekip, odalar ve işler aynı kalır. Kaçış bitince Av, Av bitince Buz Altı açılır.</div>
+  <div class="content"><div class="opsl">
+    <div class="opcv"><canvas id="opcv" width="960" height="460"></canvas></div>
+    <div class="opside">
+      <div class="tabs"><button data-op="kacis" class="on">1 · Kaçış</button><button data-op="av">2 · Av</button><button data-op="buzalti">3 · Buz Altı</button></div>
+      <div id="opinfo"></div>
     </div>
   </div></div>
 </section>
@@ -98,7 +122,7 @@ body.emb #nav{left:50%;right:auto;transform:translateX(-50%);bottom:10px}
 </section>
 
 <section class="slide">
-  <div class="kick">03 · YOL HARİTASI</div>
+  <div class="kick">04 · YOL HARİTASI</div>
   <h1>Dört aşama</h1>
   <div class="sub">Her aşamanın sonunda oynanabilir bir sürüm.</div>
   <div class="content"><div class="road">
@@ -118,6 +142,18 @@ body.emb #nav{left:50%;right:auto;transform:translateX(-50%);bottom:10px}
 
 <div id="nav"><button id="prev" title="Önceki (←)">◀</button><span id="pg"></span><button id="next" title="Sonraki (→)">▶</button></div>
 
+<script src="ops_anim.js"></script>
+<script>
+const OPINFO={kacis:{t:"Operasyon 1 · Kaçış",d:"Jam sürümündeki ilk bölüm. Çalınan Amerikan sonarı Sovyet sularına götürülür.",s:["Çalınan sonarla yola çık","Kanyondan geç: arızaları düzelt, torpidolardan kaç","Sovyet sularına ulaş"]},
+ av:{t:"Operasyon 2 · Av",d:"Kaçış bitince açılır. Hedef bir uçak gemisi; sessizlik burada asıl işini yapar.",s:["Amerikan gemilerinin arasından sessizce geç","Uçak gemisi radarda belirir","Radar kareyi söyler, torpido ateşlenir","Tam hızla açık denize kaç, izini kaybettir"]},
+ buzalti:{t:"Operasyon 3 · Buz Altı",d:"Arktik'te buzun altındaki Sovyet üssüne gizli bir yük götürülür. Hava ile sessizlik arasında denge kurulur.",s:["Buzun altına gir: yüzeye çıkılamaz, oksijen dolar","Buz açıklığında hava tazele","Amerikan denizaltısı dinliyor: sessizlik, fanlar kapalı","Üsse var, buzu kırıp yüzeye çık"]}};
+let op="kacis",opT0=performance.now(),opRaf=null;
+function opRender(){const i=document.getElementById("opinfo"),o=OPINFO[op];i.innerHTML=`<h4>${o.t}</h4><p>${o.d}</p><ol>${o.s.map(s=>`<li>${s}</li>`).join("")}</ol>`;document.querySelectorAll(".tabs button[data-op]").forEach(b=>b.classList.toggle("on",b.dataset.op===op))}
+document.querySelectorAll(".tabs button[data-op]").forEach(b=>b.onclick=()=>{op=b.dataset.op;opT0=performance.now();opRender()});
+function opLoop(n){const cv=document.getElementById("opcv"),x=cv.getContext("2d");const i=OPS[op](x,(n-opT0)/1000);document.querySelectorAll("#opinfo li").forEach((l,j)=>l.classList.toggle("on",j===i));opRaf=requestAnimationFrame(opLoop)}
+opRender();
+new MutationObserver(()=>{const on=document.getElementById("ops").classList.contains("on");if(on&&!opRaf){opT0=performance.now();opRaf=requestAnimationFrame(opLoop)}if(!on&&opRaf){cancelAnimationFrame(opRaf);opRaf=null}}).observe(document.getElementById("ops"),{attributes:true});
+</script>
 <script>
 const slides=[...document.querySelectorAll(".slide")];let cur=0;
 function show(i){
